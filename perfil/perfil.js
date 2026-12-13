@@ -1,6 +1,6 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import { auth, db } from "./firebase.js?v=2";
+import { auth, db } from "./firebase.js?v=3";
 
 const $ = (seletor) => document.querySelector(seletor);
 const loginButton = $("#entrar-google");
@@ -8,6 +8,10 @@ const nickForm = $("#form-nick");
 const nickInput = $("#nick");
 const signedIn = $("#perfil-logado");
 const status = $("#status");
+const account = $("#conta-logada");
+const accountStatus = $("#status-conta");
+const accountNick = $("#nick-usuario");
+const accountAvatar = $("#foto-usuario");
 const title = $("#titulo");
 const description = $("#descricao");
 
@@ -16,13 +20,27 @@ function showStatus(message, success = false) {
   status.classList.toggle("success", success);
 }
 
+function renderAccount(user, nick = "") {
+  loginButton.hidden = Boolean(user);
+  account.hidden = !user;
+  accountStatus.textContent = "";
+  if (!user) return;
+
+  accountNick.textContent = nick || user.displayName || "Jogador";
+  accountAvatar.hidden = !user.photoURL;
+  if (user.photoURL) {
+    accountAvatar.src = user.photoURL;
+    accountAvatar.alt = `Foto de perfil de ${user.displayName || "jogador"}`;
+  }
+}
+
 let currentUser = null;
 
 onAuthStateChanged(auth, async (user) => {
   currentUser = user;
   showStatus("");
   if (!user) {
-    loginButton.hidden = false;
+    renderAccount(null);
     signedIn.hidden = true;
     nickForm.hidden = true;
     title.textContent = "Entre no jogo";
@@ -30,15 +48,18 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  loginButton.hidden = true;
+  renderAccount(user);
   title.textContent = "Quase lá!";
   description.textContent = "Estamos carregando seu perfil.";
   try {
     const userRef = doc(db, "users", user.uid);
     const userSnapshot = await getDoc(userRef);
     if (userSnapshot.exists() && userSnapshot.data().nick) {
-      renderProfile(user, userSnapshot.data().nick);
+      const nick = userSnapshot.data().nick;
+      renderAccount(user, nick);
+      renderProfile(user, nick);
     } else {
+      renderAccount(user, "Definir nick");
       title.textContent = "Escolha seu nick";
       description.textContent = "Seu primeiro acesso precisa de um nome de jogador.";
       nickForm.hidden = false;
@@ -47,6 +68,8 @@ onAuthStateChanged(auth, async (user) => {
     }
   } catch (error) {
     console.error(error);
+    renderAccount(user, user.displayName || "Jogador");
+    accountStatus.textContent = "Não foi possível carregar seu nick. Confira as regras do Firestore.";
     showStatus("Não foi possível carregar seu perfil. Confira as regras do Firestore e tente novamente.");
     description.textContent = "Sua conta Google está conectada, mas o perfil não carregou.";
   }
@@ -104,6 +127,7 @@ nickForm.addEventListener("submit", async (event) => {
       displayName: currentUser.displayName || "",
       createdAt: serverTimestamp()
     });
+    renderAccount(currentUser, nick);
     renderProfile(currentUser, nick);
     showStatus("Perfil criado com sucesso!", true);
   } catch (error) {
@@ -115,7 +139,6 @@ nickForm.addEventListener("submit", async (event) => {
 });
 
 $("#sair").addEventListener("click", async () => {
-  if (!auth) return;
   try {
     await signOut(auth);
   } catch (error) {

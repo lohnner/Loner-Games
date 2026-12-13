@@ -10,13 +10,13 @@
 body {
   min-height: 100vh;
   margin: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
+  display: block;
+  padding: 0;
   background: radial-gradient(ellipse at 50% 0%, #302052 0, #131321 42%, #090a12 78%);
 }
 .profile-card {
   width: min(100%, 460px);
+  margin: 72px auto 42px;
   padding: 42px;
   text-align: center;
   background: rgba(20, 20, 34, .94);
@@ -26,11 +26,11 @@ body {
 }
 .brand { color: #fff; font-size: 14px; font-weight: 900; letter-spacing: .18em; text-decoration: none; }
 .brand span { color: #b59aff; }
-.eyebrow { margin: 38px 0 10px; color: #a78bfa; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.eyebrow { margin: 0 0 10px; color: #a78bfa; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
 h1 { margin: 0; font-size: clamp(30px, 7vw, 38px); letter-spacing: -.04em; }
 .description { margin: 12px auto 28px; color: #aaa8bb; line-height: 1.6; }
 button, input { font: inherit; }
-.google-button, .input-row button {
+.profile-card > .google-button, .input-row button {
   min-height: 52px;
   display: flex;
   align-items: center;
@@ -46,9 +46,9 @@ button, input { font: inherit; }
   cursor: pointer;
   transition: transform .15s ease, background .15s ease;
 }
-.google-button:hover, .input-row button:hover { transform: translateY(-1px); background: #f0eff5; }
+.profile-card > .google-button:hover, .input-row button:hover { transform: translateY(-1px); background: #f0eff5; }
 .google-button:disabled, button:disabled { cursor: wait; opacity: .65; }
-.google-button svg { width: 20px; height: 20px; }
+.profile-card > .google-button svg { width: 20px; height: 20px; }
 .nick-form { margin-top: 28px; text-align: left; }
 .nick-form label { font-weight: 700; }
 .hint { margin: 7px 0 14px; color: #aaa8bb; font-size: 13px; line-height: 1.5; }
@@ -68,4 +68,4 @@ h2 { margin: 0; font-size: 25px; }
 .status.success { color: #86efac; }
 .fine-print { margin: 14px 0 0; color: #777588; font-size: 11px; }
 [hidden] { display: none !important; }
-@media (max-width: 420px) { .profile-card { padding: 32px 22px; } .input-row { flex-direction: column; } .input-row button { width: 100%; } }
+@media (max-width: 420px) { .profile-card { margin-top: 38px; padding: 32px 22px; } .input-row { flex-direction: column; } .input-row button { width: 100%; } }
