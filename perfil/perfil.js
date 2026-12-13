@@ -168,10 +168,10 @@ function renderGameLibrary(data = {}, query = "") {
     details.className = "profile-game-details";
     const completion = document.createElement("span");
     completion.className = completed ? "game-status-chip is-completed" : "game-status-chip";
-    completion.textContent = completed ? "Zerado" : "Não concluído";
+    completion.textContent = completed ? "Zerou o jogo" : "Ainda não zerou";
     const score = document.createElement("span");
     score.className = rating ? "game-rating-chip has-rating" : "game-rating-chip";
-    score.textContent = rating ? `${rating}/5 ★` : "Sem avaliação";
+    score.textContent = rating ? `★ Votou ${rating} de 5 estrelas` : "Ainda não votou";
     details.append(completion, score);
     copy.append(category, title, details);
     card.append(art, copy);
