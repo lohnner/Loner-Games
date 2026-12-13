@@ -1,6 +1,6 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import { auth, db } from "./firebase.js";
+import { auth, db } from "./firebase.js?v=2";
 
 const $ = (seletor) => document.querySelector(seletor);
 const loginButton = $("#entrar-google");

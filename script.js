@@ -1,6 +1,6 @@
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import { auth, db } from "./perfil/firebase.js";
+import { auth, db } from "./perfil/firebase.js?v=2";
 
 const loginButton = document.querySelector("#entrar-google");
 const account = document.querySelector("#conta-logada");
