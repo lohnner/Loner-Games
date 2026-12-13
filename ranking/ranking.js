@@ -7,7 +7,7 @@ const list = document.querySelector("#ranking-list");
 const status = document.querySelector("#ranking-status");
 const empty = document.querySelector("#ranking-empty");
 
-function renderRanking(entries) {
+function renderRanking(entries, currentUser) {
   list.replaceChildren();
   empty.hidden = entries.length > 0;
 
@@ -24,13 +24,16 @@ function renderRanking(entries) {
     avatar.setAttribute("aria-hidden", "true");
     const initial = (player.nick || "?").trim().slice(0, 1).toLocaleUpperCase("pt-BR");
     avatar.textContent = initial;
-    if (player.photoURL) {
+    const headerPhoto = document.querySelector("#foto-usuario")?.src;
+    const ownPhoto = currentUser && player.id === currentUser.uid
+      ? (currentUser.photoURL || headerPhoto || player.photoURL)
+      : player.photoURL;
+    if (ownPhoto) {
       const photo = document.createElement("img");
       photo.className = "ranking-avatar-image";
-      photo.src = player.photoURL;
+      photo.src = ownPhoto;
       photo.alt = "";
       photo.loading = "lazy";
-      photo.referrerPolicy = "no-referrer";
       photo.addEventListener("error", () => { photo.remove(); avatar.textContent = initial; }, { once: true });
       avatar.replaceChildren(photo);
     }
@@ -69,10 +72,10 @@ async function loadRanking(user) {
 
     const rankingQuery = query(collection(db, "leaderboard"), orderBy("xp", "desc"), limit(100));
     const snapshot = await getDocs(rankingQuery);
-    const entries = snapshot.docs.map((playerDoc) => playerDoc.data());
+    const entries = snapshot.docs.map((playerDoc) => ({ id: playerDoc.id, ...playerDoc.data() }));
     entries.sort((left, right) => (Number(right.xp) || 0) - (Number(left.xp) || 0)
       || String(left.nick || "").localeCompare(String(right.nick || ""), "pt-BR"));
-    renderRanking(entries);
+    renderRanking(entries, user);
     status.textContent = "";
   } catch (error) {
     console.error(error);
