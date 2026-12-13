@@ -1,6 +1,76 @@
-const botao = document.querySelector("#botao");
-const mensagem = document.querySelector("#mensagem");
+import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { auth, db } from "./perfil/firebase.js";
 
-botao.addEventListener("click", () => {
-  mensagem.textContent = "Boa! Agora é só dar vida ao seu projeto.";
+const loginButton = document.querySelector("#entrar-google");
+const account = document.querySelector("#conta-logada");
+const status = document.querySelector("#status-conta");
+const nickLabel = document.querySelector("#nick-usuario");
+const avatar = document.querySelector("#foto-usuario");
+
+function showStatus(message) {
+  status.textContent = message;
+}
+
+function showLoggedOut() {
+  loginButton.hidden = false;
+  account.hidden = true;
+}
+
+async function showLoggedIn(user) {
+  loginButton.hidden = true;
+  account.hidden = false;
+  nickLabel.textContent = user.displayName || "Jogador";
+  avatar.hidden = !user.photoURL;
+  if (user.photoURL) {
+    avatar.src = user.photoURL;
+    avatar.alt = `Foto de perfil de ${user.displayName || "jogador"}`;
+  }
+
+  try {
+    const profileSnapshot = await getDoc(doc(db, "users", user.uid));
+    const nick = profileSnapshot.exists() ? profileSnapshot.data().nick : "";
+    if (nick) {
+      nickLabel.textContent = nick;
+    } else {
+      nickLabel.textContent = "Definir nick";
+      showStatus("Seu perfil precisa de um nick. Abra Ir para o Perfil para concluir o cadastro.");
+    }
+  } catch (error) {
+    console.error(error);
+    showStatus("Não foi possível carregar seu nick. Confira as regras do Firestore.");
+  }
+}
+
+onAuthStateChanged(auth, (user) => {
+  showStatus("");
+  if (user) {
+    void showLoggedIn(user);
+  } else {
+    showLoggedOut();
+  }
+});
+
+loginButton.addEventListener("click", async () => {
+  loginButton.disabled = true;
+  showStatus("Abrindo o login do Google…");
+  try {
+    const result = await signInWithPopup(auth, new GoogleAuthProvider());
+    const profileSnapshot = await getDoc(doc(db, "users", result.user.uid));
+    if (!profileSnapshot.exists() || !profileSnapshot.data().nick) {
+      window.location.assign("perfil/perfil.html");
+      return;
+    }
+    showStatus("");
+  } catch (error) {
+    console.error(error);
+    const messages = {
+      "auth/popup-closed-by-user": "A janela de login foi fechada antes de terminar.",
+      "auth/unauthorized-domain": "Este endereço ainda não está autorizado no Firebase Authentication.",
+      "auth/popup-blocked": "O navegador bloqueou a janela. Permita pop-ups e tente novamente."
+    };
+    showStatus(messages[error.code] || "Não foi possível entrar com Google. Tente novamente.");
+  } finally {
+    loginButton.disabled = false;
+  }
 });

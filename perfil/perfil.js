@@ -1,16 +1,6 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-// Cole aqui os valores do app Web: Firebase Console > Configurações do projeto > Seus apps.
-const firebaseConfig = {
-  apiKey: "AIzaSyAclVnh6ezprnKazb9WI-SmJJ0VGH73Xng",
-  authDomain: "loner-games.firebaseapp.com",
-  projectId: "loner-games",
-  storageBucket: "loner-games.firebasestorage.app",
-  messagingSenderId: "1038888301937",
-  appId: "1:1038888301937:web:128795203c102e97b372d0"
-};
+import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { auth, db } from "./firebase.js";
 
 const $ = (seletor) => document.querySelector(seletor);
 const loginButton = $("#entrar-google");
@@ -26,53 +16,41 @@ function showStatus(message, success = false) {
   status.classList.toggle("success", success);
 }
 
-const configReady = Object.values(firebaseConfig).every((value) => value && !value.startsWith("COLE_"));
-let auth;
-let db;
 let currentUser = null;
 
-if (!configReady) {
-  loginButton.disabled = true;
-  showStatus("Falta configurar o app Web do Firebase. Siga os passos abaixo no projeto.");
-} else {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  showStatus("");
+  if (!user) {
+    loginButton.hidden = false;
+    signedIn.hidden = true;
+    nickForm.hidden = true;
+    title.textContent = "Entre no jogo";
+    description.textContent = "Use sua conta Google para acessar seu perfil.";
+    return;
+  }
 
-  onAuthStateChanged(auth, async (user) => {
-    currentUser = user;
-    showStatus("");
-    if (!user) {
-      loginButton.hidden = false;
+  loginButton.hidden = true;
+  title.textContent = "Quase lá!";
+  description.textContent = "Estamos carregando seu perfil.";
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnapshot = await getDoc(userRef);
+    if (userSnapshot.exists() && userSnapshot.data().nick) {
+      renderProfile(user, userSnapshot.data().nick);
+    } else {
+      title.textContent = "Escolha seu nick";
+      description.textContent = "Seu primeiro acesso precisa de um nome de jogador.";
+      nickForm.hidden = false;
       signedIn.hidden = true;
-      nickForm.hidden = true;
-      title.textContent = "Entre no jogo";
-      description.textContent = "Use sua conta Google para acessar seu perfil.";
-      return;
+      nickInput.focus();
     }
-
-    loginButton.hidden = true;
-    title.textContent = "Quase lá!";
-    description.textContent = "Estamos carregando seu perfil.";
-    try {
-      const userRef = doc(db, "users", user.uid);
-      const userSnapshot = await getDoc(userRef);
-      if (userSnapshot.exists() && userSnapshot.data().nick) {
-        renderProfile(user, userSnapshot.data().nick);
-      } else {
-        title.textContent = "Escolha seu nick";
-        description.textContent = "Seu primeiro acesso precisa de um nome de jogador.";
-        nickForm.hidden = false;
-        signedIn.hidden = true;
-        nickInput.focus();
-      }
-    } catch (error) {
-      console.error(error);
-      showStatus("Não foi possível carregar seu perfil. Confira as regras do Firestore e tente novamente.");
-      description.textContent = "Sua conta Google está conectada, mas o perfil não carregou.";
-    }
-  });
-}
+  } catch (error) {
+    console.error(error);
+    showStatus("Não foi possível carregar seu perfil. Confira as regras do Firestore e tente novamente.");
+    description.textContent = "Sua conta Google está conectada, mas o perfil não carregou.";
+  }
+});
 
 function renderProfile(user, nick) {
   nickForm.hidden = true;
@@ -91,7 +69,6 @@ function renderProfile(user, nick) {
 }
 
 loginButton.addEventListener("click", async () => {
-  if (!auth) return;
   loginButton.disabled = true;
   showStatus("Abrindo o login do Google…");
   try {
@@ -146,4 +123,5 @@ $("#sair").addEventListener("click", async () => {
     showStatus("Não foi possível sair da conta. Tente novamente.");
   }
 });
+
 

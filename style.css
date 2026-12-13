@@ -1,36 +1,93 @@
 :root {
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #111827;
-  color: #f9fafb;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f4f3ff;
+  background: #090a12;
+  font-synthesis: none;
 }
 
 * { box-sizing: border-box; }
-
 body {
+  min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: radial-gradient(ellipse at 75% 2%, #302052 0, #131321 38%, #090a12 76%);
+}
+a { color: inherit; }
+.site-header {
+  min-height: 82px;
   display: grid;
-  place-items: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 14px clamp(20px, 6vw, 88px);
+  border-bottom: 1px solid #ffffff12;
+  background: #090a1266;
+  backdrop-filter: blur(16px);
 }
-
-.container {
-  width: min(90%, 600px);
-  padding: 3rem;
-  text-align: center;
-  background: #1f2937;
-  border: 1px solid #374151;
-  border-radius: 1rem;
-}
-
-button {
-  padding: .75rem 1.25rem;
-  border: 0;
-  border-radius: .5rem;
-  background: #7c3aed;
-  color: white;
+.brand { justify-self: start; color: #fff; font-size: 14px; font-weight: 900; letter-spacing: .18em; text-decoration: none; white-space: nowrap; }
+.brand span { color: #b59aff; }
+.main-nav { justify-self: center; height: 100%; display: flex; align-items: center; }
+.nav-link { position: relative; padding: 13px 5px; color: #aaa8bb; font-size: 14px; font-weight: 650; text-decoration: none; }
+.nav-link:hover, .nav-link.active { color: #fff; }
+.nav-link.active::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px; background: #a78bfa; content: ""; }
+.account-area { position: relative; justify-self: end; }
+.google-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid #d9d9df;
+  border-radius: 9px;
+  background: #fff;
+  color: #222;
   font: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
 }
-
-button:hover { background: #6d28d9; }
+.google-button:hover { transform: translateY(-1px); background: #f0eff5; }
+.google-button:disabled { cursor: wait; opacity: .65; }
+.google-button svg { width: 19px; height: 19px; }
+.account-user { display: flex; align-items: center; gap: 11px; }
+.account-avatar { width: 38px; height: 38px; border: 2px solid #a78bfa; border-radius: 50%; object-fit: cover; }
+.account-nick { max-width: 130px; overflow: hidden; color: #f4f3ff; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.profile-link, .hero-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; background: #8b5cf6; color: #fff; font-weight: 750; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.profile-link { padding: 10px 13px; font-size: 12px; white-space: nowrap; }
+.profile-link:hover, .hero-button:hover { transform: translateY(-1px); background: #7c3aed; }
+.account-status { position: absolute; top: calc(100% + 6px); right: 0; width: max-content; max-width: min(90vw, 360px); color: #fca5a5; font-size: 12px; text-align: right; }
+.hero { width: min(100% - 40px, 1120px); min-height: 510px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 70px 0 86px; }
+.eyebrow { margin: 0 0 14px; color: #b59aff; font-size: 11px; font-weight: 850; letter-spacing: .17em; }
+.hero h1 { margin: 0; font-size: clamp(46px, 7vw, 78px); line-height: 1.02; letter-spacing: -.06em; }
+.hero h1 span { color: #b59aff; }
+.hero-copy { max-width: 530px; margin: 22px 0 28px; color: #aaa8bb; font-size: 17px; line-height: 1.7; }
+.hero-button { min-height: 48px; padding: 0 19px; font-size: 14px; }
+.hero-button span { font-size: 20px; line-height: 1; }
+.home-content { width: min(100% - 40px, 1120px); display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 28px; margin: 0 auto 64px; padding: 32px; border: 1px solid #343249; border-radius: 16px; background: #141422d9; }
+.content-mark { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid #8b5cf688; border-radius: 20px; background: linear-gradient(145deg, #8b5cf633, #201a35); color: #c4b5fd; font-size: 25px; font-weight: 900; letter-spacing: -.08em; }
+.home-content .eyebrow { margin-bottom: 8px; }
+.home-content h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.03em; }
+.home-content p:last-child { max-width: 620px; margin: 0; color: #aaa8bb; line-height: 1.65; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .site-header { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 20px; }
+  .main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+  .account-area { grid-row: 1; grid-column: 2; }
+  .account-user { gap: 7px; }
+  .account-avatar { width: 32px; height: 32px; }
+  .account-nick { max-width: 82px; font-size: 12px; }
+  .profile-link { padding: 9px 10px; font-size: 11px; }
+  .google-button { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+  .hero { min-height: 440px; padding: 62px 0; }
+  .hero-copy { font-size: 15px; }
+  .home-content { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+  .content-mark { width: 64px; height: 64px; border-radius: 15px; }
+}
+@media (max-width: 390px) {
+  .account-nick { display: none; }
+  .google-button { gap: 6px; padding: 8px; }
+  .google-button span { max-width: 100px; }
+}

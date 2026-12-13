@@ -3,15 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loner Games</title>
+  <meta name="description" content="Loner Games: jogos e experiências independentes.">
+  <title>Home | Loner Games</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
-  <main class="container">
-    <h1>Loner Games</h1>
-    <p id="mensagem">Sua página está pronta para começar.</p>
-    <button id="botao" type="button">Clique aqui</button>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Loner Games, página inicial">LONER <span>GAMES</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+    </nav>
+    <div class="account-area">
+      <button class="google-button" id="entrar-google" type="button">
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.72 5.99c4.51-4.18 7.06-10.33 7.06-17.64z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.12.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.19 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Entrar com Google</span>
+      </button>
+      <div class="account-user" id="conta-logada" hidden>
+        <img class="account-avatar" id="foto-usuario" alt="">
+        <span class="account-nick" id="nick-usuario"></span>
+        <a class="profile-link" href="perfil/perfil.html">Ir para o Perfil</a>
+      </div>
+      <span class="account-status" id="status-conta" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">UM UNIVERSO FEITO PARA JOGAR</p>
+      <h1>Bem-vindo à<br><span>Loner Games</span></h1>
+      <p class="hero-copy">Descubra nossos jogos, acompanhe sua jornada e prepare-se para a próxima aventura.</p>
+      <a class="hero-button" href="perfil/perfil.html">Conhecer meu perfil <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="home-content" aria-label="Sobre a Loner Games">
+      <div class="content-mark" aria-hidden="true">LG</div>
+      <div>
+        <p class="eyebrow">SUA PRÓXIMA AVENTURA</p>
+        <h2>Entre. Jogue. Faça parte.</h2>
+        <p>Entre com Google para criar seu perfil e escolher o nick que vai representar você na Loner Games.</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
