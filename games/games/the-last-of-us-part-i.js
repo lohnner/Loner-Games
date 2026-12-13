@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { collection, doc, getDoc, getDocs, query, runTransaction, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, runTransaction, serverTimestamp, setDoc, where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "../../perfil/firebase.js?v=2";
 import { syncLeaderboardEntry } from "../../ranking/leaderboard-data.js?v=1";
 
@@ -70,6 +70,24 @@ async function refreshProfile(user) {
   if (currentUser?.uid !== user.uid) return;
   profileData = snapshot.exists() ? snapshot.data() : null;
   renderActions();
+  const savedRating = Number(profileData?.gameRatings?.[GAME_ID]);
+  if (Number.isInteger(savedRating) && savedRating >= 1 && savedRating <= 5) {
+    try {
+      const voteReference = doc(db, "gameVotes", `${GAME_ID}_${user.uid}`);
+      const voteSnapshot = await getDoc(voteReference);
+      if (!voteSnapshot.exists()) {
+        await setDoc(voteReference, {
+          gameId: GAME_ID,
+          uid: user.uid,
+          rating: savedRating,
+          updatedAt: serverTimestamp()
+        });
+      }
+    } catch (error) {
+      console.warn("Não foi possível sincronizar seu voto antigo:", error);
+    }
+    void loadCommunityRating();
+  }
   if (!profileData?.nick) {
     showStatus("Entre com seu nick para avaliar jogos e registrar seu progresso.");
   } else {
