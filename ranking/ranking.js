@@ -6,6 +6,104 @@ import { levelForXp, syncLeaderboardEntry } from "./leaderboard-data.js?v=1";
 const list = document.querySelector("#ranking-list");
 const status = document.querySelector("#ranking-status");
 const empty = document.querySelector("#ranking-empty");
+const gameList = document.querySelector("#games-ranking-list");
+const gameStatus = document.querySelector("#games-ranking-status");
+const gameEmpty = document.querySelector("#games-ranking-empty");
+const gameCatalog = [
+  {
+    id: "the-last-of-us-part-i",
+    title: "The Last of Us Part I",
+    image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg",
+    href: "../games/games/the-last-of-us-part-i.html"
+  },
+  {
+    id: "rob-run",
+    title: "ROB RUN",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg",
+    href: "../games/games/rob-run.html"
+  }
+];
+
+function renderGameRanking(voteGroups) {
+  const entries = gameCatalog.map((game) => {
+    const ratings = voteGroups.get(game.id) || [];
+    return {
+      ...game,
+      votes: ratings.length,
+      average: ratings.length ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : 0
+    };
+  }).sort((left, right) => right.average - left.average
+    || right.votes - left.votes
+    || left.title.localeCompare(right.title, "pt-BR"));
+
+  gameList.replaceChildren();
+  gameEmpty.hidden = entries.length > 0;
+
+  entries.forEach((game, index) => {
+    const row = document.createElement("li");
+    row.className = "game-ranking-row";
+    const place = document.createElement("span");
+    place.className = "ranking-place";
+    place.textContent = `#${index + 1}`;
+    const link = document.createElement("a");
+    link.className = "game-ranking-cover";
+    link.href = game.href;
+    const image = document.createElement("img");
+    image.src = game.image;
+    image.alt = `Capa de ${game.title}`;
+    image.loading = "lazy";
+    link.append(image);
+
+    const info = document.createElement("a");
+    info.className = "game-ranking-info";
+    info.href = game.href;
+    const title = document.createElement("strong");
+    title.textContent = game.title;
+    const detail = document.createElement("span");
+    detail.textContent = game.votes ? `${game.votes} ${game.votes === 1 ? "voto" : "votos"}` : "Ainda sem votos";
+    info.append(title, detail);
+
+    const score = document.createElement("div");
+    score.className = "game-ranking-score";
+    const average = document.createElement("strong");
+    average.textContent = game.votes
+      ? `${game.average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5`
+      : "— / 5";
+    const stars = document.createElement("span");
+    stars.className = "game-ranking-stars";
+    stars.setAttribute("aria-label", game.votes ? `Média ${game.average.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} de 5` : "Sem votos");
+    for (let starIndex = 0; starIndex < 5; starIndex += 1) {
+      const star = document.createElement("span");
+      star.textContent = "★";
+      star.style.setProperty("--star-fill", `${Math.max(0, Math.min(1, game.average - starIndex)) * 100}%`);
+      stars.append(star);
+    }
+    score.append(average, stars);
+    row.append(place, link, info, score);
+    gameList.append(row);
+  });
+}
+
+async function loadGameRanking() {
+  gameStatus.textContent = "Carregando o ranking de games…";
+  try {
+    const votes = await getDocs(collection(db, "gameVotes"));
+    const groups = new Map();
+    for (const voteDoc of votes.docs) {
+      const vote = voteDoc.data();
+      if (!gameCatalog.some((game) => game.id === vote.gameId)) continue;
+      const rating = Number(vote.rating);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+      if (!groups.has(vote.gameId)) groups.set(vote.gameId, []);
+      groups.get(vote.gameId).push(rating);
+    }
+    renderGameRanking(groups);
+    gameStatus.textContent = "";
+  } catch (error) {
+    console.error(error);
+    gameStatus.textContent = "Não foi possível carregar as notas. Confira as regras do Firestore para gameVotes.";
+  }
+}
 
 function renderRanking(entries, currentUser) {
   list.replaceChildren();
@@ -86,3 +184,19 @@ async function loadRanking(user) {
 onAuthStateChanged(auth, (user) => {
   void loadRanking(user);
 });
+
+for (const tab of document.querySelectorAll("[data-ranking-tab]")) {
+  tab.addEventListener("click", () => {
+    const selected = tab.dataset.rankingTab;
+    for (const button of document.querySelectorAll("[data-ranking-tab]")) {
+      const active = button === tab;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    }
+    document.querySelector("#games-panel").hidden = selected !== "games";
+    document.querySelector("#users-panel").hidden = selected !== "users";
+  });
+}
+
+void loadGameRanking();

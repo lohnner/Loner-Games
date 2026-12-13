@@ -2,9 +2,9 @@
 
 ## Arquivos
 
-- `ranking.html`: página e navegação.
+- `ranking.html`: página com abas Games e Usuários; Games abre primeiro.
 - `ranking.css`: estilos do placar.
-- `ranking.js`: consulta os 100 maiores valores de XP.
+- `ranking.js`: calcula a média das avaliações dos games e consulta os 100 maiores valores de XP.
 - `leaderboard-data.js`: nível e sincronização segura dos campos públicos.
 
 ## Configuração manual do Firestore
@@ -47,7 +47,7 @@ service cloud.firestore {
                             && request.resource.data.keys().hasOnly(['gameId', 'uid', 'rating', 'updatedAt'])
                             && request.resource.data.uid == request.auth.uid
                             && request.resource.data.gameId is string
-                            && request.resource.data.gameId == 'the-last-of-us-part-i'
+                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run']
                             && request.resource.data.rating is int
                             && request.resource.data.rating >= 1
                             && request.resource.data.rating <= 5
@@ -60,4 +60,4 @@ service cloud.firestore {
 }
 ```
 
-Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. A média de The Last of Us Part I é calculada na página a partir dos votos públicos. Quando outros jogos ganharem avaliação, inclua seus IDs na regra `gameId` antes de habilitar os votos.
+Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. As médias dos jogos são calculadas a partir dos votos públicos. Ao adicionar outro jogo com avaliações, inclua o ID dele na lista `gameId` da regra antes de habilitar os votos.

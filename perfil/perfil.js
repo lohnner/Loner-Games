@@ -24,6 +24,13 @@ const gameCatalog = [
     category: "Ação e aventura",
     href: "../games/games/the-last-of-us-part-i.html",
     image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg"
+  },
+  {
+    id: "rob-run",
+    title: "ROB RUN",
+    category: "Ação e extração",
+    href: "../games/games/rob-run.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg?t=1795595062"
   }
 ];
 let currentProfileData = {};

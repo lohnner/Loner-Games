@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Veja os usuários com mais XP na comunidade Loner Games.">
+  <meta name="description" content="Veja os rankings de games e usuários da comunidade Loner Games.">
   <meta name="site-root" content="../">
   <title>Ranking | Loner Games</title>
   <link rel="stylesheet" href="../style.css?v=9">
-  <link rel="stylesheet" href="ranking.css?v=1">
+  <link rel="stylesheet" href="ranking.css?v=2">
   <script type="module" src="../script.js?v=4"></script>
-  <script type="module" src="ranking.js?v=2"></script>
+  <script type="module" src="ranking.js?v=3"></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,20 +31,33 @@
   <script src="../perfil/header-cache.js?v=1"></script>
 
   <main class="ranking-page">
-    <section class="ranking-intro">
-      <p class="ranking-eyebrow">PLACAR DA COMUNIDADE</p>
-      <h1>Ranking de usuários</h1>
-      <p>Quem acumulou mais experiência nas jornadas da Loner Games?</p>
-    </section>
-    <section class="ranking-board" aria-labelledby="ranking-heading">
-      <div class="ranking-board-heading">
-        <div><span>CLASSIFICAÇÃO GERAL</span><h2 id="ranking-heading">Top usuários por XP</h2></div>
-        <span class="ranking-limit">TOP 100</span>
+    <div class="ranking-tabs" role="tablist" aria-label="Tipo de ranking">
+      <button class="ranking-tab active" id="tab-games" type="button" role="tab" aria-selected="true" aria-controls="games-panel" data-ranking-tab="games">Games</button>
+      <button class="ranking-tab" id="tab-users" type="button" role="tab" aria-selected="false" aria-controls="users-panel" data-ranking-tab="users" tabindex="-1">Usuários</button>
+    </div>
+    <section class="ranking-panel" id="games-panel" role="tabpanel" aria-labelledby="tab-games">
+      <div class="ranking-board">
+        <div class="ranking-board-heading">
+          <div><span>MAIORES MÉDIAS</span><h1 id="games-heading">Ranking de games</h1></div>
+          <span class="ranking-limit">POR NOTA</span>
+        </div>
+        <p id="games-ranking-status" class="ranking-status" role="status" aria-live="polite">Carregando o ranking de games…</p>
+        <ol id="games-ranking-list" class="game-ranking-list"></ol>
+        <p id="games-ranking-empty" class="ranking-empty" hidden>Nenhum game recebeu votos ainda.</p>
+        <p class="ranking-footnote">Os games são classificados pela média das notas; em caso de empate, fica na frente o que tiver mais votos.</p>
       </div>
-      <p id="ranking-status" class="ranking-status" role="status" aria-live="polite">Carregando o ranking…</p>
-      <ol id="ranking-list" class="ranking-list"></ol>
-      <p id="ranking-empty" class="ranking-empty" hidden>Nenhum usuário apareceu no ranking ainda. Entre no jogo e ganhe seu primeiro XP!</p>
-      <p class="ranking-footnote">O ranking mostra o nick e o XP dos usuários. Atualiza quando eles entram no perfil ou registram uma atividade.</p>
+    </section>
+    <section class="ranking-panel" id="users-panel" role="tabpanel" aria-labelledby="tab-users" hidden>
+      <div class="ranking-board">
+        <div class="ranking-board-heading">
+          <div><span>CLASSIFICAÇÃO GERAL</span><h2 id="ranking-heading">Top usuários por XP</h2></div>
+          <span class="ranking-limit">TOP 100</span>
+        </div>
+        <p id="ranking-status" class="ranking-status" role="status" aria-live="polite">Carregando o ranking…</p>
+        <ol id="ranking-list" class="ranking-list"></ol>
+        <p id="ranking-empty" class="ranking-empty" hidden>Nenhum usuário apareceu no ranking ainda. Entre no jogo e ganhe seu primeiro XP!</p>
+        <p class="ranking-footnote">O ranking mostra o nick e o XP dos usuários. Atualiza quando eles entram no perfil ou registram uma atividade.</p>
+      </div>
     </section>
   </main>
 </body>
