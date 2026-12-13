@@ -7,7 +7,8 @@ const GAME_ID = "the-last-of-us-part-i";
 const RATING_XP = 25;
 const ratingButtons = [...document.querySelectorAll(".rating-star")];
 const ratingHint = document.querySelector("#rating-hint");
-const communityRating = document.querySelector("#community-rating");
+const communityRatingLabel = document.querySelector("#community-rating-label");
+const communityRatingStars = document.querySelector("#community-rating-stars");
 const status = document.querySelector("#game-action-status");
 const profileLink = document.querySelector("#finish-profile-link");
 
@@ -53,15 +54,23 @@ async function loadCommunityRating() {
   try {
     const votes = await getDocs(query(collection(db, "gameVotes"), where("gameId", "==", GAME_ID)));
     const values = votes.docs.map((vote) => Number(vote.data().rating)).filter((value) => Number.isInteger(value) && value >= 1 && value <= 5);
+    communityRatingStars.replaceChildren();
     if (!values.length) {
-      communityRating.textContent = "Média da comunidade: ainda sem votos.";
+      communityRatingLabel.textContent = "Média da comunidade: ainda sem votos.";
       return;
     }
     const average = values.reduce((sum, value) => sum + value, 0) / values.length;
-    communityRating.textContent = `Média da comunidade: ★ ${average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 5 · ${values.length} ${values.length === 1 ? "voto" : "votos"}`;
+    for (let index = 0; index < 5; index += 1) {
+      const star = document.createElement("span");
+      star.textContent = "★";
+      star.style.setProperty("--star-fill", `${Math.max(0, Math.min(1, average - index)) * 100}%`);
+      communityRatingStars.append(star);
+    }
+    communityRatingLabel.textContent = `Média da comunidade: ${average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 5 · ${values.length} ${values.length === 1 ? "voto" : "votos"}`;
   } catch (error) {
     console.error("Não foi possível carregar a média das avaliações:", error);
-    communityRating.textContent = "Média da comunidade indisponível.";
+    communityRatingLabel.textContent = "Média da comunidade indisponível.";
+    communityRatingStars.replaceChildren();
   }
 }
 
