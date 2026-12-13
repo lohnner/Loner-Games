@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+.container {
+  width: min(90%, 600px);
+  padding: 3rem;
+  text-align: center;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 1rem;
+}
+
+button {
+  padding: .75rem 1.25rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #7c3aed;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: #6d28d9; }
