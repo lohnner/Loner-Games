@@ -7,6 +7,7 @@ const account = document.querySelector("#conta-logada");
 const status = document.querySelector("#status-conta");
 const nickLabel = document.querySelector("#nick-usuario");
 const avatar = document.querySelector("#foto-usuario");
+const siteRoot = document.querySelector('meta[name="site-root"]')?.content || "./";
 
 function showStatus(message) {
   status.textContent = message;
@@ -58,7 +59,7 @@ loginButton.addEventListener("click", async () => {
     const result = await signInWithPopup(auth, new GoogleAuthProvider());
     const profileSnapshot = await getDoc(doc(db, "users", result.user.uid));
     if (!profileSnapshot.exists() || !profileSnapshot.data().nick) {
-      window.location.assign("perfil/perfil.html");
+      window.location.assign(`${siteRoot}perfil/perfil.html`);
       return;
     }
     showStatus("");
