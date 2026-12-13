@@ -50,7 +50,7 @@ async function loadCommunityRating() {
     const values = votes.docs.map((vote) => Number(vote.data().rating)).filter((value) => Number.isInteger(value) && value >= 1 && value <= 5);
     communityRatingStars.replaceChildren();
     if (!values.length) {
-      communityRatingLabel.textContent = "Média da comunidade: ainda sem votos.";
+      communityRatingLabel.textContent = "Avaliação da Comunidade - 0 votos";
       return;
     }
     const average = values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -60,10 +60,10 @@ async function loadCommunityRating() {
       star.style.setProperty("--star-fill", `${Math.max(0, Math.min(1, average - index)) * 100}%`);
       communityRatingStars.append(star);
     }
-    communityRatingLabel.textContent = `Média da comunidade: ${average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 5 · ${values.length} ${values.length === 1 ? "voto" : "votos"}`;
+    communityRatingLabel.textContent = `Avaliação da Comunidade - ${values.length} ${values.length === 1 ? "voto" : "votos"}`;
   } catch (error) {
     console.error("Não foi possível carregar a média das avaliações:", error);
-    communityRatingLabel.textContent = "Média da comunidade indisponível.";
+    communityRatingLabel.textContent = "Avaliação da Comunidade indisponível.";
     communityRatingStars.replaceChildren();
   }
 }

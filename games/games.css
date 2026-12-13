@@ -36,7 +36,7 @@
 .community-rating-stars { display: inline-flex; gap: 2px; font-size: clamp(26px, 4vw, 36px); line-height: 1; }
 .community-rating-stars span { color: transparent; background: linear-gradient(90deg, #ffd166 var(--star-fill), #555166 var(--star-fill)); background-clip: text; -webkit-background-clip: text; }
 .rating-stars { display: flex; align-items: center; gap: 5px; }
-.rating-star { padding: 1px; border: 0; background: transparent; color: #555166; font-size: clamp(19px, 2.6vw, 24px); line-height: 1; cursor: pointer; transition: color .15s ease, transform .15s ease; }
+.rating-star { padding: 1px; border: 0; background: transparent; color: #555166; font-size: clamp(17px, 2.2vw, 21px); line-height: 1; cursor: pointer; transition: color .15s ease, transform .15s ease; }
 .rating-star:hover:not(:disabled), .rating-star.selected { color: #ffd166; }
 .rating-star:hover:not(:disabled) { transform: translateY(-2px); }
 .rating-star:disabled { cursor: default; }
