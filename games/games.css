@@ -29,25 +29,21 @@
 .game-interaction-heading h2 { margin: 0; color: #f4f3ff; font-size: clamp(23px, 4vw, 32px); letter-spacing: -.04em; }
 .game-interaction-heading > p:last-child { margin: 10px 0 0; color: #aaa8bb; font-size: 14px; line-height: 1.6; }
 .game-action-panel { display: grid; gap: 0; padding: 0 22px; border: 1px solid #ffffff12; background: #0e0d17aa; }
-.game-rating-row, .completion-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; }
-.completion-row { border-top: 1px solid #ffffff12; }
-.game-rating-row h3, .completion-row h3 { margin: 0; color: #eeeafa; font-size: 15px; }
-.game-rating-row p, .completion-row p { margin: 5px 0 0; color: #9996aa; font-size: 12px; line-height: 1.5; }
+.game-rating-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; }
+.game-rating-row h3 { margin: 0; color: #eeeafa; font-size: 15px; }
+.game-rating-row p { margin: 5px 0 0; color: #9996aa; font-size: 12px; line-height: 1.5; }
+.game-rating-row .community-rating { color: #d2baff; font-weight: 750; }
 .rating-stars { display: flex; align-items: center; gap: 5px; }
 .rating-star { padding: 1px; border: 0; background: transparent; color: #555166; font-size: clamp(26px, 4vw, 36px); line-height: 1; cursor: pointer; transition: color .15s ease, transform .15s ease; }
 .rating-star:hover:not(:disabled), .rating-star.selected { color: #ffd166; }
 .rating-star:hover:not(:disabled) { transform: translateY(-2px); }
 .rating-star:disabled { cursor: default; }
-.complete-game-button { flex: 0 0 auto; padding: 11px 16px; border: 1px solid #805fe0; background: #261b3d; color: #e9ddff; font-size: 12px; font-weight: 800; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
-.complete-game-button:hover:not(:disabled) { border-color: #aa8bff; background: #38245c; }
-.complete-game-button.completed { border-color: #3aa981; background: #102d26; color: #9cf0cc; }
-.complete-game-button:disabled { cursor: not-allowed; opacity: .58; }
 .game-action-status { min-height: 20px; margin: 0; padding: 0 0 15px; color: #b59aff; font-size: 12px; }
 .game-action-status.success { color: #86efac; }
 .finish-profile-link { display: inline-flex; margin: 0 0 16px; color: #c9b5ff; font-size: 12px; font-weight: 750; }
 @media (max-width: 560px) {
   .game-interaction { margin-top: 36px; }
   .game-action-panel { padding: 0 15px; }
-  .game-rating-row, .completion-row { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .game-rating-row { align-items: flex-start; flex-direction: column; gap: 14px; }
   .rating-stars { gap: 8px; }
 }

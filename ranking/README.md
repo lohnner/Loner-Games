@@ -9,7 +9,7 @@
 
 ## Configuração manual do Firestore
 
-No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Os documentos de perfil continuam privados; a coleção pública `leaderboard` contém somente nick, foto pública do Google e XP.
+No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Os documentos de perfil continuam privados; a coleção pública `leaderboard` contém somente nick, foto pública do Google e XP. A coleção `gameVotes` publica apenas o identificador do jogo, o UID do Firebase e a nota (1 a 5), para calcular a média da comunidade; não publique e-mail ou nick nela.
 
 ```javascript
 rules_version = '2';
@@ -38,8 +38,26 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    match /gameVotes/{voteId} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+                            && request.resource.data.keys().hasAll(['gameId', 'uid', 'rating', 'updatedAt'])
+                            && request.resource.data.keys().hasOnly(['gameId', 'uid', 'rating', 'updatedAt'])
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.gameId is string
+                            && request.resource.data.gameId == 'the-last-of-us-part-i'
+                            && request.resource.data.rating is int
+                            && request.resource.data.rating >= 1
+                            && request.resource.data.rating <= 5
+                            && request.resource.data.updatedAt == request.time
+                            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.gameRatings[request.resource.data.gameId] == request.resource.data.rating;
+
+      allow delete: if false;
+    }
   }
 }
 ```
 
-Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar.
+Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. A média de The Last of Us Part I é calculada na página a partir dos votos públicos. Quando outros jogos ganharem avaliação, inclua seus IDs na regra `gameId` antes de habilitar os votos.

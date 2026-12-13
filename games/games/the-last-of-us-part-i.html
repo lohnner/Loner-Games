@@ -8,9 +8,9 @@
   <title>The Last of Us Part I | Loner Games</title>
   <link rel="stylesheet" href="../../style.css?v=9">
   <link rel="stylesheet" href="../../noticias/noticia.css?v=2">
-  <link rel="stylesheet" href="../games.css?v=2">
+  <link rel="stylesheet" href="../games.css?v=3">
   <script type="module" src="../../script.js?v=4"></script>
-  <script type="module" src="the-last-of-us-part-i.js?v=2"></script>
+  <script type="module" src="the-last-of-us-part-i.js?v=3"></script>
 </head>
 <body>
   <header class="site-header">
@@ -69,13 +69,14 @@
         <div class="game-interaction-heading">
           <p class="eyebrow">SUA JORNADA</p>
           <h2 id="game-interaction-title">O que você achou do jogo?</h2>
-          <p>Avalie de 1 a 5 estrelas ou marque quando terminar. Cada ação rende XP uma vez.</p>
+          <p>Vote de 1 a 5 estrelas, ganhe XP na primeira avaliação e veja a média da comunidade.</p>
         </div>
         <div class="game-action-panel">
           <div class="game-rating-row">
             <div>
               <h3>Sua avaliação</h3>
               <p id="rating-hint">Entre e escolha uma nota.</p>
+              <p id="community-rating" class="community-rating" role="status" aria-live="polite">Carregando média da comunidade…</p>
             </div>
             <div class="rating-stars" role="group" aria-label="Avalie de uma a cinco estrelas">
               <button class="rating-star" type="button" data-rating="1" aria-label="1 estrela" disabled>★</button>
@@ -84,13 +85,6 @@
               <button class="rating-star" type="button" data-rating="4" aria-label="4 estrelas" disabled>★</button>
               <button class="rating-star" type="button" data-rating="5" aria-label="5 estrelas" disabled>★</button>
             </div>
-          </div>
-          <div class="completion-row">
-            <div>
-              <h3>Terminou o jogo?</h3>
-              <p id="completion-hint">Marque como zerado para registrar no perfil e ganhar XP.</p>
-            </div>
-            <button id="complete-game" class="complete-game-button" type="button" disabled>Marcar como zerado</button>
           </div>
           <p id="game-action-status" class="game-action-status" role="status" aria-live="polite">Entre com Google para avaliar e registrar seu progresso.</p>
           <a id="finish-profile-link" class="finish-profile-link" href="../../perfil/perfil.html" hidden>Conclua seu perfil para participar</a>

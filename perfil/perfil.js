@@ -115,7 +115,6 @@ function renderProfile(user, nick, data = currentProfileData) {
 
 function renderProgress(data = {}) {
   const totalXp = Math.max(0, Math.floor(Number(data.xp) || 0));
-  const completed = Object.entries(data.completedGames || {}).filter(([, value]) => value === true);
   const ratings = Object.entries(data.gameRatings || {}).filter(([, value]) => Number.isInteger(value) && value >= 1 && value <= 5);
 
   // Cada nível custa 100 XP a mais que o anterior, sem um nível máximo.
@@ -132,7 +131,6 @@ function renderProgress(data = {}) {
   $("#xp-progress").setAttribute("aria-valuenow", String(progress));
   const nextLevel = (level + 1).toLocaleString("pt-BR");
   $("#xp-next-label").textContent = `${xpIntoLevel.toLocaleString("pt-BR")} de ${xpForNextLevel.toLocaleString("pt-BR")} XP para o nível ${nextLevel}`;
-  $("#completed-count").textContent = completed.length.toLocaleString("pt-BR");
   $("#rated-count").textContent = ratings.length.toLocaleString("pt-BR");
   renderGameLibrary(data, $("#library-search").value);
 }
@@ -146,7 +144,6 @@ function renderGameLibrary(data = {}, query = "") {
 
   for (const game of games) {
     const rating = Number(data.gameRatings?.[game.id]) || 0;
-    const completed = data.completedGames?.[game.id] === true;
     const card = document.createElement("a");
     card.className = "profile-game-card";
     card.href = game.href;
@@ -168,13 +165,10 @@ function renderGameLibrary(data = {}, query = "") {
     title.textContent = game.title;
     const details = document.createElement("div");
     details.className = "profile-game-details";
-    const completion = document.createElement("span");
-    completion.className = completed ? "game-status-chip is-completed" : "game-status-chip";
-    completion.textContent = completed ? "Zerou o jogo" : "Ainda não zerou";
     const score = document.createElement("span");
     score.className = rating ? "game-rating-chip has-rating" : "game-rating-chip";
     score.textContent = rating ? `★ Votou ${rating} de 5 estrelas` : "Ainda não votou";
-    details.append(completion, score);
+    details.append(score);
     copy.append(category, title, details);
     card.append(art, copy);
     library.append(card);
