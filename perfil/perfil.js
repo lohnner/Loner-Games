@@ -167,7 +167,7 @@ function renderGameLibrary(data = {}, query = "") {
     details.className = "profile-game-details";
     const score = document.createElement("span");
     score.className = rating ? "game-rating-chip has-rating" : "game-rating-chip";
-    score.textContent = rating ? `★ Votou ${rating} de 5 estrelas` : "Ainda não votou";
+    score.textContent = rating ? `${rating} estrelas` : "Ainda não votou";
     details.append(score);
     copy.append(category, title, details);
     card.append(art, copy);
