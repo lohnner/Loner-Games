@@ -16,9 +16,15 @@ const title = $("#titulo");
 const description = $("#descricao");
 const profileCard = document.querySelector(".profile-card");
 
-const gameTitles = {
-  "the-last-of-us-part-i": "The Last of Us Part I"
-};
+const gameCatalog = [
+  {
+    id: "the-last-of-us-part-i",
+    title: "The Last of Us Part I",
+    category: "Ação e aventura",
+    href: "../games/games/the-last-of-us-part-i.html",
+    image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg"
+  }
+];
 let currentProfileData = {};
 
 function showStatus(message, success = false) {
@@ -122,42 +128,54 @@ function renderProgress(data = {}) {
   $("#xp-total").textContent = `${totalXp.toLocaleString("pt-BR")} XP`;
   $("#xp-progress-fill").style.width = `${progress}%`;
   $("#xp-progress").setAttribute("aria-valuenow", String(progress));
-  $("#xp-next-label").textContent = `${xpIntoLevel.toLocaleString("pt-BR")} de ${xpForNextLevel.toLocaleString("pt-BR")} XP para o nível ${ (level + 1).toLocaleString("pt-BR") }`;
+  const nextLevel = (level + 1).toLocaleString("pt-BR");
+  $("#xp-next-label").textContent = `${xpIntoLevel.toLocaleString("pt-BR")} de ${xpForNextLevel.toLocaleString("pt-BR")} XP para o nível ${nextLevel}`;
   $("#completed-count").textContent = completed.length.toLocaleString("pt-BR");
   $("#rated-count").textContent = ratings.length.toLocaleString("pt-BR");
+  renderGameLibrary(data, $("#library-search").value);
+}
 
-  const completedList = $("#completed-game-list");
-  completedList.replaceChildren();
-  if (completed.length) {
-    for (const [gameId] of completed) {
-      const item = document.createElement("li");
-      item.textContent = gameTitles[gameId] || gameId;
-      completedList.append(item);
-    }
-  } else {
-    const empty = document.createElement("li");
-    empty.className = "profile-list-empty";
-    empty.textContent = "Seus jogos zerados aparecerão aqui.";
-    completedList.append(empty);
-  }
+function renderGameLibrary(data = {}, query = "") {
+  const library = $("#profile-game-library");
+  const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+  const games = gameCatalog.filter((game) => `${game.title} ${game.category}`.toLocaleLowerCase("pt-BR").includes(normalizedQuery));
+  library.replaceChildren();
+  $("#library-empty").hidden = games.length > 0;
 
-  const ratedList = $("#rated-game-list");
-  ratedList.replaceChildren();
-  if (ratings.length) {
-    for (const [gameId, rating] of ratings) {
-      const item = document.createElement("li");
-      const name = document.createElement("span");
-      const score = document.createElement("strong");
-      name.textContent = gameTitles[gameId] || gameId;
-      score.textContent = `${rating}/5 ★`;
-      item.append(name, score);
-      ratedList.append(item);
-    }
-  } else {
-    const empty = document.createElement("li");
-    empty.className = "profile-list-empty";
-    empty.textContent = "Suas avaliações aparecerão aqui.";
-    ratedList.append(empty);
+  for (const game of games) {
+    const rating = Number(data.gameRatings?.[game.id]) || 0;
+    const completed = data.completedGames?.[game.id] === true;
+    const card = document.createElement("a");
+    card.className = "profile-game-card";
+    card.href = game.href;
+
+    const art = document.createElement("div");
+    art.className = "profile-game-art";
+    const image = document.createElement("img");
+    image.src = game.image;
+    image.alt = `Capa de ${game.title}`;
+    image.loading = "lazy";
+    art.append(image);
+
+    const copy = document.createElement("div");
+    copy.className = "profile-game-copy";
+    const category = document.createElement("span");
+    category.className = "profile-game-category";
+    category.textContent = game.category;
+    const title = document.createElement("h4");
+    title.textContent = game.title;
+    const details = document.createElement("div");
+    details.className = "profile-game-details";
+    const completion = document.createElement("span");
+    completion.className = completed ? "game-status-chip is-completed" : "game-status-chip";
+    completion.textContent = completed ? "Zerado" : "Não concluído";
+    const score = document.createElement("span");
+    score.className = rating ? "game-rating-chip has-rating" : "game-rating-chip";
+    score.textContent = rating ? `${rating}/5 ★` : "Sem avaliação";
+    details.append(completion, score);
+    copy.append(category, title, details);
+    card.append(art, copy);
+    library.append(card);
   }
 }
 
@@ -216,6 +234,10 @@ $("#sair").addEventListener("click", async () => {
     console.error(error);
     showStatus("Não foi possível sair da conta. Tente novamente.");
   }
+});
+
+$("#library-search").addEventListener("input", (event) => {
+  renderGameLibrary(currentProfileData, event.currentTarget.value);
 });
 
 
