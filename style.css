@@ -34,7 +34,7 @@ a { color: inherit; }
 }
 .brand { justify-self: start; color: #fff; font-size: 14px; font-weight: 900; letter-spacing: .18em; text-decoration: none; white-space: nowrap; }
 .brand span { color: #b59aff; }
-.main-nav { justify-self: center; height: 100%; display: flex; align-items: center; }
+.main-nav { justify-self: center; height: 100%; display: flex; align-items: center; gap: 24px; }
 .nav-link { position: relative; padding: 13px 5px; color: #aaa8bb; font-size: 14px; font-weight: 650; text-decoration: none; }
 .nav-link:hover, .nav-link.active { color: #fff; }
 .nav-link.active::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px; background: #a78bfa; content: ""; }
