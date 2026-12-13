@@ -6,7 +6,6 @@ import { syncLeaderboardEntry } from "../../ranking/leaderboard-data.js?v=1";
 const GAME_ID = "the-last-of-us-part-i";
 const RATING_XP = 25;
 const ratingButtons = [...document.querySelectorAll(".rating-star")];
-const ratingHint = document.querySelector("#rating-hint");
 const communityRatingLabel = document.querySelector("#community-rating-label");
 const communityRatingStars = document.querySelector("#community-rating-stars");
 const status = document.querySelector("#game-action-status");
@@ -34,20 +33,15 @@ function renderActions() {
   }
 
   if (!currentUser) {
-    ratingHint.textContent = "Entre e escolha uma nota.";
     profileLink.hidden = true;
     return;
   }
   if (!profileData?.nick) {
-    ratingHint.textContent = "Finalize seu perfil para liberar as avaliações.";
     profileLink.hidden = false;
     return;
   }
 
   profileLink.hidden = true;
-  ratingHint.textContent = currentRating
-    ? `Sua nota: ${currentRating} de 5 estrelas. Alterar a nota não repete o bônus de XP.`
-    : `Sua primeira avaliação deste jogo rende ${RATING_XP} XP.`;
 }
 
 async function loadCommunityRating() {

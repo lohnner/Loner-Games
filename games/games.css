@@ -29,10 +29,10 @@
 .game-interaction-heading h2 { margin: 0; color: #f4f3ff; font-size: clamp(23px, 4vw, 32px); letter-spacing: -.04em; }
 .game-interaction-heading > p:last-child { margin: 10px 0 0; color: #aaa8bb; font-size: 14px; line-height: 1.6; }
 .game-action-panel { display: grid; gap: 0; padding: 0 22px; border: 1px solid #ffffff12; background: #0e0d17aa; }
-.game-rating-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 0; }
+.game-rating-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 21px 0; }
 .game-rating-row h3 { margin: 0; color: #eeeafa; font-size: 15px; }
-.game-rating-row p { margin: 5px 0 0; color: #9996aa; font-size: 12px; line-height: 1.5; }
-.game-rating-row .community-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 9px; color: #d2baff; font-weight: 750; }
+.personal-rating, .community-rating { display: flex; flex-direction: column; gap: 8px; }
+.community-rating { align-items: flex-end; color: #d2baff; font-size: 12px; font-weight: 750; text-align: right; }
 .community-rating-stars { display: inline-flex; gap: 2px; font-size: clamp(26px, 4vw, 36px); line-height: 1; }
 .community-rating-stars span { color: transparent; background: linear-gradient(90deg, #ffd166 var(--star-fill), #555166 var(--star-fill)); background-clip: text; -webkit-background-clip: text; }
 .rating-stars { display: flex; align-items: center; gap: 5px; }
@@ -46,6 +46,6 @@
 @media (max-width: 560px) {
   .game-interaction { margin-top: 36px; }
   .game-action-panel { padding: 0 15px; }
-  .game-rating-row { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .game-rating-row { align-items: stretch; flex-direction: column; gap: 18px; }
   .rating-stars { gap: 8px; }
 }
