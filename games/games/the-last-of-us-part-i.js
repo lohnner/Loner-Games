@@ -1,6 +1,7 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { doc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "../../perfil/firebase.js?v=2";
+import { syncLeaderboardEntry } from "../../ranking/leaderboard-data.js?v=1";
 
 const GAME_ID = "the-last-of-us-part-i";
 const RATING_XP = 25;
@@ -112,6 +113,8 @@ async function saveRating(rating) {
     });
     const { xpAwarded, ...savedData } = result;
     profileData = savedData;
+    try { await syncLeaderboardEntry(db, user, profileData); }
+    catch (error) { console.warn("Ranking ainda não sincronizado:", error); }
     renderActions();
     showStatus(xpAwarded ? `Avaliação salva! Você ganhou ${xpAwarded} XP.` : "Sua avaliação foi atualizada!", true);
   } catch (error) {
@@ -146,6 +149,8 @@ async function markCompleted() {
     });
     const { xpAwarded, ...savedData } = result;
     profileData = savedData;
+    try { await syncLeaderboardEntry(db, user, profileData); }
+    catch (error) { console.warn("Ranking ainda não sincronizado:", error); }
     renderActions();
     showStatus(xpAwarded ? `Jogo registrado como zerado! Você ganhou ${xpAwarded} XP.` : "Este jogo já está registrado no seu perfil.", true);
   } catch (error) {

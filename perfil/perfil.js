@@ -1,6 +1,7 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js?v=3";
+import { syncLeaderboardEntry } from "../ranking/leaderboard-data.js?v=1";
 
 const $ = (seletor) => document.querySelector(seletor);
 const loginButton = $("#entrar-google");
@@ -76,6 +77,7 @@ onAuthStateChanged(auth, async (user) => {
       const nick = currentProfileData.nick;
       renderAccount(user, nick);
       renderProfile(user, nick, currentProfileData);
+      void syncLeaderboardEntry(db, user, currentProfileData).catch((error) => console.warn("Ranking ainda não sincronizado:", error));
     } else {
       renderAccount(user, "Definir nick");
       title.textContent = "Escolha seu nick";
@@ -218,6 +220,7 @@ nickForm.addEventListener("submit", async (event) => {
     currentProfileData = { ...currentProfileData, nick };
     renderAccount(currentUser, nick);
     renderProfile(currentUser, nick, currentProfileData);
+    void syncLeaderboardEntry(db, currentUser, currentProfileData).catch((error) => console.warn("Ranking ainda não sincronizado:", error));
     showStatus("Perfil criado com sucesso!", true);
   } catch (error) {
     console.error(error);
