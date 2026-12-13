@@ -22,14 +22,25 @@ function renderRanking(entries) {
     const avatar = document.createElement("span");
     avatar.className = "ranking-avatar";
     avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = (player.nick || "?").trim().slice(0, 1).toLocaleUpperCase("pt-BR");
+    const initial = (player.nick || "?").trim().slice(0, 1).toLocaleUpperCase("pt-BR");
+    avatar.textContent = initial;
+    if (player.photoURL) {
+      const photo = document.createElement("img");
+      photo.className = "ranking-avatar-image";
+      photo.src = player.photoURL;
+      photo.alt = "";
+      photo.loading = "lazy";
+      photo.referrerPolicy = "no-referrer";
+      photo.addEventListener("error", () => { photo.remove(); avatar.textContent = initial; }, { once: true });
+      avatar.replaceChildren(photo);
+    }
 
     const info = document.createElement("span");
     info.className = "ranking-player";
     const nick = document.createElement("strong");
-    nick.textContent = player.nick || "Jogador";
+    nick.textContent = player.nick || "Usuário";
     const level = document.createElement("span");
-    level.textContent = `Nível ${levelForXp(player.xp)} · Loner Games`;
+    level.textContent = `Nível ${levelForXp(player.xp)}`;
     info.append(nick, level);
 
     const xp = document.createElement("strong");

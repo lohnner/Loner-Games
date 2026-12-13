@@ -11,6 +11,7 @@ export async function syncLeaderboardEntry(db, user, profileData) {
   const xp = Math.max(0, Math.floor(Number(profileData.xp) || 0));
   await setDoc(doc(db, "leaderboard", user.uid), {
     nick: profileData.nick,
+    photoURL: user.photoURL || "",
     xp,
     updatedAt: serverTimestamp()
   });
