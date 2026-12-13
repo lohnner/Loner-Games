@@ -8,8 +8,9 @@
   <title>The Last of Us Part I | Loner Games</title>
   <link rel="stylesheet" href="../../style.css?v=9">
   <link rel="stylesheet" href="../../noticias/noticia.css?v=2">
-  <link rel="stylesheet" href="../games.css?v=1">
+  <link rel="stylesheet" href="../games.css?v=2">
   <script type="module" src="../../script.js?v=4"></script>
+  <script type="module" src="the-last-of-us-part-i.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -35,7 +36,6 @@
       <header class="article-heading">
         <p class="article-category">PLAYSTATION STUDIOS <span>•</span> AÇÃO E AVENTURA</p>
         <h1>The Last of Us Part I</h1>
-        <p class="article-deck">Uma jornada inesquecível de sobrevivência, esperança e conexão em um mundo tomado por uma infecção devastadora.</p>
       </header>
       <figure class="article-cover game-detail-cover">
         <img src="https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg" alt="Arte oficial de The Last of Us Part I com Ellie e Joel em uma cidade em ruínas" fetchpriority="high">
@@ -64,6 +64,37 @@
           <a class="back-home" href="../games.html">← Voltar para Games</a>
         </aside>
       </div>
+      <section class="game-interaction" aria-labelledby="game-interaction-title">
+        <div class="game-interaction-heading">
+          <p class="eyebrow">SUA JORNADA</p>
+          <h2 id="game-interaction-title">O que você achou do jogo?</h2>
+          <p>Avalie de 1 a 5 estrelas ou marque quando terminar. Cada ação rende XP uma vez.</p>
+        </div>
+        <div class="game-action-panel">
+          <div class="game-rating-row">
+            <div>
+              <h3>Sua avaliação</h3>
+              <p id="rating-hint">Entre e escolha uma nota.</p>
+            </div>
+            <div class="rating-stars" role="group" aria-label="Avalie de uma a cinco estrelas">
+              <button class="rating-star" type="button" data-rating="1" aria-label="1 estrela" disabled>★</button>
+              <button class="rating-star" type="button" data-rating="2" aria-label="2 estrelas" disabled>★</button>
+              <button class="rating-star" type="button" data-rating="3" aria-label="3 estrelas" disabled>★</button>
+              <button class="rating-star" type="button" data-rating="4" aria-label="4 estrelas" disabled>★</button>
+              <button class="rating-star" type="button" data-rating="5" aria-label="5 estrelas" disabled>★</button>
+            </div>
+          </div>
+          <div class="completion-row">
+            <div>
+              <h3>Terminou o jogo?</h3>
+              <p id="completion-hint">Marque como zerado para registrar no perfil e ganhar XP.</p>
+            </div>
+            <button id="complete-game" class="complete-game-button" type="button" disabled>Marcar como zerado</button>
+          </div>
+          <p id="game-action-status" class="game-action-status" role="status" aria-live="polite">Entre com Google para avaliar e registrar seu progresso.</p>
+          <a id="finish-profile-link" class="finish-profile-link" href="../../perfil/perfil.html" hidden>Conclua seu perfil para participar</a>
+        </div>
+      </section>
     </article>
   </main>
 </body>

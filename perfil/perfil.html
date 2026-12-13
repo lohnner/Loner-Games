@@ -6,8 +6,8 @@
   <meta name="description" content="Entre na Loner Games com sua conta Google e configure seu perfil.">
   <title>Perfil | Loner Games</title>
   <link rel="stylesheet" href="../style.css?v=9">
-  <link rel="stylesheet" href="perfil.css?v=3">
-  <script type="module" src="perfil.js?v=4"></script>
+  <link rel="stylesheet" href="perfil.css?v=4">
+  <script type="module" src="perfil.js?v=5"></script>
 </head>
 <body>
   <header class="site-header">
@@ -48,6 +48,22 @@
       <p class="signed-label">Você está conectado como</p>
       <h2 id="nome-nick"></h2>
       <p id="email" class="email"></p>
+      <section id="player-progress" class="player-progress" aria-labelledby="progress-title">
+        <div class="progress-heading">
+          <div><p class="progress-overline">NÍVEL DO JOGADOR</p><h3 id="progress-title">Nível <span id="player-level">1</span></h3></div>
+          <strong id="xp-total">0 XP</strong>
+        </div>
+        <div id="xp-progress" class="xp-track" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xp-progress-fill"></span></div>
+        <p id="xp-next-label" class="xp-next-label">0 de 100 XP para o próximo nível</p>
+        <div class="player-stat-grid">
+          <div class="player-stat"><span>Jogos zerados</span><strong id="completed-count">0</strong></div>
+          <div class="player-stat"><span>Jogos avaliados</span><strong id="rated-count">0</strong></div>
+        </div>
+        <div class="profile-game-lists">
+          <section><h4>Jogos zerados</h4><ul id="completed-game-list"></ul></section>
+          <section><h4>Minhas avaliações</h4><ul id="rated-game-list"></ul></section>
+        </div>
+      </section>
       <button id="sair" class="secondary-button" type="button">Sair da conta</button>
     </section>
 

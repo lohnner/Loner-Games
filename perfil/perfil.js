@@ -14,6 +14,12 @@ const accountNick = $("#nick-usuario");
 const accountAvatar = $("#foto-usuario");
 const title = $("#titulo");
 const description = $("#descricao");
+const profileCard = document.querySelector(".profile-card");
+
+const gameTitles = {
+  "the-last-of-us-part-i": "The Last of Us Part I"
+};
+let currentProfileData = {};
 
 function showStatus(message, success = false) {
   status.textContent = message;
@@ -43,6 +49,8 @@ onAuthStateChanged(auth, async (user) => {
   showStatus("");
   if (!user) {
     window.LonerHeaderCache?.clear();
+    currentProfileData = {};
+    profileCard.classList.remove("profile-card--dashboard");
     renderAccount(null);
     signedIn.hidden = true;
     nickForm.hidden = true;
@@ -58,9 +66,10 @@ onAuthStateChanged(auth, async (user) => {
     const userRef = doc(db, "users", user.uid);
     const userSnapshot = await getDoc(userRef);
     if (userSnapshot.exists() && userSnapshot.data().nick) {
-      const nick = userSnapshot.data().nick;
+      currentProfileData = userSnapshot.data();
+      const nick = currentProfileData.nick;
       renderAccount(user, nick);
-      renderProfile(user, nick);
+      renderProfile(user, nick, currentProfileData);
     } else {
       renderAccount(user, "Definir nick");
       title.textContent = "Escolha seu nick";
@@ -78,9 +87,10 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-function renderProfile(user, nick) {
+function renderProfile(user, nick, data = currentProfileData) {
   nickForm.hidden = true;
   signedIn.hidden = false;
+  profileCard.classList.add("profile-card--dashboard");
   title.textContent = "Seu perfil";
   description.textContent = "Boas-vindas à Loner Games.";
   $("#nome-nick").textContent = nick;
@@ -91,6 +101,63 @@ function renderProfile(user, nick) {
     avatar.hidden = false;
   } else {
     avatar.hidden = true;
+  }
+  renderProgress(data);
+}
+
+function renderProgress(data = {}) {
+  const totalXp = Math.max(0, Math.floor(Number(data.xp) || 0));
+  const completed = Object.entries(data.completedGames || {}).filter(([, value]) => value === true);
+  const ratings = Object.entries(data.gameRatings || {}).filter(([, value]) => Number.isInteger(value) && value >= 1 && value <= 5);
+
+  // Cada nível custa 100 XP a mais que o anterior, sem um nível máximo.
+  const transitions = Math.max(0, Math.floor((-75 + Math.sqrt(5625 + 100 * totalXp)) / 50));
+  const level = transitions + 1;
+  const xpAtLevelStart = 25 * transitions * transitions + 75 * transitions;
+  const xpIntoLevel = totalXp - xpAtLevelStart;
+  const xpForNextLevel = 100 + 50 * transitions;
+  const progress = Math.min(100, Math.floor((xpIntoLevel / xpForNextLevel) * 100));
+
+  $("#player-level").textContent = level.toLocaleString("pt-BR");
+  $("#xp-total").textContent = `${totalXp.toLocaleString("pt-BR")} XP`;
+  $("#xp-progress-fill").style.width = `${progress}%`;
+  $("#xp-progress").setAttribute("aria-valuenow", String(progress));
+  $("#xp-next-label").textContent = `${xpIntoLevel.toLocaleString("pt-BR")} de ${xpForNextLevel.toLocaleString("pt-BR")} XP para o nível ${ (level + 1).toLocaleString("pt-BR") }`;
+  $("#completed-count").textContent = completed.length.toLocaleString("pt-BR");
+  $("#rated-count").textContent = ratings.length.toLocaleString("pt-BR");
+
+  const completedList = $("#completed-game-list");
+  completedList.replaceChildren();
+  if (completed.length) {
+    for (const [gameId] of completed) {
+      const item = document.createElement("li");
+      item.textContent = gameTitles[gameId] || gameId;
+      completedList.append(item);
+    }
+  } else {
+    const empty = document.createElement("li");
+    empty.className = "profile-list-empty";
+    empty.textContent = "Seus jogos zerados aparecerão aqui.";
+    completedList.append(empty);
+  }
+
+  const ratedList = $("#rated-game-list");
+  ratedList.replaceChildren();
+  if (ratings.length) {
+    for (const [gameId, rating] of ratings) {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      const score = document.createElement("strong");
+      name.textContent = gameTitles[gameId] || gameId;
+      score.textContent = `${rating}/5 ★`;
+      item.append(name, score);
+      ratedList.append(item);
+    }
+  } else {
+    const empty = document.createElement("li");
+    empty.className = "profile-list-empty";
+    empty.textContent = "Suas avaliações aparecerão aqui.";
+    ratedList.append(empty);
   }
 }
 
@@ -129,9 +196,10 @@ nickForm.addEventListener("submit", async (event) => {
       email: currentUser.email || "",
       displayName: currentUser.displayName || "",
       createdAt: serverTimestamp()
-    });
+    }, { merge: true });
+    currentProfileData = { ...currentProfileData, nick };
     renderAccount(currentUser, nick);
-    renderProfile(currentUser, nick);
+    renderProfile(currentUser, nick, currentProfileData);
     showStatus("Perfil criado com sucesso!", true);
   } catch (error) {
     console.error(error);
