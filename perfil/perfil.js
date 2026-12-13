@@ -30,7 +30,7 @@ const gameCatalog = [
     title: "ROB RUN",
     category: "Ação e extração",
     href: "../games/games/rob-run.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg?t=1795595062"
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062"
   }
 ];
 let currentProfileData = {};

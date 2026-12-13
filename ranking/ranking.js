@@ -19,7 +19,7 @@ const gameCatalog = [
   {
     id: "rob-run",
     title: "ROB RUN",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
     href: "../games/games/rob-run.html"
   }
 ];
