@@ -11,12 +11,12 @@ body {
   min-height: 100vh;
   margin: 0;
   display: block;
-  padding: 0;
+  padding: var(--site-header-height, 56px) 0 0;
   background: radial-gradient(ellipse at 50% 0%, #302052 0, #131321 42%, #090a12 78%);
 }
 .profile-card {
   width: min(100%, 460px);
-  margin: 72px auto 42px;
+  margin: 42px auto 42px;
   padding: 42px;
   text-align: center;
   background: rgba(20, 20, 34, .94);

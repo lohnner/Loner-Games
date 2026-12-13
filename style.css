@@ -1,4 +1,5 @@
 :root {
+  --site-header-height: 56px;
   color-scheme: dark;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f4f3ff;
@@ -11,14 +12,17 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  padding-top: var(--site-header-height);
   background: radial-gradient(ellipse at 75% 2%, #302052 0, #131321 38%, #090a12 76%);
 }
 a { color: inherit; }
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 1000;
-  min-height: 56px;
+  width: 100%;
+  height: var(--site-header-height);
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
@@ -59,32 +63,17 @@ a { color: inherit; }
 .account-avatar { width: 38px; height: 38px; border: 2px solid #a78bfa; border-radius: 50%; object-fit: cover; }
 .account-nick { max-width: 150px; overflow: hidden; color: #f4f3ff; font-size: 14px; font-weight: 700; text-overflow: ellipsis; text-decoration: none; white-space: nowrap; }
 .account-nick:hover { color: #c4b5fd; }
-.hero-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 9px; background: #8b5cf6; color: #fff; font-weight: 750; text-decoration: none; transition: background .15s ease, transform .15s ease; }
-.hero-button:hover { transform: translateY(-1px); background: #7c3aed; }
 .account-status { position: absolute; top: calc(100% + 6px); right: 0; width: max-content; max-width: min(90vw, 360px); color: #fca5a5; font-size: 12px; text-align: right; }
-.hero { width: min(100% - 40px, 1120px); min-height: 510px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 70px 0 86px; }
-.eyebrow { margin: 0 0 14px; color: #b59aff; font-size: 11px; font-weight: 850; letter-spacing: .17em; }
-.hero h1 { margin: 0; font-size: clamp(46px, 7vw, 78px); line-height: 1.02; letter-spacing: -.06em; }
-.hero h1 span { color: #b59aff; }
-.hero-copy { max-width: 530px; margin: 22px 0 28px; color: #aaa8bb; font-size: 17px; line-height: 1.7; }
-.hero-button { min-height: 48px; padding: 0 19px; font-size: 14px; }
-.hero-button span { font-size: 20px; line-height: 1; }
-.home-content { width: min(100% - 40px, 1120px); display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 28px; margin: 0 auto 64px; padding: 32px; border: 1px solid #343249; border-radius: 16px; background: #141422d9; }
-.content-mark { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid #8b5cf688; border-radius: 20px; background: linear-gradient(145deg, #8b5cf633, #201a35); color: #c4b5fd; font-size: 25px; font-weight: 900; letter-spacing: -.08em; }
-.home-content .eyebrow { margin-bottom: 8px; }
-.home-content h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.03em; }
-.home-content p:last-child { max-width: 620px; margin: 0; color: #aaa8bb; line-height: 1.65; }
-.news-section { width: min(100% - 40px, 1120px); margin: 0 auto 72px; }
+.news-section { width: min(100% - 40px, 1120px); margin: 0 auto 72px; padding-top: 34px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 18px; }
-.section-heading .eyebrow { margin-bottom: 7px; }
 .section-heading h2 { margin: 0; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.04em; }
 .news-card { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 300px; overflow: hidden; border: 1px solid #3b3653; border-radius: 0; background: linear-gradient(120deg, #1c1a2a, #11111c); text-decoration: none; box-shadow: 0 18px 48px #0003; transition: border-color .2s ease, box-shadow .2s ease; }
 .news-card:hover { border-color: #8b5cf6; box-shadow: 0 18px 48px #0003; }
-.news-card-image { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #171521; }
+.news-card-image { position: relative; align-self: stretch; min-height: 0; overflow: hidden; background: #171521; }
 .news-card-image::after { position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, #0a0914a6, transparent); content: ""; }
 .news-card-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; }
 .news-tag { position: absolute; z-index: 1; left: 22px; bottom: 20px; padding: 7px 10px; border: 1px solid #ffffff4a; border-radius: 99px; background: #100f1dbb; color: #e8ddff; font-size: 10px; font-weight: 850; letter-spacing: .14em; backdrop-filter: blur(8px); }
-.news-card-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 42px); }
+.news-card-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(20px, 2.6vw, 30px); }
 .news-date { margin: 0 0 15px; color: #b59aff; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
 .news-date span { margin: 0 7px; color: #6f668e; }
 .news-card h3 { max-width: 470px; margin: 0 0 13px; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.045em; }
@@ -94,20 +83,17 @@ a { color: inherit; }
 .news-card:hover .news-read span { transform: translateX(4px); }
 [hidden] { display: none !important; }
 @media (max-width: 700px) {
-  .site-header { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 20px; }
+  :root { --site-header-height: 100px; }
+  .site-header { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 10px 20px; }
   .main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
   .account-area { grid-row: 1; grid-column: 2; }
   .account-user { gap: 7px; }
   .account-avatar { width: 32px; height: 32px; }
   .account-nick { max-width: 82px; font-size: 12px; }
   .google-button { min-height: 40px; padding: 8px 10px; font-size: 12px; }
-  .hero { min-height: 440px; padding: 62px 0; }
-  .hero-copy { font-size: 15px; }
-  .home-content { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
-  .content-mark { width: 64px; height: 64px; border-radius: 15px; }
   .news-section { margin-bottom: 52px; }
   .news-card { grid-template-columns: 1fr; }
-  .news-card-image { min-height: 0; }
+  .news-card-image { min-height: 0; aspect-ratio: 16 / 9; }
   .news-card-copy { padding: 24px; }
 }
 @media (max-width: 390px) {
