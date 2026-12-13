@@ -14,6 +14,7 @@ function showStatus(message) {
 }
 
 function showLoggedOut() {
+  window.LonerHeaderCache?.clear();
   loginButton.hidden = false;
   account.hidden = true;
 }
@@ -21,7 +22,9 @@ function showLoggedOut() {
 async function showLoggedIn(user) {
   loginButton.hidden = true;
   account.hidden = false;
-  nickLabel.textContent = user.displayName || "Jogador";
+  const cached = window.LonerHeaderCache?.read();
+  const initialNick = cached?.uid === user.uid ? cached.nick : (user.displayName || "Jogador");
+  nickLabel.textContent = initialNick;
   avatar.hidden = !user.photoURL;
   if (user.photoURL) {
     avatar.src = user.photoURL;
@@ -33,8 +36,10 @@ async function showLoggedIn(user) {
     const nick = profileSnapshot.exists() ? profileSnapshot.data().nick : "";
     if (nick) {
       nickLabel.textContent = nick;
+      window.LonerHeaderCache?.save(user, nick);
     } else {
       nickLabel.textContent = "Definir nick";
+      window.LonerHeaderCache?.save(user, "Definir nick");
       showStatus("Seu perfil precisa de um nick. Abra Ir para o Perfil para concluir o cadastro.");
     }
   } catch (error) {

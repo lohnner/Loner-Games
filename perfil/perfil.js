@@ -26,7 +26,9 @@ function renderAccount(user, nick = "") {
   accountStatus.textContent = "";
   if (!user) return;
 
-  accountNick.textContent = nick || user.displayName || "Jogador";
+  const cached = window.LonerHeaderCache?.read();
+  accountNick.textContent = nick || (cached?.uid === user.uid ? cached.nick : "") || user.displayName || "Jogador";
+  window.LonerHeaderCache?.save(user, accountNick.textContent);
   accountAvatar.hidden = !user.photoURL;
   if (user.photoURL) {
     accountAvatar.src = user.photoURL;
@@ -40,6 +42,7 @@ onAuthStateChanged(auth, async (user) => {
   currentUser = user;
   showStatus("");
   if (!user) {
+    window.LonerHeaderCache?.clear();
     renderAccount(null);
     signedIn.hidden = true;
     nickForm.hidden = true;
