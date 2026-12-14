@@ -1,4 +1,17 @@
 (() => {
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const scriptUrl = document.currentScript?.src;
+    if (scriptUrl) {
+      const siteRoot = new URL("../", scriptUrl);
+      navigator.serviceWorker.register(new URL("sw.js", siteRoot), {
+        scope: siteRoot.pathname,
+        updateViaCache: "none"
+      }).then((registration) => registration.update()).catch((error) => {
+        console.warn("Não foi possível ativar a atualização automática do site:", error);
+      });
+    }
+  }
+
   const key = "lonerGamesHeaderAccount";
   const read = () => {
     try { return JSON.parse(localStorage.getItem(key) || "null"); }
