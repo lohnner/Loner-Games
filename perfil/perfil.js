@@ -37,7 +37,7 @@ const gameCatalog = [
     title: "EXODUS",
     category: "RPG e ficção científica",
     href: "../games/games/exodus.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/header.jpg"
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902"
   }
 ];
 let currentProfileData = {};
