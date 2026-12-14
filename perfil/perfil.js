@@ -40,7 +40,7 @@ function showStatus(message, success = false) {
   status.classList.toggle("success", success);
 }
 
-function renderAccount(user, nick = "") {
+function renderAccount(user, nick = "", xp) {
   loginButton.hidden = Boolean(user);
   account.hidden = !user;
   accountStatus.textContent = "";
@@ -48,7 +48,7 @@ function renderAccount(user, nick = "") {
 
   const cached = window.LonerHeaderCache?.read();
   accountNick.textContent = nick || (cached?.uid === user.uid ? cached.nick : "") || user.displayName || "Jogador";
-  window.LonerHeaderCache?.save(user, accountNick.textContent);
+  window.LonerHeaderCache?.save(user, accountNick.textContent, xp);
   accountAvatar.hidden = !user.photoURL;
   if (user.photoURL) {
     accountAvatar.src = user.photoURL;
@@ -82,7 +82,7 @@ onAuthStateChanged(auth, async (user) => {
     if (userSnapshot.exists() && userSnapshot.data().nick) {
       currentProfileData = userSnapshot.data();
       const nick = currentProfileData.nick;
-      renderAccount(user, nick);
+      renderAccount(user, nick, currentProfileData.xp);
       renderProfile(user, nick, currentProfileData);
       void syncLeaderboardEntry(db, user, currentProfileData).catch((error) => console.warn("Ranking ainda não sincronizado:", error));
     } else {
@@ -219,7 +219,7 @@ nickForm.addEventListener("submit", async (event) => {
       createdAt: serverTimestamp()
     }, { merge: true });
     currentProfileData = { ...currentProfileData, nick };
-    renderAccount(currentUser, nick);
+    renderAccount(currentUser, nick, currentProfileData.xp);
     renderProfile(currentUser, nick, currentProfileData);
     void syncLeaderboardEntry(db, currentUser, currentProfileData).catch((error) => console.warn("Ranking ainda não sincronizado:", error));
     showStatus("Perfil criado com sucesso!", true);

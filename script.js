@@ -25,6 +25,7 @@ async function showLoggedIn(user) {
   const cached = window.LonerHeaderCache?.read();
   const initialNick = cached?.uid === user.uid ? cached.nick : (user.displayName || "Jogador");
   nickLabel.textContent = initialNick;
+  window.LonerHeaderCache?.renderProgress(cached?.uid === user.uid ? cached.xp : 0);
   avatar.hidden = !user.photoURL;
   if (user.photoURL) {
     avatar.src = user.photoURL;
@@ -33,13 +34,14 @@ async function showLoggedIn(user) {
 
   try {
     const profileSnapshot = await getDoc(doc(db, "users", user.uid));
-    const nick = profileSnapshot.exists() ? profileSnapshot.data().nick : "";
+    const profileData = profileSnapshot.exists() ? profileSnapshot.data() : {};
+    const nick = profileData.nick || "";
     if (nick) {
       nickLabel.textContent = nick;
-      window.LonerHeaderCache?.save(user, nick);
+      window.LonerHeaderCache?.save(user, nick, profileData.xp);
     } else {
       nickLabel.textContent = "Definir nick";
-      window.LonerHeaderCache?.save(user, "Definir nick");
+      window.LonerHeaderCache?.save(user, "Definir nick", 0);
       showStatus("Seu perfil precisa de um nick. Abra Ir para o Perfil para concluir o cadastro.");
     }
   } catch (error) {
