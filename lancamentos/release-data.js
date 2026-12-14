@@ -1,0 +1,60 @@
+// Uma data completa é removida da lista no dia seguinte ao lançamento.
+// Quando só há um ano confirmado, o jogo fica listado nesse ano e sai ao virar o ano.
+export const releases = [
+  {
+    id: "tomb-raider-legacy-of-atlantis",
+    title: "Tomb Raider: Legacy of Atlantis",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",
+    gamePath: "games/games/tomb-raider-legacy-of-atlantis.html",
+    releaseDate: "2027-02-12",
+    dateLabel: "12 de fevereiro de 2027",
+    platforms: "PC, PS5, XBOX SERIES X|S E SWITCH 2"
+  },
+  {
+    id: "exodus",
+    title: "EXODUS",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902",
+    gamePath: "games/games/exodus.html",
+    releaseDate: "2027-04-07",
+    dateLabel: "7 de abril de 2027",
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
+    id: "back-4-blood-2",
+    title: "Back 4 Blood 2",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559",
+    gamePath: "games/games/back-4-blood-2.html",
+    releaseDate: "2027-05-27",
+    dateLabel: "27 de maio de 2027",
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
+    id: "judas",
+    title: "Judas",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
+    gamePath: "games/games/judas.html",
+    releaseDate: "2027",
+    dateLabel: "2027 · data a confirmar",
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  }
+];
+
+function sortKey(value) {
+  const [year, month = "01", day = "01"] = value.split("-");
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
+export function getUpcomingReleases(now = new Date()) {
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return releases
+    .filter((release) => release.releaseDate.length === 4
+      ? Number(release.releaseDate) >= now.getFullYear()
+      : release.releaseDate >= today)
+    .sort((a, b) => sortKey(a.releaseDate).localeCompare(sortKey(b.releaseDate)) || a.title.localeCompare(b.title, "pt-BR"));
+}
+
+export function scheduleReleaseRefresh() {
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  setTimeout(() => location.reload(), Math.max(1000, nextMidnight - now.getTime() + 250));
+}

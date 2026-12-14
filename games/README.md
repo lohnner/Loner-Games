@@ -9,5 +9,11 @@
 - `games/exodus.html` e `games/exodus.js`: página, nota individual, XP e média de EXODUS.
 - `games/tomb-raider-legacy-of-atlantis.html` e `games/tomb-raider-legacy-of-atlantis.js`: página, nota individual, XP e média de Tomb Raider: Legacy of Atlantis.
 - `games/back-4-blood-2.html` e `games/back-4-blood-2.js`: página, nota individual, XP e média de Back 4 Blood 2.
+- `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
 
 Os IDs de jogos avaliáveis também aparecem no catálogo do ranking e no perfil. Ao cadastrar outro jogo, atualize esses catálogos e permita o ID novo na regra `gameVotes` de `ranking/README.md`.
+
+## Lançamentos
+
+- `../lancamentos/release-data.js` é a fonte única de datas, capas e plataformas. A home mostra automaticamente os três próximos; a página Lançamentos mostra todos os próximos.
+- Datas completas saem no dia seguinte ao lançamento. Jogos com apenas o ano anunciado ficam listados durante esse ano e saem quando o ano termina; atualize o registro assim que o dia oficial for divulgado.

@@ -39,6 +39,12 @@ const gameCatalog = [
     title: "Back 4 Blood 2",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559",
     href: "../games/games/back-4-blood-2.html"
+  },
+  {
+    id: "judas",
+    title: "Judas",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
+    href: "../games/games/judas.html"
   }
 ];
 

@@ -3,6 +3,7 @@
 .releases-heading h1 { margin: 0; color: #f4f3ff; font-size: clamp(30px, 4vw, 38px); line-height: 1; letter-spacing: -.045em; }
 .releases-heading > p { margin: 0; color: #aaa8bb; font-size: 13px; }
 .releases-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.releases-empty { grid-column: 1 / -1; padding: 36px 20px; border: 1px dashed #50466d; color: #aaa8bb; text-align: center; }
 .release-card .game-card-copy { flex: 1; align-items: stretch; justify-content: flex-start; }
 .release-card .game-card-copy h2 { margin: 0; color: #f4f3ff; font-size: clamp(18px, 2vw, 22px); line-height: 1.2; letter-spacing: -.035em; }
 .release-date { min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: auto 0 0; padding: 16px 8px 0; color: #d8c7ff; text-align: center; }

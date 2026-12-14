@@ -8,6 +8,7 @@
   <title>Home | Loner Games</title>
   <link rel="stylesheet" href="style.css?v=16">
   <script type="module" src="script.js?v=5"></script>
+  <script type="module" src="lancamentos/home-releases.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -57,44 +58,7 @@
       <div class="section-heading">
         <h2 id="upcoming-title">Próximos lançamentos</h2>
       </div>
-      <div class="home-upcoming-grid">
-        <a class="home-release-card" href="games/games/tomb-raider-legacy-of-atlantis.html">
-          <div class="home-release-art">
-            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732" alt="Arte oficial de Tomb Raider: Legacy of Atlantis" loading="lazy">
-          </div>
-          <div class="home-release-copy">
-            <h3 class="home-release-title--compact">Tomb Raider: Legacy of Atlantis</h3>
-            <div class="home-release-date">
-              <span>LANÇAMENTO · PC, PS5, XBOX SERIES X|S E SWITCH 2</span>
-              <time datetime="2027-02-12">12 de fevereiro de 2027</time>
-            </div>
-          </div>
-        </a>
-        <a class="home-release-card" href="games/games/exodus.html">
-          <div class="home-release-art">
-            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902" alt="Arte oficial de EXODUS" loading="lazy">
-          </div>
-          <div class="home-release-copy">
-            <h3>EXODUS</h3>
-            <div class="home-release-date">
-              <span>LANÇAMENTO · PC, PLAYSTATION 5 E XBOX SERIES X|S</span>
-              <time datetime="2027-04-07">7 de abril de 2027</time>
-            </div>
-          </div>
-        </a>
-        <a class="home-release-card" href="games/games/back-4-blood-2.html">
-          <div class="home-release-art">
-            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559" alt="Arte oficial de Back 4 Blood 2" loading="lazy">
-          </div>
-          <div class="home-release-copy">
-            <h3>Back 4 Blood 2</h3>
-            <div class="home-release-date">
-              <span>LANÇAMENTO · PC, PLAYSTATION 5 E XBOX SERIES X|S</span>
-              <time datetime="2027-05-27">27 de maio de 2027</time>
-            </div>
-          </div>
-        </a>
-      </div>
+      <div class="home-upcoming-grid" id="home-upcoming-grid" aria-live="polite"></div>
     </section>
   </main>
 </body>
