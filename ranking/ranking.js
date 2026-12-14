@@ -67,11 +67,11 @@ function renderGameRanking(voteGroups) {
     score.className = "game-ranking-score";
     const average = document.createElement("strong");
     average.textContent = game.votes
-      ? `${game.average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5`
+      ? `${Math.round(game.average)} / 5`
       : "— / 5";
     const stars = document.createElement("span");
     stars.className = "game-ranking-stars";
-    stars.setAttribute("aria-label", game.votes ? `Média ${game.average.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} de 5` : "Sem votos");
+    stars.setAttribute("aria-label", game.votes ? `Média ${Math.round(game.average)} de 5` : "Sem votos");
     for (let starIndex = 0; starIndex < 5; starIndex += 1) {
       const star = document.createElement("span");
       star.textContent = "★";
