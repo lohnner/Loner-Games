@@ -27,6 +27,12 @@ const gameCatalog = [
     title: "EXODUS",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902",
     href: "../games/games/exodus.html"
+  },
+  {
+    id: "tomb-raider-legacy-of-atlantis",
+    title: "Tomb Raider: Legacy of Atlantis",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",
+    href: "../games/games/tomb-raider-legacy-of-atlantis.html"
   }
 ];
 
