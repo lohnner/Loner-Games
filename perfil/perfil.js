@@ -45,6 +45,13 @@ const gameCatalog = [
     category: "Ação e aventura",
     href: "../games/games/tomb-raider-legacy-of-atlantis.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732"
+  },
+  {
+    id: "back-4-blood-2",
+    title: "Back 4 Blood 2",
+    category: "FPS cooperativo e ação",
+    href: "../games/games/back-4-blood-2.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559"
   }
 ];
 let currentProfileData = {};

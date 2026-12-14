@@ -47,7 +47,7 @@ service cloud.firestore {
                             && request.resource.data.keys().hasOnly(['gameId', 'uid', 'rating', 'updatedAt'])
                             && request.resource.data.uid == request.auth.uid
                             && request.resource.data.gameId is string
-                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run', 'exodus', 'tomb-raider-legacy-of-atlantis']
+                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run', 'exodus', 'tomb-raider-legacy-of-atlantis', 'back-4-blood-2']
                             && request.resource.data.rating is int
                             && request.resource.data.rating >= 1
                             && request.resource.data.rating <= 5
@@ -60,4 +60,4 @@ service cloud.firestore {
 }
 ```
 
-Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. As médias dos jogos são calculadas a partir dos votos públicos. Ao adicionar outro jogo com avaliações, inclua o ID dele na lista `gameId` da regra antes de habilitar os votos. Para EXODUS, use o ID `exodus`; para Tomb Raider: Legacy of Atlantis, use `tomb-raider-legacy-of-atlantis`.
+Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. As médias dos jogos são calculadas a partir dos votos públicos. Ao adicionar outro jogo com avaliações, inclua o ID dele na lista `gameId` da regra antes de habilitar os votos. Para EXODUS, use o ID `exodus`; para Tomb Raider: Legacy of Atlantis, use `tomb-raider-legacy-of-atlantis`; para Back 4 Blood 2, use `back-4-blood-2`.
