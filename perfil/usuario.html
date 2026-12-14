@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Veja o perfil público e as avaliações de um usuário da Loner Games.">
+  <meta name="site-root" content="../">
+  <title>Perfil do usuário | Loner Games</title>
+  <link rel="stylesheet" href="../style.css?v=12">
+  <link rel="stylesheet" href="perfil.css?v=9">
+  <script type="module" src="../script.js?v=5"></script>
+  <script type="module" src="usuario.js?v=1"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Loner Games, página inicial">LONER <span>GAMES</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link" href="../index.html">HOME</a>
+      <a class="nav-link" href="../games/games.html">GAMES</a>
+      <a class="nav-link" href="../noticias/noticias.html">NOTÍCIAS</a>
+      <a class="nav-link" href="../lancamentos/lancamentos.html">LANÇAMENTOS</a>
+      <a class="nav-link" href="../ranking/ranking.html">RANKING</a>
+    </nav>
+    <div class="account-area">
+      <button class="google-button" id="entrar-google" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.72 5.99c4.51-4.18 7.06-10.33 7.06-17.64z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.12.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.19 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Entrar com Google</span>
+      </button>
+      <div class="account-user" id="conta-logada" hidden><img class="account-avatar" id="foto-usuario" alt=""><a class="account-nick" id="nick-usuario" href="perfil.html"></a></div>
+      <span class="account-status" id="status-conta" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+  <script src="header-cache.js?v=3"></script>
+
+  <main class="public-profile-page">
+    <p class="progress-overline">PERFIL DA COMUNIDADE</p>
+    <p id="public-profile-status" class="public-profile-status" role="status" aria-live="polite">Carregando perfil…</p>
+    <div id="public-profile-content" hidden>
+      <section class="public-profile-summary" aria-labelledby="public-profile-nick">
+        <div class="public-profile-identity">
+          <div id="public-profile-avatar" class="public-profile-avatar" aria-hidden="true">?</div>
+          <div><p class="progress-overline">JOGADOR</p><h1 id="public-profile-nick">Usuário</h1></div>
+        </div>
+        <div class="public-profile-xp">
+          <div class="public-profile-xp-heading"><strong id="public-profile-level">Nível 1</strong><span id="public-profile-xp-total">0 XP</span></div>
+          <div id="public-profile-xp-track" class="xp-track" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="public-profile-xp-fill"></span></div>
+          <p id="public-profile-xp-label" class="xp-next-label"></p>
+        </div>
+      </section>
+
+      <section class="profile-game-section" aria-labelledby="public-favorites-title">
+        <div class="profile-library-heading"><div><p class="progress-overline">SUA COLEÇÃO</p><h3 id="public-favorites-title">Jogos favoritos</h3></div></div>
+        <div id="public-favorite-games" class="profile-favorite-grid"></div>
+        <p id="public-favorites-empty" class="library-empty" hidden>Nenhum jogo favorito escolhido.</p>
+      </section>
+
+      <section class="profile-game-section" aria-labelledby="public-recent-title">
+        <div class="profile-library-heading"><div><p class="progress-overline">SUA ATIVIDADE</p><h3 id="public-recent-title">Últimos jogos avaliados</h3></div></div>
+        <div id="public-recent-games" class="profile-recent-grid"></div>
+        <p id="public-recent-empty" class="library-empty" hidden>Este usuário ainda não avaliou jogos.</p>
+      </section>
+      <a class="public-profile-back" href="../ranking/ranking.html">← Voltar ao ranking</a>
+    </div>
+  </main>
+</body>
+</html>

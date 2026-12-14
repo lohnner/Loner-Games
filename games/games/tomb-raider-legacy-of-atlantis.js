@@ -1,7 +1,7 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, query, runTransaction, serverTimestamp, setDoc, where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "../../perfil/firebase.js?v=2";
-import { syncLeaderboardEntry } from "../../ranking/leaderboard-data.js?v=1";
+import { syncLeaderboardEntry } from "../../ranking/leaderboard-data.js?v=2";
 
 const GAME_ID = "tomb-raider-legacy-of-atlantis";
 const RATING_XP = 25;

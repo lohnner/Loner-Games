@@ -1,7 +1,7 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js?v=3";
-import { syncLeaderboardEntry } from "../ranking/leaderboard-data.js?v=1";
+import { syncLeaderboardEntry } from "../ranking/leaderboard-data.js?v=2";
 import { gameCatalog } from "./game-catalog.js?v=1";
 
 const $ = (seletor) => document.querySelector(seletor);
@@ -329,6 +329,11 @@ async function saveFavoriteSelection(slot, selectedGameId) {
     currentProfileData = { ...currentProfileData, favoriteGameIds: nextFavorites };
     renderFavoriteGames(currentProfileData, currentRecentVotes);
     favoritePicker.close();
+    try {
+      await syncLeaderboardEntry(db, currentUser, currentProfileData);
+    } catch (error) {
+      console.warn("Favoritos salvos, mas o perfil público ainda não foi atualizado:", error);
+    }
     showStatus("Seus jogos favoritos foram atualizados.", true);
   } catch (error) {
     console.error(error);

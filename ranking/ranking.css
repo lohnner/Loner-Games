@@ -12,13 +12,15 @@
 .ranking-status { margin: 0; padding: 18px 26px 0; color: #b69bff; font-size: 12px; }
 .ranking-status:empty { display: none; }
 .ranking-list { display: grid; gap: 8px; margin: 0; padding: 18px; list-style: none; }
-.ranking-row { min-width: 0; display: grid; grid-template-columns: 42px 46px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 13px 15px; border: 1px solid #ffffff0c; background: #ffffff04; }
+.ranking-row { min-width: 0; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 13px 15px; border: 1px solid #ffffff0c; background: #ffffff04; }
 .ranking-place { color: #8f8b9e; font-size: 14px; font-weight: 850; text-align: center; }
 .ranking-row:nth-child(1) .ranking-place { color: #ffd166; }
 .ranking-row:nth-child(2) .ranking-place { color: #d4d7e2; }
 .ranking-row:nth-child(3) .ranking-place { color: #e2a273; }
 .ranking-avatar { width: 42px; height: 42px; display: grid; place-items: center; overflow: hidden; border: 1px solid #8066bb; border-radius: 50%; background: linear-gradient(145deg, #392761, #1b1728); color: #e6d9ff; font-size: 14px; font-weight: 900; }
 .ranking-avatar-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ranking-user-link { min-width: 0; display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.ranking-user-link:hover .ranking-player strong { color: #cbb7ff; }
 .ranking-player { min-width: 0; }
 .ranking-player strong { display: block; overflow: hidden; color: #f3f0ff; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .ranking-player span { display: block; margin-top: 4px; color: #918da3; font-size: 10px; }
@@ -44,9 +46,10 @@
   .ranking-tab { flex: 1; padding: 10px 12px; }
   .ranking-board-heading { padding: 19px; }
   .ranking-list { padding: 12px; }
-  .ranking-row { grid-template-columns: 30px 38px minmax(0, 1fr); gap: 10px; padding: 11px 9px; }
+  .ranking-row { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 11px 9px; }
   .ranking-avatar { width: 36px; height: 36px; }
-  .ranking-xp { grid-column: 3; margin-top: -3px; font-size: 11px; }
+  .ranking-user-link { gap: 10px; }
+  .ranking-xp { grid-column: 2; margin-top: -3px; font-size: 11px; }
   .ranking-player strong { font-size: 12px; }
   .ranking-status, .ranking-empty { padding-right: 18px; padding-left: 18px; }
   .ranking-footnote { padding-right: 18px; padding-left: 18px; }

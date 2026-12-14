@@ -1,7 +1,7 @@
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "../perfil/firebase.js?v=2";
-import { levelForXp, syncLeaderboardEntry } from "./leaderboard-data.js?v=1";
+import { levelForXp, syncLeaderboardEntry } from "./leaderboard-data.js?v=2";
 
 const list = document.querySelector("#ranking-list");
 const status = document.querySelector("#ranking-status");
@@ -160,6 +160,12 @@ function renderRanking(entries, currentUser) {
       avatar.replaceChildren(photo);
     }
 
+    const userLink = document.createElement("a");
+    userLink.className = "ranking-user-link";
+    userLink.href = `../perfil/usuario.html?uid=${encodeURIComponent(player.id)}`;
+    userLink.setAttribute("aria-label", `Ver perfil de ${player.nick || "usuário"}`);
+    userLink.append(avatar);
+
     const info = document.createElement("span");
     info.className = "ranking-player";
     const nick = document.createElement("strong");
@@ -167,12 +173,13 @@ function renderRanking(entries, currentUser) {
     const level = document.createElement("span");
     level.textContent = `Nível ${levelForXp(player.xp)}`;
     info.append(nick, level);
+    userLink.append(info);
 
     const xp = document.createElement("strong");
     xp.className = "ranking-xp";
     xp.textContent = `${Math.max(0, Number(player.xp) || 0).toLocaleString("pt-BR")} XP`;
 
-    row.append(place, avatar, info, xp);
+    row.append(place, userLink, xp);
     list.append(row);
   });
 }

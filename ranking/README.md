@@ -9,7 +9,7 @@
 
 ## Configuração manual do Firestore
 
-No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Os documentos de perfil continuam privados; a coleção pública `leaderboard` contém somente nick, foto pública do Google e XP. A coleção `gameVotes` publica apenas o identificador do jogo, o UID do Firebase e a nota (1 a 5), para calcular a média da comunidade; não publique e-mail ou nick nela.
+No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Os documentos `users` continuam privados; a coleção pública `leaderboard` contém nick, foto pública do Google, XP e IDs de até três jogos favoritos para montar os perfis públicos. A coleção `gameVotes` publica apenas o identificador do jogo, o UID do Firebase e a nota (1 a 5), para calcular médias e exibir avaliações; não publique e-mail ou nick nela.
 
 ```javascript
 rules_version = '2';
@@ -26,14 +26,17 @@ service cloud.firestore {
 
       allow create, update: if request.auth != null
                             && request.auth.uid == userId
-                            && request.resource.data.keys().hasAll(['nick', 'photoURL', 'xp', 'updatedAt'])
-                            && request.resource.data.keys().hasOnly(['nick', 'photoURL', 'xp', 'updatedAt'])
+                            && request.resource.data.keys().hasAll(['nick', 'photoURL', 'xp', 'favoriteGameIds', 'updatedAt'])
+                            && request.resource.data.keys().hasOnly(['nick', 'photoURL', 'xp', 'favoriteGameIds', 'updatedAt'])
                             && request.resource.data.nick is string
                             && request.resource.data.nick == get(/databases/$(database)/documents/users/$(userId)).data.nick
                             && request.resource.data.photoURL is string
                             && request.resource.data.photoURL.size() <= 2048
                             && request.resource.data.xp is int
                             && request.resource.data.xp == get(/databases/$(database)/documents/users/$(userId)).data.get('xp', 0)
+                            && request.resource.data.favoriteGameIds is list
+                            && request.resource.data.favoriteGameIds.size() <= 3
+                            && request.resource.data.favoriteGameIds == get(/databases/$(database)/documents/users/$(userId)).data.get('favoriteGameIds', [])
                             && request.resource.data.updatedAt == request.time;
 
       allow delete: if false;
