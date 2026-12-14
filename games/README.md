@@ -10,6 +10,7 @@
 - `games/tomb-raider-legacy-of-atlantis.html` e `games/tomb-raider-legacy-of-atlantis.js`: página, nota individual, XP e média de Tomb Raider: Legacy of Atlantis.
 - `games/back-4-blood-2.html` e `games/back-4-blood-2.js`: página, nota individual, XP e média de Back 4 Blood 2.
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
+- `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
 
 Os IDs de jogos avaliáveis também aparecem no catálogo do ranking e no perfil. Ao cadastrar outro jogo, atualize esses catálogos e permita o ID novo na regra `gameVotes` de `ranking/README.md`.
 

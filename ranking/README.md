@@ -50,7 +50,7 @@ service cloud.firestore {
                             && request.resource.data.keys().hasOnly(['gameId', 'uid', 'rating', 'updatedAt'])
                             && request.resource.data.uid == request.auth.uid
                             && request.resource.data.gameId is string
-                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run', 'exodus', 'tomb-raider-legacy-of-atlantis', 'back-4-blood-2', 'judas']
+                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run', 'exodus', 'tomb-raider-legacy-of-atlantis', 'back-4-blood-2', 'judas', 'stranger-than-heaven']
                             && request.resource.data.rating is int
                             && request.resource.data.rating >= 1
                             && request.resource.data.rating <= 5

@@ -41,6 +41,12 @@ const gameCatalog = [
     href: "../games/games/back-4-blood-2.html"
   },
   {
+    id: "stranger-than-heaven",
+    title: "STRANGER THAN HEAVEN",
+    image: "https://cdn.akamai.steamstatic.com/steam/apps/4260840/header.jpg",
+    href: "../games/games/stranger-than-heaven.html"
+  },
+  {
     id: "judas",
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",

@@ -35,6 +35,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559"
   },
   {
+    id: "stranger-than-heaven",
+    title: "STRANGER THAN HEAVEN",
+    category: "Ação e aventura",
+    href: "../games/games/stranger-than-heaven.html",
+    image: "https://cdn.akamai.steamstatic.com/steam/apps/4260840/header.jpg"
+  },
+  {
     id: "judas",
     title: "Judas",
     category: "Ação e ficção científica",

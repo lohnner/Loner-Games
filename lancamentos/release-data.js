@@ -2,6 +2,15 @@
 // Jogos sem data exata não entram na home e aparecem no fim da página Lançamentos.
 export const releases = [
   {
+    id: "stranger-than-heaven",
+    title: "STRANGER THAN HEAVEN",
+    image: "https://cdn.akamai.steamstatic.com/steam/apps/4260840/header.jpg",
+    gamePath: "games/games/stranger-than-heaven.html",
+    releaseDate: "2027-01-15",
+    dateLabel: "15 de janeiro de 2027",
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
     id: "tomb-raider-legacy-of-atlantis",
     title: "Tomb Raider: Legacy of Atlantis",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",
