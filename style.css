@@ -89,7 +89,8 @@ a { color: inherit; }
 @media (max-width: 700px) {
   :root { --site-header-height: 108px; }
   .site-header { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 10px 20px; }
-  .main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+  .main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; gap: clamp(7px, 2vw, 14px); }
+  .nav-link { padding-right: 2px; padding-left: 2px; font-size: 11px; }
   .account-area { grid-row: 1; grid-column: 2; }
   .account-user { gap: 7px; }
   .account-avatar { width: 32px; height: 32px; }

@@ -1,0 +1,16 @@
+.releases-page { width: min(100% - 40px, 1120px); margin: 0 auto; padding: 48px 0 82px; }
+.releases-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+.releases-heading h1 { margin: 0; color: #f4f3ff; font-size: clamp(30px, 4vw, 38px); line-height: 1; letter-spacing: -.045em; }
+.releases-heading > p { margin: 0; color: #aaa8bb; font-size: 13px; }
+.releases-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.release-card .game-card-copy { flex: 1; align-items: stretch; justify-content: flex-start; }
+.release-card .game-card-copy h2 { margin: 0; color: #f4f3ff; font-size: clamp(18px, 2vw, 22px); line-height: 1.2; letter-spacing: -.035em; }
+.release-date { min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: auto 0 0; padding: 16px 8px 0; color: #d8c7ff; text-align: center; }
+.release-date span { color: #aaa4bd; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.release-date time { font-size: 15px; font-weight: 800; }
+@media (max-width: 900px) { .releases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .releases-page { width: min(100% - 28px, 1120px); padding-top: 34px; }
+  .releases-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+}
+@media (max-width: 430px) { .releases-grid { grid-template-columns: 1fr; } }
