@@ -7,7 +7,7 @@
   <meta name="site-root" content="../">
   <title>Games | Loner Games</title>
   <link rel="stylesheet" href="../style.css?v=9">
-  <link rel="stylesheet" href="games.css?v=3">
+  <link rel="stylesheet" href="games.css?v=4">
   <script type="module" src="../script.js?v=4"></script>
 </head>
 <body>
@@ -30,33 +30,62 @@
   <script src="../perfil/header-cache.js?v=1"></script>
 
   <main class="games-page">
-    <section aria-labelledby="catalog-title">
-      <div class="games-section-title"><span>EM DESTAQUE</span><h2 id="catalog-title">Explore os jogos</h2></div>
-      <a class="game-card" href="games/the-last-of-us-part-i.html">
-        <div class="game-card-art">
-          <img src="https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg" alt="Arte oficial de The Last of Us Part I com Ellie e Joel" loading="lazy">
-          <span class="game-card-label">PLAYSTATION STUDIOS</span>
-        </div>
-        <div class="game-card-copy">
-          <p class="game-kicker">AÇÃO • AVENTURA • SOBREVIVÊNCIA</p>
-          <h3>The Last of Us Part I</h3>
-          <p>Acompanhe Joel e Ellie em uma jornada emocionante por um mundo transformado por uma infecção devastadora.</p>
-          <span class="game-card-link">Ver jogo <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="game-card" href="games/rob-run.html">
-        <div class="game-card-art">
-          <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062" alt="Arte oficial de ROB RUN" loading="lazy">
-          <span class="game-card-label">KEFIR</span>
-        </div>
-        <div class="game-card-copy">
-          <p class="game-kicker">AÇÃO • CRIME • EXTRAÇÃO</p>
-          <h3>ROB RUN</h3>
-          <p>Explore Looty Bay, monte seu grupo e tente sobreviver a uma disputa multiplayer por recursos e influência.</p>
-          <span class="game-card-link">Ver jogo <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
+    <section class="games-catalog" aria-labelledby="catalog-title">
+      <div class="games-catalog-heading">
+        <div class="games-section-title"><span>CATÁLOGO</span><h2 id="catalog-title">Explore os jogos</h2><p>Encontre seu próximo jogo para conhecer.</p></div>
+        <label class="games-search"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Buscar por jogo, gênero ou estúdio..." autocomplete="off" aria-label="Buscar jogos"><kbd>/</kbd></label>
+      </div>
+      <div class="games-results" id="games-results" role="status" aria-live="polite">2 jogos</div>
+      <div class="games-grid" id="games-grid">
+        <a class="game-card" href="games/the-last-of-us-part-i.html" data-search="the last of us part i tlou ação aventura sobrevivência naughty dog playstation sony">
+          <div class="game-card-art">
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031" alt="Arte de The Last of Us Part I" loading="lazy">
+            <span class="game-card-label">PLAYSTATION STUDIOS</span>
+          </div>
+          <div class="game-card-copy">
+            <div class="game-card-meta"><span>Ação</span><span>Aventura</span><span>Sobrevivência</span></div>
+            <h3>The Last of Us Part I</h3>
+            <p>Acompanhe Joel e Ellie em uma jornada por um mundo transformado por uma infecção devastadora.</p>
+            <span class="game-card-link">Ver jogo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="game-card" href="games/rob-run.html" data-search="rob run ação crime extração kefir multiplayer sobrevivência">
+          <div class="game-card-art">
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062" alt="Arte oficial de ROB RUN" loading="lazy">
+            <span class="game-card-label">KEFIR</span>
+          </div>
+          <div class="game-card-copy">
+            <div class="game-card-meta"><span>Ação</span><span>Crime</span><span>Extração</span></div>
+            <h3>ROB RUN</h3>
+            <p>Explore Looty Bay, monte seu grupo e sobreviva à disputa multiplayer por recursos e influência.</p>
+            <span class="game-card-link">Ver jogo <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+      <p class="games-no-results" id="games-no-results" hidden>Nenhum jogo encontrado. Tente outro nome, gênero ou estúdio.</p>
     </section>
   </main>
+  <script>
+    const gameSearch = document.querySelector('#game-search');
+    const gameCards = [...document.querySelectorAll('.game-card')];
+    const gamesResults = document.querySelector('#games-results');
+    const gamesNoResults = document.querySelector('#games-no-results');
+    document.addEventListener('keydown', event => {
+      const typing = event.target instanceof HTMLElement && (event.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName));
+      if (event.key === '/' && !typing) { event.preventDefault(); gameSearch.focus(); }
+      if (event.key === 'Escape' && document.activeElement === gameSearch) { gameSearch.value = ''; gameSearch.dispatchEvent(new Event('input')); }
+    });
+    gameSearch.addEventListener('input', () => {
+      const query = gameSearch.value.trim().toLocaleLowerCase('pt-BR');
+      let visible = 0;
+      for (const card of gameCards) {
+        const matches = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('pt-BR').includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      }
+      gamesResults.textContent = `${visible} ${visible === 1 ? 'jogo' : 'jogos'}`;
+      gamesNoResults.hidden = visible !== 0;
+    });
+  </script>
 </body>
 </html>

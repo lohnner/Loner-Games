@@ -13,13 +13,13 @@ const gameCatalog = [
   {
     id: "the-last-of-us-part-i",
     title: "The Last of Us Part I",
-    image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031",
     href: "../games/games/the-last-of-us-part-i.html"
   },
   {
     id: "rob-run",
     title: "ROB RUN",
-    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
     href: "../games/games/rob-run.html"
   }
 ];
