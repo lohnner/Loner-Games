@@ -1,7 +1,8 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js?v=3";
 import { syncLeaderboardEntry } from "../ranking/leaderboard-data.js?v=1";
+import { gameCatalog } from "./game-catalog.js?v=1";
 
 const $ = (seletor) => document.querySelector(seletor);
 const loginButton = $("#entrar-google");
@@ -16,45 +17,16 @@ const accountAvatar = $("#foto-usuario");
 const title = $("#titulo");
 const description = $("#descricao");
 const profileCard = document.querySelector(".profile-card");
+const favoriteSlots = $("#favorite-game-slots");
+const favoritePicker = $("#favorite-picker");
+const favoritePickerList = $("#favorite-picker-list");
+const favoriteSearch = $("#favorite-search");
+const favoritePickerEmpty = $("#favorite-picker-empty");
 
-const gameCatalog = [
-  {
-    id: "the-last-of-us-part-i",
-    title: "The Last of Us Part I",
-    category: "Ação e aventura",
-    href: "../games/games/the-last-of-us-part-i.html",
-    image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg"
-  },
-  {
-    id: "rob-run",
-    title: "ROB RUN",
-    category: "Ação e extração",
-    href: "../games/games/rob-run.html",
-    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062"
-  },
-  {
-    id: "exodus",
-    title: "EXODUS",
-    category: "RPG e ficção científica",
-    href: "../games/games/exodus.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902"
-  },
-  {
-    id: "tomb-raider-legacy-of-atlantis",
-    title: "Tomb Raider: Legacy of Atlantis",
-    category: "Ação e aventura",
-    href: "../games/games/tomb-raider-legacy-of-atlantis.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732"
-  },
-  {
-    id: "back-4-blood-2",
-    title: "Back 4 Blood 2",
-    category: "FPS cooperativo e ação",
-    href: "../games/games/back-4-blood-2.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559"
-  }
-];
 let currentProfileData = {};
+let currentRecentVotes = [];
+let activeFavoriteSlot = 0;
+let savingFavorites = false;
 
 function showStatus(message, success = false) {
   status.textContent = message;
@@ -85,6 +57,7 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.LonerHeaderCache?.clear();
     currentProfileData = {};
+    currentRecentVotes = [];
     profileCard.classList.remove("profile-card--dashboard");
     renderAccount(null);
     signedIn.hidden = true;
@@ -103,8 +76,10 @@ onAuthStateChanged(auth, async (user) => {
     if (userSnapshot.exists() && userSnapshot.data().nick) {
       currentProfileData = userSnapshot.data();
       const nick = currentProfileData.nick;
+      currentRecentVotes = await loadVotedGames(user.uid, currentProfileData);
+      if (currentUser?.uid !== user.uid) return;
       renderAccount(user, nick, currentProfileData.xp);
-      renderProfile(user, nick, currentProfileData);
+      renderProfile(user, nick, currentProfileData, currentRecentVotes);
       void syncLeaderboardEntry(db, user, currentProfileData).catch((error) => console.warn("Ranking ainda não sincronizado:", error));
     } else {
       renderAccount(user, "Definir nick");
@@ -123,7 +98,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-function renderProfile(user, nick, data = currentProfileData) {
+function renderProfile(user, nick, data = currentProfileData, recentVotes = currentRecentVotes) {
   nickForm.hidden = true;
   signedIn.hidden = false;
   profileCard.classList.add("profile-card--dashboard");
@@ -138,10 +113,45 @@ function renderProfile(user, nick, data = currentProfileData) {
   } else {
     avatar.hidden = true;
   }
-  renderProgress(data);
+  renderProgress(data, recentVotes);
 }
 
-function renderProgress(data = {}) {
+async function loadVotedGames(uid, data = {}) {
+  const latestByGame = new Map();
+  try {
+    const votes = await getDocs(query(collection(db, "gameVotes"), where("uid", "==", uid)));
+    for (const voteDoc of votes.docs) {
+      const vote = voteDoc.data();
+      const rating = Number(vote.rating);
+      if (!gameCatalog.some((game) => game.id === vote.gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+      const timestamp = typeof vote.updatedAt?.toMillis === "function" ? vote.updatedAt.toMillis() : 0;
+      const existing = latestByGame.get(vote.gameId);
+      if (!existing || timestamp > existing.votedAt) latestByGame.set(vote.gameId, { gameId: vote.gameId, rating, votedAt: timestamp });
+    }
+  } catch (error) {
+    console.warn("Não foi possível carregar as datas dos votos; usando as avaliações do perfil:", error);
+  }
+
+  for (const [gameId, rawRating] of Object.entries(data.gameRatings || {})) {
+    const rating = Number(rawRating);
+    if (!gameCatalog.some((game) => game.id === gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+    if (!latestByGame.has(gameId)) {
+      const savedDate = Number(data.gameRatingDates?.[gameId]) || 0;
+      latestByGame.set(gameId, { gameId, rating, votedAt: savedDate });
+    }
+  }
+
+  return [...latestByGame.values()].sort((left, right) => right.votedAt - left.votedAt
+    || gameCatalog.findIndex((game) => game.id === right.gameId) - gameCatalog.findIndex((game) => game.id === left.gameId));
+}
+
+function getFavoriteIds(data = currentProfileData, recentVotes = currentRecentVotes) {
+  const votedIds = new Set(recentVotes.map((vote) => vote.gameId));
+  return [...new Set((Array.isArray(data.favoriteGameIds) ? data.favoriteGameIds : [])
+    .filter((gameId) => votedIds.has(gameId) && gameCatalog.some((game) => game.id === gameId)))].slice(0, 3);
+}
+
+function renderProgress(data = {}, recentVotes = currentRecentVotes) {
   const totalXp = Math.max(0, Math.floor(Number(data.xp) || 0));
   const ratings = Object.entries(data.gameRatings || {}).filter(([, value]) => Number.isInteger(value) && value >= 1 && value <= 5);
 
@@ -160,46 +170,171 @@ function renderProgress(data = {}) {
   const nextLevel = (level + 1).toLocaleString("pt-BR");
   $("#xp-next-label").textContent = `${xpIntoLevel.toLocaleString("pt-BR")} de ${xpForNextLevel.toLocaleString("pt-BR")} XP para o nível ${nextLevel}`;
   $("#rated-count").textContent = ratings.length.toLocaleString("pt-BR");
-  renderGameLibrary(data, $("#library-search").value);
+  renderFavoriteGames(data, recentVotes);
+  renderRecentGames(recentVotes);
 }
 
-function renderGameLibrary(data = {}, query = "") {
-  const library = $("#profile-game-library");
-  const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-  const games = gameCatalog.filter((game) => `${game.title} ${game.category}`.toLocaleLowerCase("pt-BR").includes(normalizedQuery));
-  library.replaceChildren();
-  $("#library-empty").hidden = games.length > 0;
+function makeGameImage(game, className) {
+  const art = document.createElement("div");
+  art.className = className;
+  const image = document.createElement("img");
+  image.src = game.image;
+  image.alt = `Capa de ${game.title}`;
+  image.loading = "lazy";
+  art.append(image);
+  return art;
+}
 
-  for (const game of games) {
-    const rating = Number(data.gameRatings?.[game.id]) || 0;
-    const card = document.createElement("a");
-    card.className = "profile-game-card";
-    card.href = game.href;
+function renderRecentGames(recentVotes = currentRecentVotes) {
+  const container = $("#profile-recent-games");
+  const recent = recentVotes.slice(0, 3);
+  container.replaceChildren();
+  $("#recent-games-empty").hidden = recent.length > 0;
 
-    const art = document.createElement("div");
-    art.className = "profile-game-art";
+  for (const vote of recent) {
+    const game = gameCatalog.find((item) => item.id === vote.gameId);
+    if (!game) continue;
+    const card = document.createElement("article");
+    card.className = "profile-recent-card";
+    const link = document.createElement("a");
+    link.className = "profile-recent-link";
+    link.href = game.href;
+    link.append(makeGameImage(game, "profile-recent-art"));
+    const copy = document.createElement("div");
+    copy.className = "profile-recent-copy";
+    const gameTitle = document.createElement("h4");
+    gameTitle.textContent = game.title;
+    const label = document.createElement("p");
+    label.className = "profile-vote-label";
+    label.textContent = "SUA AVALIAÇÃO";
+    const result = document.createElement("div");
+    result.className = "profile-vote-result";
+    const stars = document.createElement("span");
+    stars.className = "profile-vote-stars";
+    stars.setAttribute("aria-label", `${vote.rating} de 5 estrelas`);
+    stars.textContent = `${"★".repeat(vote.rating)}${"☆".repeat(5 - vote.rating)}`;
+    const score = document.createElement("strong");
+    score.textContent = `${vote.rating} / 5`;
+    result.append(stars, score);
+    copy.append(gameTitle, label, result);
+    link.append(copy);
+    card.append(link);
+    container.append(card);
+  }
+}
+
+function renderFavoriteGames(data = currentProfileData, recentVotes = currentRecentVotes) {
+  const favorites = getFavoriteIds(data, recentVotes);
+  const container = favoriteSlots;
+  container.replaceChildren();
+  $("#favorite-count").textContent = `${favorites.length}/3`;
+
+  for (let slot = 0; slot < 3; slot += 1) {
+    const gameId = favorites[slot];
+    const game = gameCatalog.find((item) => item.id === gameId);
+    if (!game) {
+      const add = document.createElement("button");
+      add.type = "button";
+      add.className = "profile-favorite-card is-empty favorite-add-button";
+      add.dataset.favoriteSlot = String(favorites.length);
+      const plus = document.createElement("span");
+      plus.setAttribute("aria-hidden", "true");
+      plus.textContent = "+";
+      const label = document.createElement("span");
+      label.textContent = "Adicionar favorito";
+      add.append(plus, label);
+      container.append(add);
+      continue;
+    }
+
+    const card = document.createElement("article");
+    card.className = "profile-favorite-card";
+    const link = document.createElement("a");
+    link.className = "profile-favorite-link";
+    link.href = game.href;
+    link.append(makeGameImage(game, "profile-favorite-art"));
+    const copy = document.createElement("div");
+    copy.className = "profile-favorite-copy";
+    const gameTitle = document.createElement("h4");
+    gameTitle.textContent = game.title;
+    copy.append(gameTitle);
+    link.append(copy);
+    const actions = document.createElement("div");
+    actions.className = "profile-favorite-actions";
+    const change = document.createElement("button");
+    change.type = "button";
+    change.className = "favorite-action-button";
+    change.dataset.favoriteSlot = String(slot);
+    change.textContent = "Trocar";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "favorite-action-button remove";
+    remove.dataset.removeFavorite = String(slot);
+    remove.textContent = "Remover";
+    actions.append(change, remove);
+    card.append(link, actions);
+    container.append(card);
+  }
+}
+
+function renderFavoritePicker() {
+  const queryText = favoriteSearch.value.trim().toLocaleLowerCase("pt-BR");
+  const currentFavorites = getFavoriteIds();
+  const selectedInSlot = currentFavorites[activeFavoriteSlot];
+  const available = currentRecentVotes
+    .map((vote) => ({ vote, game: gameCatalog.find((item) => item.id === vote.gameId) }))
+    .filter(({ game }) => game && (game.id === selectedInSlot || !currentFavorites.includes(game.id)))
+    .filter(({ game }) => game.title.toLocaleLowerCase("pt-BR").includes(queryText));
+  favoritePickerList.replaceChildren();
+  favoritePickerEmpty.hidden = available.length > 0;
+
+  for (const { vote, game } of available) {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "favorite-picker-option";
+    option.dataset.selectFavorite = game.id;
     const image = document.createElement("img");
     image.src = game.image;
-    image.alt = `Capa de ${game.title}`;
-    image.loading = "lazy";
-    art.append(image);
+    image.alt = "";
+    const name = document.createElement("strong");
+    name.textContent = game.title;
+    const rating = document.createElement("span");
+    rating.textContent = `${vote.rating} / 5 ★`;
+    option.append(image, name, rating);
+    favoritePickerList.append(option);
+  }
+}
 
-    const copy = document.createElement("div");
-    copy.className = "profile-game-copy";
-    const category = document.createElement("span");
-    category.className = "profile-game-category";
-    category.textContent = game.category;
-    const title = document.createElement("h4");
-    title.textContent = game.title;
-    const details = document.createElement("div");
-    details.className = "profile-game-details";
-    const score = document.createElement("span");
-    score.className = rating ? "game-rating-chip has-rating" : "game-rating-chip";
-    score.textContent = rating ? `${rating} estrelas` : "Ainda não votou";
-    details.append(score);
-    copy.append(category, title, details);
-    card.append(art, copy);
-    library.append(card);
+function openFavoritePicker(slot) {
+  activeFavoriteSlot = slot;
+  favoriteSearch.value = "";
+  renderFavoritePicker();
+  favoritePicker.showModal();
+  favoriteSearch.focus();
+}
+
+async function saveFavoriteSelection(slot, selectedGameId) {
+  if (!currentUser || savingFavorites) return;
+  const favorites = getFavoriteIds();
+  while (favorites.length < 3) favorites.push("");
+  favorites[slot] = selectedGameId;
+  const nextFavorites = [...new Set(favorites.filter(Boolean))].slice(0, 3);
+  savingFavorites = true;
+  showStatus("Salvando seus favoritos…");
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), {
+      favoriteGameIds: nextFavorites,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    currentProfileData = { ...currentProfileData, favoriteGameIds: nextFavorites };
+    renderFavoriteGames(currentProfileData, currentRecentVotes);
+    favoritePicker.close();
+    showStatus("Seus jogos favoritos foram atualizados.", true);
+  } catch (error) {
+    console.error(error);
+    showStatus("Não foi possível salvar seus favoritos. Confira as regras do Firestore e tente novamente.");
+  } finally {
+    savingFavorites = false;
   }
 }
 
@@ -261,8 +396,25 @@ $("#sair").addEventListener("click", async () => {
   }
 });
 
-$("#library-search").addEventListener("input", (event) => {
-  renderGameLibrary(currentProfileData, event.currentTarget.value);
+favoriteSlots.addEventListener("click", (event) => {
+  const changeButton = event.target.closest("[data-favorite-slot]");
+  if (changeButton) {
+    openFavoritePicker(Number(changeButton.dataset.favoriteSlot));
+    return;
+  }
+  const removeButton = event.target.closest("[data-remove-favorite]");
+  if (removeButton) void saveFavoriteSelection(Number(removeButton.dataset.removeFavorite), "");
+});
+
+favoritePickerList.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-select-favorite]");
+  if (option) void saveFavoriteSelection(activeFavoriteSlot, option.dataset.selectFavorite);
+});
+
+favoriteSearch.addEventListener("input", renderFavoritePicker);
+$("#close-favorite-picker").addEventListener("click", () => favoritePicker.close());
+favoritePicker.addEventListener("click", (event) => {
+  if (event.target === favoritePicker) favoritePicker.close();
 });
 
 

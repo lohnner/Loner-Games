@@ -1,0 +1,37 @@
+export const gameCatalog = [
+  {
+    id: "the-last-of-us-part-i",
+    title: "The Last of Us Part I",
+    category: "Ação e aventura",
+    href: "../games/games/the-last-of-us-part-i.html",
+    image: "https://blog.fr.playstation.com/tachyon/sites/10/2022/06/a8a02681ccb40fdfdcfa1bdebaf2b78016a60182-scaled.jpg"
+  },
+  {
+    id: "rob-run",
+    title: "ROB RUN",
+    category: "Ação e extração",
+    href: "../games/games/rob-run.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062"
+  },
+  {
+    id: "exodus",
+    title: "EXODUS",
+    category: "RPG e ficção científica",
+    href: "../games/games/exodus.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902"
+  },
+  {
+    id: "tomb-raider-legacy-of-atlantis",
+    title: "Tomb Raider: Legacy of Atlantis",
+    category: "Ação e aventura",
+    href: "../games/games/tomb-raider-legacy-of-atlantis.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732"
+  },
+  {
+    id: "back-4-blood-2",
+    title: "Back 4 Blood 2",
+    category: "FPS cooperativo e ação",
+    href: "../games/games/back-4-blood-2.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg?t=1796962559"
+  }
+];
