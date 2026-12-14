@@ -20,8 +20,8 @@ Use este guia para criar notícias ou adicionar jogos. Edite só os arquivos da 
 
 1. Modelo de ficha avaliável: `games/games/judas.html` e `games/games/judas.js`. Para ficha sem votação, use o HTML como referência e não crie integração de voto. Consulte `games/README.md` e `ranking/README.md` para dependências.
 2. Crie `games/games/<slug>.html` e, se houver avaliação, `games/games/<slug>.js`. Adicione o card em `games/games.html` com termos úteis em `data-search`.
-3. Para jogo avaliável, atualize também `perfil/game-catalog.js`, o catálogo em `ranking/ranking.js` e a lista permitida em `ranking/README.md`. Adicione o ID às regras de `gameVotes`.
-4. Regras do Firebase são publicadas manualmente pelo usuário: não afirme que as publicou. Se mudarem, inclua no final da resposta o bloco completo de regras atualizado e diga para colá-lo no Firestore.
+3. Para jogo avaliável, atualize também `perfil/game-catalog.js` e o catálogo em `ranking/ranking.js`. As regras genéricas de `gameVotes` aceitam IDs no formato slug; novos jogos não exigem alteração de regras.
+4. Regras do Firebase são publicadas manualmente pelo usuário: não afirme que as publicou. Se as regras precisarem mudar, inclua no final da resposta o bloco completo atualizado e diga para colá-lo no Firestore.
 5. Datas e cards de lançamento têm fonte única em `lancamentos/release-data.js`; não edite os cards gerados em `index.html` ou `lancamentos/lancamentos.html`. Use `releaseDate: "AAAA-MM-DD"` para data confirmada. Use `null` quando não houver data: não aparece na home e fica após os datados, em ordem alfabética, na página Lançamentos.
 6. A home mostra automaticamente os três próximos jogos com data futura. Ao passar a data, eles saem no dia seguinte. Ao adicionar/alterar uma data, atualize apenas o registro na fonte única.
 7. Atualize `games/README.md` com os arquivos e dependências adicionados.

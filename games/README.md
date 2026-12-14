@@ -12,7 +12,7 @@
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
 - `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
 
-Os IDs de jogos avaliáveis também aparecem no catálogo do ranking e no perfil. Ao cadastrar outro jogo, atualize esses catálogos e permita o ID novo na regra `gameVotes` de `ranking/README.md`.
+Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 
 ## Lançamentos
 

@@ -9,7 +9,7 @@
 
 ## Configuração manual do Firestore
 
-No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Os documentos `users` continuam privados; a coleção pública `leaderboard` contém nick, foto pública do Google, XP e IDs de até três jogos favoritos para montar os perfis públicos. A coleção `gameVotes` publica apenas o identificador do jogo, o UID do Firebase e a nota (1 a 5), para calcular médias e exibir avaliações; não publique e-mail ou nick nela.
+No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Essa configuração genérica é feita uma vez; novos jogos com IDs no formato slug não exigem outra edição das regras. Os documentos `users` continuam privados; a coleção pública `leaderboard` contém nick, foto pública do Google, XP e IDs de até três jogos favoritos para montar os perfis públicos. A coleção pública `gameVotes` contém apenas ID do jogo, UID do Firebase e nota de 1 a 5. O ID do documento também é validado para permitir somente um voto por usuário e jogo.
 
 ```javascript
 rules_version = '2';
@@ -50,7 +50,9 @@ service cloud.firestore {
                             && request.resource.data.keys().hasOnly(['gameId', 'uid', 'rating', 'updatedAt'])
                             && request.resource.data.uid == request.auth.uid
                             && request.resource.data.gameId is string
-                            && request.resource.data.gameId in ['the-last-of-us-part-i', 'rob-run', 'exodus', 'tomb-raider-legacy-of-atlantis', 'back-4-blood-2', 'judas', 'stranger-than-heaven']
+                            && request.resource.data.gameId.size() <= 80
+                            && request.resource.data.gameId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+                            && voteId == request.resource.data.gameId + '_' + request.auth.uid
                             && request.resource.data.rating is int
                             && request.resource.data.rating >= 1
                             && request.resource.data.rating <= 5
@@ -63,4 +65,4 @@ service cloud.firestore {
 }
 ```
 
-Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. As médias dos jogos são calculadas a partir dos votos públicos. Ao adicionar outro jogo com avaliações, inclua o ID dele na lista `gameId` da regra antes de habilitar os votos. Para EXODUS, use o ID `exodus`; para Tomb Raider: Legacy of Atlantis, use `tomb-raider-legacy-of-atlantis`; para Back 4 Blood 2, use `back-4-blood-2`.
+Cada usuário aparece no ranking depois que abre o perfil ou registra uma atividade com XP. Os e-mails não são publicados no placar. As médias dos jogos são calculadas a partir dos votos públicos. Para avaliações funcionarem, mantenha o mesmo ID slug na página do jogo, nos catálogos de `perfil/game-catalog.js` e `ranking/ranking.js`, e no campo `gameRatings` do perfil.
