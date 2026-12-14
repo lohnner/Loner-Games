@@ -1,8 +1,8 @@
-import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=1";
+import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=2";
 
 const container = document.querySelector("#releases-grid");
 if (container) {
-  const upcoming = getUpcomingReleases();
+  const upcoming = getReleaseListing();
   container.replaceChildren();
   for (const release of upcoming) {
     const card = document.createElement("a");
@@ -23,8 +23,8 @@ if (container) {
     details.className = "release-date";
     const platforms = document.createElement("span");
     platforms.textContent = `LANÇAMENTO · ${release.platforms}`;
-    const date = document.createElement("time");
-    date.dateTime = release.releaseDate;
+    const date = release.releaseDate ? document.createElement("time") : document.createElement("span");
+    if (release.releaseDate) date.dateTime = release.releaseDate;
     date.textContent = release.dateLabel;
     details.append(platforms, date);
     copy.append(title, details);

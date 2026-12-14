@@ -1,5 +1,5 @@
-// Uma data completa é removida da lista no dia seguinte ao lançamento.
-// Quando só há um ano confirmado, o jogo fica listado nesse ano e sai ao virar o ano.
+// Datas completas são removidas no dia seguinte ao lançamento.
+// Jogos sem data exata não entram na home e aparecem no fim da página Lançamentos.
 export const releases = [
   {
     id: "tomb-raider-legacy-of-atlantis",
@@ -33,24 +33,25 @@ export const releases = [
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
     gamePath: "games/games/judas.html",
-    releaseDate: "2027",
-    dateLabel: "2027 · data a confirmar",
+    releaseDate: null,
+    dateLabel: "Data não anunciada · previsto para 2027",
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
   }
 ];
 
-function sortKey(value) {
-  const [year, month = "01", day = "01"] = value.split("-");
-  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-}
-
 export function getUpcomingReleases(now = new Date()) {
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   return releases
-    .filter((release) => release.releaseDate.length === 4
-      ? Number(release.releaseDate) >= now.getFullYear()
-      : release.releaseDate >= today)
-    .sort((a, b) => sortKey(a.releaseDate).localeCompare(sortKey(b.releaseDate)) || a.title.localeCompare(b.title, "pt-BR"));
+    .filter((release) => release.releaseDate && release.releaseDate >= today)
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.title.localeCompare(b.title, "pt-BR"));
+}
+
+export function getReleaseListing(now = new Date()) {
+  const upcoming = getUpcomingReleases(now);
+  const undated = releases
+    .filter((release) => !release.releaseDate)
+    .sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+  return [...upcoming, ...undated];
 }
 
 export function scheduleReleaseRefresh() {

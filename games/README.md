@@ -16,4 +16,4 @@ Os IDs de jogos avaliáveis também aparecem no catálogo do ranking e no perfil
 ## Lançamentos
 
 - `../lancamentos/release-data.js` é a fonte única de datas, capas e plataformas. A home mostra automaticamente os três próximos; a página Lançamentos mostra todos os próximos.
-- Datas completas saem no dia seguinte ao lançamento. Jogos com apenas o ano anunciado ficam listados durante esse ano e saem quando o ano termina; atualize o registro assim que o dia oficial for divulgado.
+- A home mostra apenas jogos com data completa e futura, removendo-os no dia seguinte ao lançamento. Jogos sem data ficam no fim da página Lançamentos, em ordem alfabética; quando a data exata for anunciada, preencha `releaseDate` em `release-data.js` para entrar na ordem automática.
