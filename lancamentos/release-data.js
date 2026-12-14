@@ -4,7 +4,7 @@ export const releases = [
   {
     id: "stranger-than-heaven",
     title: "STRANGER THAN HEAVEN",
-    image: "https://cdn.akamai.steamstatic.com/steam/apps/4260840/header.jpg",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1796997504",
     gamePath: "games/games/stranger-than-heaven.html",
     releaseDate: "2027-01-15",
     dateLabel: "15 de janeiro de 2027",
