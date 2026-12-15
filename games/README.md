@@ -13,6 +13,7 @@
 - `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
 - `games/world-war-z.html` e `games/world-war-z.js`: página, nota individual, XP e média de World War Z.
 - `games/star-wars-outlaws.html` e `games/star-wars-outlaws.js`: página, nota individual, XP e média de Star Wars Outlaws.
+- `games/warhammer-40000-darktide.html` e `games/warhammer-40000-darktide.js`: página, nota individual, XP e média de Warhammer 40,000: Darktide.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

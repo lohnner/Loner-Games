@@ -63,6 +63,12 @@ const gameCatalog = [
     title: "Star Wars Outlaws",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2842040/header.jpg?t=1773407100",
     href: "../games/games/star-wars-outlaws.html"
+  },
+  {
+    id: "warhammer-40000-darktide",
+    title: "Warhammer 40,000: Darktide",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1361210/f07ebcb73a34112ac61c54608b1f1ded7e45eb8a/header.jpg?t=1794566003",
+    href: "../games/games/warhammer-40000-darktide.html"
   }
 ];
 
