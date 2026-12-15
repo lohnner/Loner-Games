@@ -11,6 +11,7 @@
 - `games/back-4-blood-2.html` e `games/back-4-blood-2.js`: página, nota individual, XP e média de Back 4 Blood 2.
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
 - `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
+- `games/world-war-z.html` e `games/world-war-z.js`: página, nota individual, XP e média de World War Z.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

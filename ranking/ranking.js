@@ -51,6 +51,12 @@ const gameCatalog = [
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
     href: "../games/games/judas.html"
+  },
+  {
+    id: "world-war-z",
+    title: "World War Z",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/699130/b35277055fbb7e07c26c5e31e4398684c6461d53/header.jpg?t=1794590968",
+    href: "../games/games/world-war-z.html"
   }
 ];
 
