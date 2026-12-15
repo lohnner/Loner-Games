@@ -20,7 +20,7 @@
 .wiki-article-heading h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.05em; }
 .wiki-article-heading p:last-child { max-width: 760px; margin: 12px 0 0; color: #aaa8bb; font-size: 16px; line-height: 1.7; }
 .wiki-hero { margin: 0 0 26px; overflow: hidden; border: 1px solid #3b3653; background: #101018; }
-.wiki-hero img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; }
+.wiki-hero img { display: block; width: min(100%, 460px); aspect-ratio: 460 / 215; object-fit: cover; }
 .wiki-hero figcaption, .wiki-art-figure figcaption { padding: 9px 12px; color: #aaa8bb; font-size: 12px; line-height: 1.5; }
 .wiki-prose { color: #d5d2e3; line-height: 1.8; }
 .wiki-prose h2 { margin: 30px 0 10px; color: #f4f3ff; font-size: 23px; letter-spacing: -.03em; }
