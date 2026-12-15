@@ -14,10 +14,12 @@
 - `games/world-war-z.html` e `games/world-war-z.js`: página, nota individual, XP e média de World War Z.
 - `games/star-wars-outlaws.html` e `games/star-wars-outlaws.js`: página, nota individual, XP e média de Star Wars Outlaws.
 - `games/warhammer-40000-darktide.html` e `games/warhammer-40000-darktide.js`: página, nota individual, XP e média de Warhammer 40,000: Darktide.
+- `games/metro-2039.html` e `games/metro-2039.js`: página, nota individual, XP e média de METRO 2039.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 
 ## Lançamentos
 
 - `../lancamentos/release-data.js` é a fonte única de datas, capas e plataformas. A home mostra automaticamente os três próximos; a página Lançamentos mostra todos os próximos.
+- METRO 2039 tem lançamento anunciado para 4 de fevereiro de 2027 (5 de fevereiro em alguns territórios); a data usada no catálogo é 2027-02-04.
 - A home mostra apenas jogos com data completa e futura, removendo-os no dia seguinte ao lançamento. Jogos sem data ficam no fim da página Lançamentos, em ordem alfabética; quando a data exata for anunciada, preencha `releaseDate` em `release-data.js` para entrar na ordem automática.

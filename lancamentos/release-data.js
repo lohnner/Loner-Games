@@ -11,6 +11,15 @@ export const releases = [
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
   },
   {
+    id: "metro-2039",
+    title: "METRO 2039",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
+    gamePath: "games/games/metro-2039.html",
+    releaseDate: "2027-02-04",
+    dateLabel: "4 de fevereiro de 2027",
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
     id: "tomb-raider-legacy-of-atlantis",
     title: "Tomb Raider: Legacy of Atlantis",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",

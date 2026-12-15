@@ -68,5 +68,12 @@ export const gameCatalog = [
     category: "FPS cooperativo",
     href: "../games/games/warhammer-40000-darktide.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1361210/f07ebcb73a34112ac61c54608b1f1ded7e45eb8a/header.jpg?t=1794566003"
+  },
+  {
+    id: "metro-2039",
+    title: "METRO 2039",
+    category: "FPS e sobrevivência",
+    href: "../games/games/metro-2039.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775"
   }
 ];
