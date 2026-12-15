@@ -54,5 +54,12 @@ export const gameCatalog = [
     category: "Ação e tiro cooperativo",
     href: "../games/games/world-war-z.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/699130/b35277055fbb7e07c26c5e31e4398684c6461d53/header.jpg?t=1794590968"
+  },
+  {
+    id: "star-wars-outlaws",
+    title: "Star Wars Outlaws",
+    category: "Ação e aventura",
+    href: "../games/games/star-wars-outlaws.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2842040/header.jpg?t=1773407100"
   }
 ];

@@ -57,6 +57,12 @@ const gameCatalog = [
     title: "World War Z",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/699130/b35277055fbb7e07c26c5e31e4398684c6461d53/header.jpg?t=1794590968",
     href: "../games/games/world-war-z.html"
+  },
+  {
+    id: "star-wars-outlaws",
+    title: "Star Wars Outlaws",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2842040/header.jpg?t=1773407100",
+    href: "../games/games/star-wars-outlaws.html"
   }
 ];
 
