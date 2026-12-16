@@ -62,7 +62,7 @@ export const releases = [
     gamePath: "games/games/crossfire.html",
     releaseDate: null,
     dateLabel: "2027 · data exata a confirmar",
-    platforms: "PC (STEAM)"
+    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
   }
 ];
 
