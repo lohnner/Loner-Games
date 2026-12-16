@@ -1,4 +1,4 @@
-import { getNewsInDateOrder } from "./noticias-data.js?v=1";
+import { getNewsInDateOrder } from "./noticias-data.js?v=2";
 
 const newsItems = getNewsInDateOrder();
 

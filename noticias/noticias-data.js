@@ -6,7 +6,7 @@ export const newsItems = [
     category: "AÇÃO E AVENTURA",
     title: "Crossfire revela ameaça Xenobot em novo trailer",
     summary: "Vídeo apresenta soldados sem memória, enquanto entrevistas recentes detalham furtividade, Adaptive Cover e os cenários.",
-    image: "https://img.youtube.com/vi/QFG_j2TTX_0/hqdefault.jpg",
+    image: "https://img.youtube.com/vi/QFG_j2TTX_0/maxresdefault.jpg",
     imageAlt: "Layla e Cross no trailer Xenobot Affliction de Crossfire"
   },
   {
