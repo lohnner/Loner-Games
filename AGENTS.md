@@ -14,7 +14,7 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
 ## Criar notícia
 
 1. Modelos: `noticias/dead-rising-wreckoning.html` para a matéria e `noticias/noticias-data.js` para os metadados dos cards. Preserve o cabeçalho, breadcrumb, título, linha editorial, corpo, resumo lateral e fontes do modelo.
-2. Crie `noticias/<slug>.html` e adicione seu registro a `noticias/noticias-data.js`, com data, título, resumo, categoria, imagem/alt e duração de leitura coerentes com a matéria. A lista de Notícias e os cards de Últimas Notícias na home são gerados do mesmo registro e ordenados da mais recente para a mais antiga; não edite cards manualmente nessas páginas.
+2. Crie `noticias/<slug>.html` e adicione seu registro a `noticias/noticias-data.js`, com data, título, resumo, categoria, imagem/alt e duração de leitura coerentes com a matéria. A página Notícias e os cards de Últimas Notícias na home são gerados do mesmo registro e ordenados da mais recente para a mais antiga. A home mostra apenas as três notícias mais recentes; não edite cards manualmente nessas páginas.
 3. Pesquise o anúncio e notícias atuais em fontes confiáveis. Separe fatos confirmados, previsão e informação desconhecida; cite fontes dentro da matéria e não transforme rumor em confirmação.
 4. Para vídeo solicitado, incorpore o vídeo responsivamente na matéria com título acessível, legenda/crédito e link de abertura no serviço original. Reutilize `.article-video` em `noticias/noticia.css`; use thumbnail com alt no card.
 5. Só altere `noticias/noticia.css` quando o componente precisar de estilo novo. As capas das matérias usam largura máxima de 450 px, centralizada e responsiva; mantenha esse padrão para novas páginas.

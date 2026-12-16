@@ -59,7 +59,7 @@ function renderNewsList(container) {
 
 function renderHomeNews(container) {
   container.replaceChildren();
-  for (const item of newsItems) {
+  for (const item of newsItems.slice(0, 3)) {
     const card = document.createElement("a");
     card.className = "home-release-card";
     card.href = `noticias/${item.href}`;
