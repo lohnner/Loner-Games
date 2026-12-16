@@ -6,8 +6,9 @@
   <meta name="description" content="Loner Games: jogos e experiências independentes.">
   <meta name="site-root" content="./">
   <title>Home | Loner Games</title>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script type="module" src="script.js?v=5"></script>
+  <script type="module" src="noticias/noticias.js?v=1"></script>
   <script type="module" src="lancamentos/home-releases.js?v=2"></script>
 </head>
 <body>
@@ -35,25 +36,6 @@
   <script src="perfil/header-cache.js?v=3"></script>
 
   <main>
-    <section class="news-section" aria-labelledby="news-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="news-title">Notícia de destaque</h2>
-        </div>
-      </div>
-      <a class="news-card" href="noticias/the-witcher-4.html">
-        <div class="news-card-image">
-          <img src="https://public.cdn.cdpr.app/common/news/c21a94dd9625efe5104ded0fbb516f52_q90_1920x1080.jpeg" alt="Ciri em cena cinematográfica de The Witcher IV" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date">11 DE DEZEMBRO DE 2026 <span>•</span> 4 MIN DE LEITURA</p>
-          <h3>The Witcher IV ganha novo trailer e mira lançamento em 2028</h3>
-          <p>O trailer “World on the Brink” coloca Ciri no Caminho e revela novos personagens, regiões e detalhes da próxima saga.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </section>
-
     <section class="home-upcoming" aria-labelledby="upcoming-title">
       <div class="section-heading">
         <h2 id="upcoming-title">Próximos lançamentos</h2>
@@ -65,20 +47,7 @@
       <div class="section-heading">
         <h2 id="latest-news-title">Últimas Notícias</h2>
       </div>
-      <div class="home-upcoming-grid">
-        <a class="home-release-card" href="noticias/vindictus-defying-fate-beta.html">
-          <div class="home-release-art"><img src="https://img.youtube.com/vi/9FHQpEO0j8Y/maxresdefault.jpg" alt="Cena de combate no trailer oficial de Vindictus: Defying Fate" loading="lazy"></div>
-          <div class="home-release-copy"><h3>Vindictus: Defying Fate terá beta aberto em janeiro</h3><div class="home-release-date"><span>NOTÍCIAS · RPG DE AÇÃO</span><time datetime="2026-12-15">15 de dezembro de 2026</time></div></div>
-        </a>
-        <a class="home-release-card" href="noticias/kotor-remake-combate.html">
-          <div class="home-release-art"><img src="https://cdn.mos.cms.futurecdn.net/YmkcyuuxhRBgPE8XbLp6Ci.png" alt="Imagem oficial do remake de Star Wars: Knights of the Old Republic" loading="lazy"></div>
-          <div class="home-release-copy"><h3>Star Wars: Knights of the Old Republic Remake muda seu sistema de combate</h3><div class="home-release-date"><span>NOTÍCIAS · RPG E STAR WARS</span><time datetime="2026-12-14">14 de dezembro de 2026</time></div></div>
-        </a>
-        <a class="home-release-card" href="noticias/dead-rising-wreckoning.html">
-          <div class="home-release-art"><img src="https://img.youtube.com/vi/7e51Dy8hfns/maxresdefault.jpg" alt="Frank West no trailer oficial de Dead Rising Wreckoning" loading="lazy"></div>
-          <div class="home-release-copy"><h3>Dead Rising: Wreckoning traz Frank West de volta</h3><div class="home-release-date"><span>NOTÍCIAS · AÇÃO E ZUMBIS</span><time datetime="2026-12-13">13 de dezembro de 2026</time></div></div>
-        </a>
-      </div>
+      <div class="home-upcoming-grid" id="home-news-grid" aria-live="polite"></div>
     </section>
   </main>
 </body>

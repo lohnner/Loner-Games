@@ -12,8 +12,8 @@
 .article-byline strong, .article-byline time { display: block; text-align: left; }
 .article-byline strong { margin-bottom: 3px; color: #f4f3ff; }
 .reading-time { margin-left: 8px; padding-left: 17px; border-left: 1px solid #444157; }
-.article-cover { margin: 0; overflow: hidden; border: 1px solid #39354f; border-radius: 18px; background: #12111b; box-shadow: 0 24px 70px #0005; }
-.article-cover img { display: block; width: 100%; max-height: 590px; aspect-ratio: 16 / 8.3; object-fit: cover; }
+.article-cover { width: min(100%, 900px); margin: 0 auto; overflow: hidden; border: 1px solid #39354f; border-radius: 18px; background: #12111b; box-shadow: 0 24px 70px #0005; }
+.article-cover img { display: block; width: 100%; max-height: 520px; aspect-ratio: 16 / 9; object-fit: cover; }
 .article-cover figcaption { padding: 9px 14px; color: #77758b; font-size: 11px; }
 .article-video { margin: 18px 0 26px; overflow: hidden; border: 1px solid #39354f; border-radius: 13px; background: #12111b; }
 .article-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }

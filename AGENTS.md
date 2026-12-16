@@ -9,15 +9,15 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
 - Use imagens com texto alternativo; inclua crédito/legenda quando aplicável. Preserve links relativos corretos e metadados `lang`, `description` e `site-root`.
 - Não crie ferramentas temporárias para uma inclusão pontual. Não rode testes por padrão; revise os arquivos tocados e `git diff --check`.
 - Sempre conclua o trabalho com commit e push para `origin main`, como autorizado pelo usuário. Se o push falhar, informe o motivo e não diga que foi publicado.
-- Não atualize o destaque de notícias na home, a Wiki, avaliações ou outras áreas sem que o pedido inclua essa publicação ou que ela seja dependência direta da tarefa.
+- Não altere lançamentos, Wiki, avaliações ou outras áreas sem que o pedido inclua essa publicação ou que ela seja dependência direta da tarefa. A seção Últimas Notícias da home é gerada automaticamente a partir de `noticias/noticias-data.js`.
 
 ## Criar notícia
 
-1. Modelos: `noticias/dead-rising-wreckoning.html` para a matéria e `noticias/noticias.html` para os cards. Preserve o cabeçalho, breadcrumb, título, linha editorial, corpo, resumo lateral e fontes do modelo.
-2. Crie `noticias/<slug>.html` e coloque o card no começo de `noticias/noticias.html`, em ordem da data mais recente para a mais antiga. Informe data, título, resumo, categoria, imagem/alt e duração de leitura coerentes com a matéria.
+1. Modelos: `noticias/dead-rising-wreckoning.html` para a matéria e `noticias/noticias-data.js` para os metadados dos cards. Preserve o cabeçalho, breadcrumb, título, linha editorial, corpo, resumo lateral e fontes do modelo.
+2. Crie `noticias/<slug>.html` e adicione seu registro a `noticias/noticias-data.js`, com data, título, resumo, categoria, imagem/alt e duração de leitura coerentes com a matéria. A lista de Notícias e os cards de Últimas Notícias na home são gerados do mesmo registro e ordenados da mais recente para a mais antiga; não edite cards manualmente nessas páginas.
 3. Pesquise o anúncio e notícias atuais em fontes confiáveis. Separe fatos confirmados, previsão e informação desconhecida; cite fontes dentro da matéria e não transforme rumor em confirmação.
 4. Para vídeo solicitado, incorpore o vídeo responsivamente na matéria com título acessível, legenda/crédito e link de abertura no serviço original. Reutilize `.article-video` em `noticias/noticia.css`; use thumbnail com alt no card.
-5. Só altere `noticias/noticia.css` quando o componente precisar de estilo novo. A home (`index.html`) tem um destaque editorial separado: atualize-o apenas se o pedido solicitar destaque na home.
+5. Só altere `noticias/noticia.css` quando o componente precisar de estilo novo. As capas das matérias usam largura máxima centralizada; mantenha esse padrão para novas páginas.
 
 ## Adicionar ou editar jogo
 

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../style.css?v=12">
   <link rel="stylesheet" href="noticias.css?v=1">
   <script type="module" src="../script.js?v=5"></script>
+  <script type="module" src="noticias.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -37,74 +38,7 @@
       <h1>Notícias</h1>
       <p>Todas as novidades, da mais recente para a mais antiga.</p>
     </header>
-    <section class="news-list" aria-label="Todas as notícias, em ordem cronológica">
-      <a class="news-card" href="crossfire-xenobot.html">
-        <div class="news-card-image">
-          <img src="https://img.youtube.com/vi/QFG_j2TTX_0/hqdefault.jpg" alt="Layla e Cross no trailer Xenobot Affliction de Crossfire" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-16">16 DE DEZEMBRO DE 2026</time><span>•</span>4 MIN DE LEITURA</p>
-          <h2>Crossfire revela ameaça Xenobot em novo trailer</h2>
-          <p>Vídeo apresenta soldados sem memória, enquanto entrevistas recentes detalham furtividade, Adaptive Cover e os cenários.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="news-card" href="vindictus-defying-fate-beta.html">
-        <div class="news-card-image">
-          <img src="https://img.youtube.com/vi/9FHQpEO0j8Y/maxresdefault.jpg" alt="Cena de combate no trailer oficial de Vindictus: Defying Fate" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-15">15 DE DEZEMBRO DE 2026</time><span>•</span>3 MIN DE LEITURA</p>
-          <h2>Vindictus: Defying Fate terá beta aberto em janeiro</h2>
-          <p>O teste acontece de 7 a 14 de janeiro de 2027, com crossplay entre PC e PlayStation 5.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="news-card" href="kotor-remake-combate.html">
-        <div class="news-card-image">
-          <img src="https://cdn.mos.cms.futurecdn.net/YmkcyuuxhRBgPE8XbLp6Ci.png" alt="Imagem oficial do remake de Star Wars: Knights of the Old Republic" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-14">14 DE DEZEMBRO DE 2026</time><span>•</span>3 MIN DE LEITURA</p>
-          <h2>Star Wars: Knights of the Old Republic Remake muda seu sistema de combate</h2>
-          <p>O remake deixa as regras de Dungeons &amp; Dragons e mantém o combate tático com pausa estratégica e personalização.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="news-card" href="dead-rising-wreckoning.html">
-        <div class="news-card-image">
-          <img src="https://img.youtube.com/vi/7e51Dy8hfns/maxresdefault.jpg" alt="Frank West no trailer oficial de Dead Rising Wreckoning" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-13">13 DE DEZEMBRO DE 2026</time><span>•</span>3 MIN DE LEITURA</p>
-          <h2>Dead Rising: Wreckoning traz Frank West de volta</h2>
-          <p>O novo capítulo leva o jornalista a um estúdio de cinema tomado por zumbis.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="news-card" href="bioshock-memento-mori.html">
-        <div class="news-card-image">
-          <img src="https://img.youtube.com/vi/MY6Kkd5XR3Q/maxresdefault.jpg" alt="Cena do teaser oficial de BioShock Memento Mori" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-13">13 DE DEZEMBRO DE 2026</time><span>•</span>3 MIN DE LEITURA</p>
-          <h2>BioShock: Memento Mori inaugura uma nova era</h2>
-          <p>A 2K revelou o próximo capítulo da série, agora em desenvolvimento pela Lightkeeper.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="news-card" href="the-witcher-4.html">
-        <div class="news-card-image">
-          <img src="https://public.cdn.cdpr.app/common/news/c21a94dd9625efe5104ded0fbb516f52_q90_1920x1080.jpeg" alt="Ciri em cena cinematográfica de The Witcher IV" loading="lazy">
-        </div>
-        <div class="news-card-copy">
-          <p class="news-date"><time datetime="2026-12-11">11 DE DEZEMBRO DE 2026</time><span>•</span>4 MIN DE LEITURA</p>
-          <h2>The Witcher IV ganha novo trailer e mira lançamento em 2028</h2>
-          <p>O trailer “World on the Brink” coloca Ciri no Caminho e revela novos personagens, regiões e detalhes da próxima saga.</p>
-          <span class="news-read">Ler notícia <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </section>
+    <section class="news-list" id="news-list" aria-label="Todas as notícias, em ordem cronológica" aria-live="polite"></section>
   </main>
 </body>
 </html>
