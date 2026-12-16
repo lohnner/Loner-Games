@@ -75,5 +75,12 @@ export const gameCatalog = [
     category: "FPS e sobrevivência",
     href: "../games/games/metro-2039.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775"
+  },
+  {
+    id: "crossfire",
+    title: "Crossfire",
+    category: "Ação e aventura tática",
+    href: "../games/games/crossfire.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934"
   }
 ];

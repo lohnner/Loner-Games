@@ -54,6 +54,15 @@ export const releases = [
     releaseDate: null,
     dateLabel: "Data não anunciada · previsto para 2027",
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
+    id: "crossfire",
+    title: "Crossfire",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",
+    gamePath: "games/games/crossfire.html",
+    releaseDate: null,
+    dateLabel: "2027 · data exata a confirmar",
+    platforms: "PC (STEAM)"
   }
 ];
 
