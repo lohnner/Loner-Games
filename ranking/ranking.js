@@ -89,6 +89,12 @@ const gameCatalog = [
     href: "../games/games/squadron-42.html"
   },
   {
+    id: "subnautica",
+    title: "Subnautica",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1797241335",
+    href: "../games/games/subnautica.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

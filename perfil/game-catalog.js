@@ -91,6 +91,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/bb659b93138f2881c155b84c8896463acc041e9f/header.jpg?t=1797446964"
   },
   {
+    id: "subnautica",
+    title: "Subnautica",
+    category: "Sobrevivência e exploração",
+    href: "../games/games/subnautica.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1797241335"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",
