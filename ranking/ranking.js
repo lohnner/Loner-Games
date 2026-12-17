@@ -77,6 +77,12 @@ const gameCatalog = [
     href: "../games/games/metro-2039.html"
   },
   {
+    id: "assassins-creed-shadows",
+    title: "Assassin’s Creed Shadows",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg?t=1792778493",
+    href: "../games/games/assassins-creed-shadows.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

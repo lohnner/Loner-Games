@@ -77,6 +77,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775"
   },
   {
+    id: "assassins-creed-shadows",
+    title: "Assassin’s Creed Shadows",
+    category: "Ação e aventura",
+    href: "../games/games/assassins-creed-shadows.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg?t=1792778493"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",
