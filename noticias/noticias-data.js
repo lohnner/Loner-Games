@@ -74,7 +74,7 @@ export const newsItems = [
 // Seleção editorial manual da home. Atualize somente quando o usuário pedir.
 export const featuredNewsHref = "squadron-42-data-lancamento.html";
 export const homeNewsHrefs = [
-  "squadron-42-data-lancamento.html",
+  "crossfire-xenobot.html",
   "the-witcher-4.html",
   "kotor-remake-combate.html"
 ];
