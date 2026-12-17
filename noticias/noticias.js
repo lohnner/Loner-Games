@@ -1,4 +1,4 @@
-import { featuredNewsHref, getNewsInDateOrder } from "./noticias-data.js?v=3";
+import { featuredNewsHref, getNewsInDateOrder } from "./noticias-data.js?v=4";
 
 const newsItems = getNewsInDateOrder();
 

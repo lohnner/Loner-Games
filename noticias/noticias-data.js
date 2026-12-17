@@ -1,5 +1,15 @@
 export const newsItems = [
   {
+    href: "squadron-42-data-lancamento.html",
+    date: "2026-12-17",
+    readTime: "3 min de leitura",
+    category: "FICÇÃO CIENTÍFICA",
+    title: "Squadron 42 chega em 30 de junho de 2027",
+    summary: "Cloud Imperium Games confirma a data da campanha solo no universo de Star Citizen, para PC via Steam e RSI Platform.",
+    image: "https://img.youtube.com/vi/D2PJzlonUYw/maxresdefault.jpg",
+    imageAlt: "Imagem do trailer oficial de data de lançamento de Squadron 42"
+  },
+  {
     href: "crossfire-xenobot.html",
     date: "2026-12-16",
     readTime: "4 min de leitura",
@@ -62,7 +72,7 @@ export const newsItems = [
 ];
 
 // Escolha editorial manual da matéria exibida como notícia principal na home.
-export const featuredNewsHref = "crossfire-xenobot.html";
+export const featuredNewsHref = "squadron-42-data-lancamento.html";
 
 export function getNewsInDateOrder() {
   return newsItems
