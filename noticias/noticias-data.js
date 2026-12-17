@@ -71,8 +71,13 @@ export const newsItems = [
   }
 ];
 
-// Escolha editorial manual da matéria exibida como notícia principal na home.
+// Seleção editorial manual da home. Atualize somente quando o usuário pedir.
 export const featuredNewsHref = "squadron-42-data-lancamento.html";
+export const homeNewsHrefs = [
+  "squadron-42-data-lancamento.html",
+  "the-witcher-4.html",
+  "kotor-remake-combate.html"
+];
 
 export function getNewsInDateOrder() {
   return newsItems

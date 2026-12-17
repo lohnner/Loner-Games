@@ -1,4 +1,4 @@
-import { featuredNewsHref, getNewsInDateOrder } from "./noticias-data.js?v=4";
+import { featuredNewsHref, getNewsInDateOrder, homeNewsHrefs } from "./noticias-data.js?v=5";
 
 const newsItems = getNewsInDateOrder();
 
@@ -95,7 +95,9 @@ function renderFeaturedNews(container, item) {
 
 function renderHomeNews(container) {
   container.replaceChildren();
-  for (const item of newsItems.slice(0, 3)) {
+  for (const href of homeNewsHrefs) {
+    const item = newsItems.find((newsItem) => newsItem.href === href);
+    if (!item) continue;
     const card = document.createElement("a");
     card.className = "home-release-card";
     card.href = `noticias/${item.href}`;
