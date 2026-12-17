@@ -57,9 +57,45 @@ function renderNewsList(container) {
   }
 }
 
+function renderFeaturedNews(container, item) {
+  container.replaceChildren();
+  if (!item) return;
+
+  const card = document.createElement("a");
+  card.className = "news-card";
+  card.href = `noticias/${item.href}`;
+  card.append(makeImage(item, "news-card-image"));
+
+  const copy = document.createElement("div");
+  copy.className = "news-card-copy";
+  const date = document.createElement("p");
+  date.className = "news-date";
+  const time = document.createElement("time");
+  time.dateTime = item.date;
+  time.textContent = formatDate(item.date).toLocaleUpperCase("pt-BR");
+  const separator = document.createElement("span");
+  separator.textContent = "•";
+  date.append(time, separator, document.createTextNode(item.readTime.toLocaleUpperCase("pt-BR")));
+
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+  const summary = document.createElement("p");
+  summary.textContent = item.summary;
+  const read = document.createElement("span");
+  read.className = "news-read";
+  read.append(document.createTextNode("Ler notícia "));
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "→";
+  read.append(arrow);
+  copy.append(date, title, summary, read);
+  card.append(copy);
+  container.append(card);
+}
+
 function renderHomeNews(container) {
   container.replaceChildren();
-  for (const item of newsItems.slice(0, 3)) {
+  for (const item of newsItems.slice(1, 3)) {
     const card = document.createElement("a");
     card.className = "home-release-card";
     card.href = `noticias/${item.href}`;
@@ -88,3 +124,6 @@ if (list) renderNewsList(list);
 
 const home = document.querySelector("#home-news-grid");
 if (home) renderHomeNews(home);
+
+const featured = document.querySelector("#home-feature-news");
+if (featured) renderFeaturedNews(featured, newsItems[0]);
