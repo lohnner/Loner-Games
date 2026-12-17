@@ -85,7 +85,7 @@ const gameCatalog = [
   {
     id: "squadron-42",
     title: "Squadron 42",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/header.jpg",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/bb659b93138f2881c155b84c8896463acc041e9f/header.jpg?t=1797446964",
     href: "../games/games/squadron-42.html"
   },
   {

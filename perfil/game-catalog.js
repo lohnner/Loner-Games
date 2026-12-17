@@ -88,7 +88,7 @@ export const gameCatalog = [
     title: "Squadron 42",
     category: "Ação e ficção científica",
     href: "../games/games/squadron-42.html",
-    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/header.jpg"
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/bb659b93138f2881c155b84c8896463acc041e9f/header.jpg?t=1797446964"
   },
   {
     id: "crossfire",
