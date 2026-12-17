@@ -112,6 +112,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg?t=1667468479"
   },
   {
+    id: "path-of-exile-2",
+    title: "Path of Exile 2",
+    category: "RPG de ação",
+    href: "../games/games/path-of-exile-2.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797031047"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",

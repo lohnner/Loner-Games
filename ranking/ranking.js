@@ -107,6 +107,12 @@ const gameCatalog = [
     href: "../games/games/detroit-become-human.html"
   },
   {
+    id: "path-of-exile-2",
+    title: "Path of Exile 2",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797031047",
+    href: "../games/games/path-of-exile-2.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

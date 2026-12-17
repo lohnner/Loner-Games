@@ -9,7 +9,7 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
 - Use imagens com texto alternativo; inclua crédito/legenda quando aplicável. Preserve links relativos corretos e metadados `lang`, `description` e `site-root`.
 - Não crie ferramentas temporárias para uma inclusão pontual. Não rode testes por padrão; revise os arquivos tocados e `git diff --check`.
 - Sempre conclua o trabalho com commit e push para `origin main`, como autorizado pelo usuário. Se o push falhar, informe o motivo e não diga que foi publicado.
-- Não altere lançamentos, Wiki, avaliações ou outras áreas sem que o pedido inclua essa publicação ou que ela seja dependência direta da tarefa. As notícias exibidas na home são escolhas editoriais manuais em `noticias/noticias-data.js`; só altere a seleção quando o usuário pedir. A lista completa da página Notícias continua ordenada automaticamente por data.
+- Não altere lançamentos, avaliações ou outras áreas sem que o pedido inclua essa publicação ou que ela seja dependência direta da tarefa. As notícias exibidas na home são escolhas editoriais manuais em `noticias/noticias-data.js`; só altere a seleção quando o usuário pedir. A lista completa da página Notícias continua ordenada automaticamente por data.
 
 ## Criar notícia
 
@@ -26,16 +26,6 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
 3. Adicione card com imagem, alt e termos úteis em `data-search` a `games/games.html`. Atualize o total inicial de resultados se ele for fixo.
 4. Para jogo avaliável, use o mesmo ID slug no HTML/JS, `perfil/game-catalog.js` e catálogo `ranking/ranking.js`. As regras genéricas de `gameVotes` aceitam slug; novo jogo não requer mudança de regras.
 5. Atualize `games/README.md` com a ficha, integração de avaliação e dependências adicionadas.
-6. Não crie página Wiki para o jogo automaticamente. Trate a Wiki como publicação à parte, a menos que o pedido também a solicite.
-
-## Criar página Wiki
-
-1. Modelos atuais: `wiki/wiki.html` para a lista ilustrada de jogos, `wiki/darktide.html` para uma página de jogo com navegação lateral às páginas de lore e `wiki/nurgle.html` para uma página de personagem/facção. Preserve o cabeçalho comum e use `wiki/wiki.css`.
-2. Crie somente as páginas solicitadas em `wiki/<slug>.html`. Escreva resumo do universo, história, personagens/facções e relações com o jogo; diferencie fatos canônicos, interpretações e pontos não confirmados.
-3. Ao publicar a Wiki de um jogo, adicione uma linha ilustrada em `wiki/wiki.html` com link, imagem e alt. Adicione cada nova página de lore à lista lateral da página do jogo e informe sua categoria (por exemplo, Personagens ou Vilões). Garanta links de ida e volta corretos.
-4. Para imagens externas, prefira fonte oficial e use alt e crédito/legenda. Se o usuário fornecer um arquivo de imagem, use o anexo no projeto e registre a origem como fornecida pelo usuário.
-5. Pesquise a história em fontes confiáveis e liste fontes na página quando o modelo da matéria incluir essa seção. Não acrescente automaticamente todos os jogos cadastrados à Wiki.
-
 ## Lançamentos e home
 
 1. Datas, imagens, plataformas e cards vêm de `lancamentos/release-data.js`. Não edite os cards gerados em `index.html` ou `lancamentos/lancamentos.html`.
