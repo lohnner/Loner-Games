@@ -20,6 +20,7 @@
 - `games/squadron-42.html` e `games/squadron-42.js`: página, nota individual, XP e média de Squadron 42.
 - `games/subnautica.html` e `games/subnautica.js`: página, nota individual, XP e média de Subnautica.
 - `games/atomic-heart-the-cube.html` e `games/atomic-heart-the-cube.js`: página, nota individual, XP e média de Atomic Heart: The CUBE.
+- `games/detroit-become-human.html` e `games/detroit-become-human.js`: página, nota individual, XP e média de Detroit: Become Human.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

@@ -105,6 +105,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230430/79832148243732e804e2dda26509583e2206090c/header.jpg?t=1797438541"
   },
   {
+    id: "detroit-become-human",
+    title: "Detroit: Become Human",
+    category: "Aventura narrativa",
+    href: "../games/games/detroit-become-human.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg?t=1667468479"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",
