@@ -61,6 +61,9 @@ export const newsItems = [
   }
 ];
 
+// Escolha editorial manual da matéria exibida como notícia principal na home.
+export const featuredNewsHref = "crossfire-xenobot.html";
+
 export function getNewsInDateOrder() {
   return newsItems
     .map((item, order) => ({ ...item, order }))
