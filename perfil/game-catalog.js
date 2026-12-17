@@ -98,6 +98,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1797241335"
   },
   {
+    id: "atomic-heart-the-cube",
+    title: "Atomic Heart: The CUBE",
+    category: "RPG shooter e ação",
+    href: "../games/games/atomic-heart-the-cube.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230430/79832148243732e804e2dda26509583e2206090c/header.jpg?t=1797438541"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",

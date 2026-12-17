@@ -1,4 +1,4 @@
-import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=2";
+import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=3";
 
 const container = document.querySelector("#releases-grid");
 if (container) {

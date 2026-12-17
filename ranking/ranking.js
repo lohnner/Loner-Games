@@ -95,6 +95,12 @@ const gameCatalog = [
     href: "../games/games/subnautica.html"
   },
   {
+    id: "atomic-heart-the-cube",
+    title: "Atomic Heart: The CUBE",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230430/79832148243732e804e2dda26509583e2206090c/header.jpg?t=1797438541",
+    href: "../games/games/atomic-heart-the-cube.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

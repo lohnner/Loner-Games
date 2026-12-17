@@ -1,4 +1,4 @@
-import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=2";
+import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=3";
 
 const container = document.querySelector("#home-upcoming-grid");
 if (container) {

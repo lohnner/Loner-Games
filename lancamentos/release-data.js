@@ -56,6 +56,15 @@ export const releases = [
     platforms: "PC · STEAM E RSI PLATFORM"
   },
   {
+    id: "atomic-heart-the-cube",
+    title: "Atomic Heart: The CUBE",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230430/79832148243732e804e2dda26509583e2206090c/header.jpg?t=1797438541",
+    gamePath: "games/games/atomic-heart-the-cube.html",
+    releaseDate: null,
+    dateLabel: "Data não anunciada",
+    platforms: "PC E CONSOLES"
+  },
+  {
     id: "judas",
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
