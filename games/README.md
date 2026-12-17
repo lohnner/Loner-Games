@@ -17,6 +17,7 @@
 - `games/metro-2039.html` e `games/metro-2039.js`: página, nota individual, XP e média de METRO 2039.
 - `games/crossfire.html` e `games/crossfire.js`: página, nota individual, XP e média de Crossfire.
 - `games/assassins-creed-shadows.html` e `games/assassins-creed-shadows.js`: página, nota individual, XP e média de Assassin’s Creed Shadows.
+- `games/squadron-42.html` e `games/squadron-42.js`: página, nota individual, XP e média de Squadron 42.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

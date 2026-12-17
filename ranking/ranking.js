@@ -83,6 +83,12 @@ const gameCatalog = [
     href: "../games/games/assassins-creed-shadows.html"
   },
   {
+    id: "squadron-42",
+    title: "Squadron 42",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/header.jpg",
+    href: "../games/games/squadron-42.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

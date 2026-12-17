@@ -84,6 +84,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg?t=1792778493"
   },
   {
+    id: "squadron-42",
+    title: "Squadron 42",
+    category: "Ação e ficção científica",
+    href: "../games/games/squadron-42.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/header.jpg"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",
