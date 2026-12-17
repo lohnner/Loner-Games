@@ -47,6 +47,15 @@ export const releases = [
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
   },
   {
+    id: "squadron-42",
+    title: "Squadron 42",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/bb659b93138f2881c155b84c8896463acc041e9f/header.jpg?t=1797446964",
+    gamePath: "games/games/squadron-42.html",
+    releaseDate: "2027-06-30",
+    dateLabel: "30 de junho de 2027",
+    platforms: "PC · STEAM E RSI PLATFORM"
+  },
+  {
     id: "judas",
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
