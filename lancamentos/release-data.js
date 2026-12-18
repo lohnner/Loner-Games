@@ -2,6 +2,15 @@
 // Jogos sem data exata não entram na home e aparecem no fim da página Lançamentos.
 export const releases = [
   {
+    id: "until-dawn-2",
+    title: "UNTIL DAWN 2",
+    image: "../games/images/until-dawn-2.jpg",
+    gamePath: "games/games/until-dawn-2.html",
+    releaseDate: "2027-01-28",
+    dateLabel: "28 de janeiro de 2027",
+    platforms: "PLAYSTATION 5"
+  },
+  {
     id: "stranger-than-heaven",
     title: "STRANGER THAN HEAVEN",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1796997504",
@@ -18,6 +27,15 @@ export const releases = [
     releaseDate: "2027-02-04",
     dateLabel: "4 de fevereiro de 2027",
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+  },
+  {
+    id: "fable",
+    title: "FABLE",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
+    gamePath: "games/games/fable.html",
+    releaseDate: "2027-02-23",
+    dateLabel: "23 de fevereiro de 2027",
+    platforms: "PC E XBOX SERIES X|S"
   },
   {
     id: "tomb-raider-legacy-of-atlantis",

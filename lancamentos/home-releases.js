@@ -1,4 +1,4 @@
-import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=3";
+import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=4";
 
 const container = document.querySelector("#home-upcoming-grid");
 if (container) {
@@ -11,7 +11,7 @@ if (container) {
     const art = document.createElement("div");
     art.className = "home-release-art";
     const image = document.createElement("img");
-    image.src = release.image;
+    image.src = new URL(release.image, import.meta.url).href;
     image.alt = `Arte oficial de ${release.title}`;
     image.loading = "lazy";
     art.append(image);

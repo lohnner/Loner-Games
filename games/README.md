@@ -31,3 +31,7 @@ Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do per
 - `../lancamentos/release-data.js` é a fonte única de datas, capas e plataformas. A home mostra automaticamente os três próximos; a página Lançamentos mostra todos os próximos.
 - METRO 2039 tem lançamento anunciado para 4 de fevereiro de 2027 (5 de fevereiro em alguns territórios); a data usada no catálogo é 2027-02-04.
 - A home mostra apenas jogos com data completa e futura, removendo-os no dia seguinte ao lançamento. Jogos sem data ficam no fim da página Lançamentos, em ordem alfabética; quando a data exata for anunciada, preencha `releaseDate` em `release-data.js` para entrar na ordem automática.
+
+- `games/until-dawn-2.html`: ficha de lançamento de Until Dawn 2, sem integração de avaliação.
+- `games/fable.html`: ficha de lançamento de Fable, sem integração de avaliação.
+- As capas das duas fichas e os registros de `lancamentos/release-data.js` usam as fontes oficiais e a imagem fornecida pelo usuário.
