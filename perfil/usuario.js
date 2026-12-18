@@ -77,10 +77,11 @@ function renderRecentVotes(votes) {
     result.className = "profile-vote-result";
     const stars = document.createElement("span");
     stars.className = "profile-vote-stars";
-    stars.textContent = `${"★".repeat(vote.rating)}${"☆".repeat(5 - vote.rating)}`;
+    const wholeStars = Math.floor(vote.rating);
+    stars.textContent = `${"★".repeat(wholeStars)}${vote.rating % 1 ? "½" : ""}${"☆".repeat(5 - Math.ceil(vote.rating))}`;
     stars.setAttribute("aria-label", `${vote.rating} de 5 estrelas`);
     const score = document.createElement("strong");
-    score.textContent = `${vote.rating} / 5`;
+    score.textContent = `${vote.rating.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} / 5`;
     result.append(stars, score);
     copy.append(title, label, result);
     link.append(copy);
@@ -127,7 +128,7 @@ async function loadPublicProfile() {
     renderFavorites(profile.favoriteGameIds);
 
     const votes = voteSnapshot.docs.map((voteDoc) => voteDoc.data())
-      .filter((vote) => gameCatalog.some((game) => game.id === vote.gameId) && Number.isInteger(Number(vote.rating)) && Number(vote.rating) >= 1 && Number(vote.rating) <= 5)
+      .filter((vote) => gameCatalog.some((game) => game.id === vote.gameId) && Number.isFinite(Number(vote.rating)) && Number(vote.rating) >= 0.5 && Number(vote.rating) <= 5 && Number.isInteger(Number(vote.rating) * 2))
       .map((vote) => ({ ...vote, rating: Number(vote.rating), sortTime: typeof vote.updatedAt?.toMillis === "function" ? vote.updatedAt.toMillis() : 0 }))
       .sort((a, b) => b.sortTime - a.sortTime);
     renderRecentVotes(votes);

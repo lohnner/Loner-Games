@@ -123,7 +123,7 @@ async function loadVotedGames(uid, data = {}) {
     for (const voteDoc of votes.docs) {
       const vote = voteDoc.data();
       const rating = Number(vote.rating);
-      if (!gameCatalog.some((game) => game.id === vote.gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+      if (!gameCatalog.some((game) => game.id === vote.gameId) || !Number.isFinite(rating) || rating < 0.5 || rating > 5 || !Number.isInteger(rating * 2)) continue;
       const timestamp = typeof vote.updatedAt?.toMillis === "function" ? vote.updatedAt.toMillis() : 0;
       const existing = latestByGame.get(vote.gameId);
       if (!existing || timestamp > existing.votedAt) latestByGame.set(vote.gameId, { gameId: vote.gameId, rating, votedAt: timestamp });
@@ -134,7 +134,7 @@ async function loadVotedGames(uid, data = {}) {
 
   for (const [gameId, rawRating] of Object.entries(data.gameRatings || {})) {
     const rating = Number(rawRating);
-    if (!gameCatalog.some((game) => game.id === gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+    if (!gameCatalog.some((game) => game.id === gameId) || !Number.isFinite(rating) || rating < 0.5 || rating > 5 || !Number.isInteger(rating * 2)) continue;
     if (!latestByGame.has(gameId)) {
       const savedDate = Number(data.gameRatingDates?.[gameId]) || 0;
       latestByGame.set(gameId, { gameId, rating, votedAt: savedDate });
@@ -153,7 +153,7 @@ function getFavoriteIds(data = currentProfileData, recentVotes = currentRecentVo
 
 function renderProgress(data = {}, recentVotes = currentRecentVotes) {
   const totalXp = Math.max(0, Math.floor(Number(data.xp) || 0));
-  const ratings = Object.entries(data.gameRatings || {}).filter(([, value]) => Number.isInteger(value) && value >= 1 && value <= 5);
+  const ratings = Object.entries(data.gameRatings || {}).filter(([, value]) => Number.isFinite(Number(value)) && Number(value) >= 0.5 && Number(value) <= 5 && Number.isInteger(Number(value) * 2));
 
   // Cada nível custa 100 XP a mais que o anterior, sem um nível máximo.
   const transitions = Math.max(0, Math.floor((-75 + Math.sqrt(5625 + 100 * totalXp)) / 50));
@@ -212,9 +212,10 @@ function renderRecentGames(recentVotes = currentRecentVotes) {
     const stars = document.createElement("span");
     stars.className = "profile-vote-stars";
     stars.setAttribute("aria-label", `${vote.rating} de 5 estrelas`);
-    stars.textContent = `${"★".repeat(vote.rating)}${"☆".repeat(5 - vote.rating)}`;
+    const wholeStars = Math.floor(vote.rating);
+    stars.textContent = `${"★".repeat(wholeStars)}${vote.rating % 1 ? "½" : ""}${"☆".repeat(5 - Math.ceil(vote.rating))}`;
     const score = document.createElement("strong");
-    score.textContent = `${vote.rating} / 5`;
+    score.textContent = `${vote.rating.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} / 5`;
     result.append(stars, score);
     copy.append(gameTitle, label, result);
     link.append(copy);

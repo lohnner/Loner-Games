@@ -8,12 +8,15 @@ const RATING_XP = 25;
 const ratingButtons = [...document.querySelectorAll(".rating-star")];
 const communityRatingLabel = document.querySelector("#community-rating-label");
 const communityRatingStars = document.querySelector("#community-rating-stars");
+const communityRatingValue = document.querySelector("#community-rating-value");
+const personalRatingValue = document.querySelector("#personal-rating-value");
 const status = document.querySelector("#game-action-status");
 const profileLink = document.querySelector("#finish-profile-link");
 
 let currentUser = null;
 let profileData = null;
 let busy = false;
+const isValidRating = (value) => Number.isFinite(value) && value >= 0.5 && value <= 5 && Number.isInteger(value * 2);
 
 function showStatus(message, success = false) {
   status.textContent = message;
@@ -23,11 +26,15 @@ function showStatus(message, success = false) {
 function renderActions() {
   const ready = Boolean(currentUser && profileData?.nick);
   const currentRating = Number(profileData?.gameRatings?.[GAME_ID]) || 0;
+  personalRatingValue.textContent = currentRating ? currentRating.toLocaleString("pt-BR", { minimumFractionDigits: currentRating % 1 ? 1 : 0, maximumFractionDigits: 1 }) : "\u2014";
   for (const button of ratingButtons) {
     const value = Number(button.dataset.rating);
     button.disabled = !ready || busy;
-    button.classList.toggle("selected", value <= currentRating);
-    button.setAttribute("aria-pressed", String(value === currentRating));
+    button.setAttribute("aria-label", `${(value - 0.5).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} ou ${value} estrelas`);
+    const fill = Math.max(0, Math.min(1, currentRating - value + 1));
+    button.classList.toggle("selected", fill === 1);
+    button.classList.toggle("half-selected", fill > 0 && fill < 1);
+    button.setAttribute("aria-pressed", String(fill === 1));
   }
   profileLink.hidden = !currentUser || Boolean(profileData?.nick);
 }
@@ -35,13 +42,15 @@ function renderActions() {
 async function loadCommunityRating() {
   try {
     const votes = await getDocs(query(collection(db, "gameVotes"), where("gameId", "==", GAME_ID)));
-    const values = votes.docs.map((vote) => Number(vote.data().rating)).filter((value) => Number.isInteger(value) && value >= 1 && value <= 5);
+    const values = votes.docs.map((vote) => Number(vote.data().rating)).filter((value) => isValidRating(value));
     communityRatingStars.replaceChildren();
+    communityRatingValue.textContent = "\u2014";
     if (!values.length) {
       communityRatingLabel.textContent = "Avaliação da Comunidade - 0 votos";
       return;
     }
     const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+    communityRatingValue.textContent = average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     for (let index = 0; index < 5; index += 1) {
       const star = document.createElement("span");
       star.textContent = "★";
@@ -53,6 +62,7 @@ async function loadCommunityRating() {
     console.error("Não foi possível carregar a média das avaliações:", error);
     communityRatingLabel.textContent = "Avaliação da Comunidade indisponível.";
     communityRatingStars.replaceChildren();
+    communityRatingValue.textContent = "\u2014";
   }
 }
 
@@ -62,7 +72,7 @@ async function refreshProfile(user) {
   profileData = snapshot.exists() ? snapshot.data() : null;
   renderActions();
   const savedRating = Number(profileData?.gameRatings?.[GAME_ID]);
-  if (Number.isInteger(savedRating) && savedRating >= 1 && savedRating <= 5) {
+  if (isValidRating(savedRating)) {
     try {
       const voteReference = doc(db, "gameVotes", `${GAME_ID}_${user.uid}`);
       const voteSnapshot = await getDoc(voteReference);
@@ -134,6 +144,10 @@ async function saveRating(rating) {
 }
 
 for (const button of ratingButtons) {
-  button.addEventListener("click", () => void saveRating(Number(button.dataset.rating)));
+  button.addEventListener("click", (event) => {
+    const rect = button.getBoundingClientRect();
+    const halfStep = event.detail > 0 && event.clientX < rect.left + rect.width / 2 ? 0.5 : 0;
+    void saveRating(Number(button.dataset.rating) - halfStep);
+  });
 }
 void loadCommunityRating();

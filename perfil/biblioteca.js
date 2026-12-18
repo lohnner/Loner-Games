@@ -31,14 +31,14 @@ async function loadVotes(uid, profile) {
   for (const snapshot of snapshots.docs) {
     const vote = snapshot.data();
     const rating = Number(vote.rating);
-    if (!gameCatalog.some((game) => game.id === vote.gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+    if (!gameCatalog.some((game) => game.id === vote.gameId) || !Number.isFinite(rating) || rating < 0.5 || rating > 5 || !Number.isInteger(rating * 2)) continue;
     votesByGame.set(vote.gameId, { gameId: vote.gameId, rating, votedAt: voteTime(vote.updatedAt) });
   }
 
   // Perfil guarda a avaliação mais recente e serve de fallback para votos antigos.
   for (const [gameId, rawRating] of Object.entries(profile.gameRatings || {})) {
     const rating = Number(rawRating);
-    if (!gameCatalog.some((game) => game.id === gameId) || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+    if (!gameCatalog.some((game) => game.id === gameId) || !Number.isFinite(rating) || rating < 0.5 || rating > 5 || !Number.isInteger(rating * 2)) continue;
     if (!votesByGame.has(gameId)) {
       votesByGame.set(gameId, {
         gameId,
@@ -70,9 +70,10 @@ function createVoteRow(vote) {
   rating.className = "voted-library-rating";
   const stars = document.createElement("span");
   stars.setAttribute("aria-label", `${vote.rating} de 5 estrelas`);
-  stars.textContent = `${"★".repeat(vote.rating)}${"☆".repeat(5 - vote.rating)}`;
+  const wholeStars = Math.floor(vote.rating);
+  stars.textContent = `${"★".repeat(wholeStars)}${vote.rating % 1 ? "½" : ""}${"☆".repeat(5 - Math.ceil(vote.rating))}`;
   const score = document.createElement("strong");
-  score.textContent = `${vote.rating} / 5`;
+  score.textContent = `${vote.rating.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} / 5`;
   rating.append(stars, score);
   row.append(link, rating);
   return row;
@@ -85,7 +86,7 @@ function render() {
   currentPage = Math.min(currentPage, pageCount);
   const start = (currentPage - 1) * pageSize;
   const pageItems = filtered.slice(start, start + pageSize);
-  const groups = new Map([5, 4, 3, 2, 1].map((rating) => [rating, []]));
+  const groups = new Map(Array.from({ length: 10 }, (_, index) => 5 - index * 0.5).map((rating) => [rating, []]));
   for (const vote of pageItems) groups.get(vote.rating)?.push(vote);
 
   groupContainer.replaceChildren();
@@ -94,7 +95,7 @@ function render() {
     const section = document.createElement("section");
     section.className = "voted-library-group";
     const heading = document.createElement("h2");
-    heading.textContent = `${rating} ${rating === 1 ? "estrela" : "estrelas"}`;
+    heading.textContent = `${rating.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} ${rating === 1 ? "estrela" : "estrelas"}`;
     const list = document.createElement("div");
     list.className = "voted-library-list";
     for (const vote of votes) list.append(createVoteRow(vote));

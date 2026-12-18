@@ -187,11 +187,11 @@ function renderGameRanking(voteGroups) {
     score.className = "game-ranking-score";
     const average = document.createElement("strong");
     average.textContent = game.votes
-      ? `${Math.round(game.average)} / 5`
+      ? `${game.average.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5`
       : "— / 5";
     const stars = document.createElement("span");
     stars.className = "game-ranking-stars";
-    stars.setAttribute("aria-label", game.votes ? `Média ${Math.round(game.average)} de 5` : "Sem votos");
+    stars.setAttribute("aria-label", game.votes ? `Média ${game.average.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} de 5` : "Sem votos");
     for (let starIndex = 0; starIndex < 5; starIndex += 1) {
       const star = document.createElement("span");
       star.textContent = "★";
@@ -213,7 +213,7 @@ async function loadGameRanking() {
       const vote = voteDoc.data();
       if (!gameCatalog.some((game) => game.id === vote.gameId)) continue;
       const rating = Number(vote.rating);
-      if (!Number.isInteger(rating) || rating < 1 || rating > 5) continue;
+      if (!Number.isFinite(rating) || rating < 0.5 || rating > 5 || !Number.isInteger(rating * 2)) continue;
       if (!groups.has(vote.gameId)) groups.set(vote.gameId, []);
       groups.get(vote.gameId).push(rating);
     }

@@ -9,7 +9,7 @@
 
 ## Configuração manual do Firestore
 
-No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Essa configuração genérica é feita uma vez; novos jogos com IDs no formato slug não exigem outra edição das regras. Os documentos `users` continuam privados; a coleção pública `leaderboard` contém nick, foto pública do Google, XP e IDs de até três jogos favoritos para montar os perfis públicos. A coleção pública `gameVotes` contém apenas ID do jogo, UID do Firebase e nota de 1 a 5. O ID do documento também é validado para permitir somente um voto por usuário e jogo.
+No Firebase Console, abra **Firestore Database → Regras**, substitua as regras pelo bloco abaixo e clique em **Publicar**. Essa configuração genérica é feita uma vez; novos jogos com IDs no formato slug não exigem outra edição das regras. Os documentos `users` continuam privados; a coleção pública `leaderboard` contém nick, foto pública do Google, XP e IDs de até três jogos favoritos para montar os perfis públicos. A coleção pública `gameVotes` contém apenas ID do jogo, UID do Firebase e nota de 0,5 a 5 em incrementos de meia estrela. O ID do documento também é validado para permitir somente um voto por usuário e jogo.
 
 ```javascript
 rules_version = '2';
@@ -53,9 +53,10 @@ service cloud.firestore {
                             && request.resource.data.gameId.size() <= 80
                             && request.resource.data.gameId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
                             && voteId == request.resource.data.gameId + '_' + request.auth.uid
-                            && request.resource.data.rating is int
-                            && request.resource.data.rating >= 1
+                            && request.resource.data.rating is number
+                            && request.resource.data.rating >= 0.5
                             && request.resource.data.rating <= 5
+                            && request.resource.data.rating in [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
                             && request.resource.data.updatedAt == request.time
                             && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.gameRatings[request.resource.data.gameId] == request.resource.data.rating;
 
