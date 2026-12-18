@@ -113,6 +113,12 @@ const gameCatalog = [
     href: "../games/games/path-of-exile-2.html"
   },
   {
+    id: "gta-v",
+    title: "GTA V",
+    image: "https://i.imgur.com/JWC8fyU.png",
+    href: "../games/games/gta-v.html"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",

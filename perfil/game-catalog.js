@@ -119,6 +119,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797031047"
   },
   {
+    id: "gta-v",
+    title: "GTA V",
+    category: "Ação e aventura",
+    href: "../games/games/gta-v.html",
+    image: "https://i.imgur.com/JWC8fyU.png"
+  },
+  {
     id: "crossfire",
     title: "Crossfire",
     category: "Ação e aventura tática",
