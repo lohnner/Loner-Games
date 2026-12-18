@@ -1,5 +1,15 @@
 export const newsItems = [
   {
+    href: "digimon-world-reloaded.html",
+    date: "2026-12-18",
+    readTime: "3 min de leitura",
+    category: "FÃ-GAME E RPG",
+    title: "Digimon World: Reloaded moderniza o clássico de PS1",
+    summary: "Remaster não oficial feito por fã promete gráficos refeitos, novos sistemas de progressão e modos Classic e Reloaded.",
+    image: "imagens/digimon-world-reloaded-wallpaper.png",
+    imageAlt: "Wallpaper de Digimon World: Reloaded com a Ilha Arquivo e dois personagens diante do logotipo"
+  },
+  {
     href: "squadron-42-data-lancamento.html",
     date: "2026-12-17",
     readTime: "3 min de leitura",
@@ -76,7 +86,7 @@ export const featuredNewsHref = "squadron-42-data-lancamento.html";
 export const homeNewsHrefs = [
   "crossfire-xenobot.html",
   "the-witcher-4.html",
-  "kotor-remake-combate.html"
+  "digimon-world-reloaded.html"
 ];
 
 export function getNewsInDateOrder() {
