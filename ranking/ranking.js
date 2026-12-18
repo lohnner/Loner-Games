@@ -135,6 +135,12 @@ const gameCatalog = [
     title: "Fable",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
     href: "../games/games/fable.html"
+  },
+  {
+    id: "path-of-exile",
+    title: "Path of Exile",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238960/19a8acaddb5659ef3c1c91e5d6beb89abf10718d/header.jpg?t=1794430224",
+    href: "../games/games/path-of-exile.html"
   }
 ];
 
