@@ -27,7 +27,7 @@
 .game-interaction-heading .eyebrow { margin: 0 0 8px; }
 .game-interaction-heading h2 { margin: 0; color: #f4f3ff; font-size: clamp(23px, 4vw, 32px); letter-spacing: -.04em; }
 .game-interaction-heading > p:last-child { margin: 10px 0 0; color: #aaa8bb; font-size: 14px; line-height: 1.6; }
-.game-action-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 38%); align-items: start; gap: 14px; padding: 0; border: 0; background: transparent; }
+.game-action-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 45%); align-items: start; gap: 14px; padding: 0; border: 0; background: transparent; }
 .game-rating-content { min-width: 0; }
 .game-rating-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 14px; padding: 0 0 14px; }
 .game-rating-row h3 { margin: 0; color: #eeeafa; font-size: 14px; line-height: 18px; }
