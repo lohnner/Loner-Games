@@ -14,7 +14,7 @@ function makeImage(item, className) {
   const wrapper = document.createElement("div");
   wrapper.className = className;
   const image = document.createElement("img");
-  image.src = item.image;
+  image.src = new URL(item.image, import.meta.url).href;
   image.alt = item.imageAlt;
   image.loading = "lazy";
   wrapper.append(image);
