@@ -9,6 +9,7 @@ const ratingButtons = [...document.querySelectorAll(".rating-star")];
 const communityRatingLabel = document.querySelector("#community-rating-label");
 const communityRatingStars = document.querySelector("#community-rating-stars");
 const communityRatingValue = document.querySelector("#community-rating-value");
+const communityRatingCount = document.querySelector("#community-rating-count");
 const personalRatingValue = document.querySelector("#personal-rating-value");
 const status = document.querySelector("#game-action-status");
 const profileLink = document.querySelector("#finish-profile-link");
@@ -46,7 +47,8 @@ async function loadCommunityRating() {
     communityRatingStars.replaceChildren();
     communityRatingValue.textContent = "\u2014";
     if (!values.length) {
-      communityRatingLabel.textContent = "Avaliação da Comunidade - 0 votos";
+      communityRatingLabel.textContent = "Avaliação da Comunidade";
+      communityRatingCount.textContent = "0 votos";
       return;
     }
     const average = values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -57,10 +59,12 @@ async function loadCommunityRating() {
       star.style.setProperty("--star-fill", `${Math.max(0, Math.min(1, average - index)) * 100}%`);
       communityRatingStars.append(star);
     }
-    communityRatingLabel.textContent = `Avaliação da Comunidade - ${values.length} ${values.length === 1 ? "voto" : "votos"}`;
+    communityRatingLabel.textContent = "Avaliação da Comunidade";
+    communityRatingCount.textContent = `${values.length} ${values.length === 1 ? "voto" : "votos"}`;
   } catch (error) {
     console.error("Não foi possível carregar a média das avaliações:", error);
-    communityRatingLabel.textContent = "Avaliação da Comunidade indisponível.";
+    communityRatingLabel.textContent = "Avaliação da Comunidade";
+    communityRatingCount.textContent = "Votos indisponíveis";
     communityRatingStars.replaceChildren();
     communityRatingValue.textContent = "\u2014";
   }
