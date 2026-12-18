@@ -141,7 +141,13 @@ const gameCatalog = [
     title: "Path of Exile",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238960/19a8acaddb5659ef3c1c91e5d6beb89abf10718d/header.jpg?t=1794430224",
     href: "../games/games/path-of-exile.html"
-  }
+  },
+  {
+    id: "sea-of-thieves",
+    title: "Sea of Thieves",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172620/579c6d544424019a032f4add98e8f923925c1cef/header.jpg?t=1793617680",
+    href: "../games/games/sea-of-thieves.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {

@@ -152,5 +152,12 @@ export const gameCatalog = [
     category: "RPG de ação e fantasia sombria",
     href: "../games/games/path-of-exile.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238960/19a8acaddb5659ef3c1c91e5d6beb89abf10718d/header.jpg?t=1794430224"
-  }
+  },
+  {
+    id: "sea-of-thieves",
+    title: "Sea of Thieves",
+    category: "Aventura de ação e piratas",
+    href: "../games/games/sea-of-thieves.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172620/579c6d544424019a032f4add98e8f923925c1cef/header.jpg?t=1793617680"
+  },
 ];
