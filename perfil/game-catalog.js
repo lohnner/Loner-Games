@@ -131,5 +131,19 @@ export const gameCatalog = [
     category: "Ação e aventura tática",
     href: "../games/games/crossfire.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934"
+  },
+  {
+    id: "until-dawn-2",
+    title: "Until Dawn 2",
+    category: "Terror e aventura narrativa",
+    href: "../games/games/until-dawn-2.html",
+    image: "../games/images/until-dawn-2.jpg"
+  },
+  {
+    id: "fable",
+    title: "Fable",
+    category: "RPG de ação em mundo aberto",
+    href: "../games/games/fable.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027"
   }
 ];

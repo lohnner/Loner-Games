@@ -123,6 +123,18 @@ const gameCatalog = [
     title: "Crossfire",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg?t=1797091934",
     href: "../games/games/crossfire.html"
+  },
+  {
+    id: "until-dawn-2",
+    title: "Until Dawn 2",
+    image: "../games/images/until-dawn-2.jpg",
+    href: "../games/games/until-dawn-2.html"
+  },
+  {
+    id: "fable",
+    title: "Fable",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
+    href: "../games/games/fable.html"
   }
 ];
 
