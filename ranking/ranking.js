@@ -166,6 +166,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964",
     href: "../games/games/call-of-duty-modern-warfare-4.html"
   },
+  {
+    id: "remnant-ii",
+    title: "Remnant II",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459",
+    href: "../games/games/remnant-ii.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {

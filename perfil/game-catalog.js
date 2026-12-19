@@ -181,4 +181,11 @@ export const gameCatalog = [
     href: "../games/games/call-of-duty-modern-warfare-4.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964"
   },
+  {
+    id: "remnant-ii",
+    title: "Remnant II",
+    category: "Ação, aventura e RPG",
+    href: "../games/games/remnant-ii.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459"
+  },
 ];
