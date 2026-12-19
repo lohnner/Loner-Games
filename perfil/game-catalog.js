@@ -223,4 +223,11 @@ export const gameCatalog = [
     href: "../games/games/warhammer-40000-space-marine-2.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677"
   },
+  {
+    id: "gang-of-frogs",
+    title: "Gang of Frogs",
+    category: "Ação e roguelite cooperativo",
+    href: "../games/games/gang-of-frogs.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3081510/b08c37eb73780171d83fd4f2dbd5d5d1153bc052/header.jpg?t=1797602314"
+  },
 ];
