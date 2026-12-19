@@ -131,5 +131,33 @@ for (const button of ratingButtons) button.addEventListener("click", (event) => 
     const halfStep = event.detail > 0 && event.clientX < rect.left + rect.width / 2 ? 0.5 : 0;
     void saveRating(Number(button.dataset.rating) - halfStep);
   });
+function setRatingPreview(rating) {
+  ratingButtons.forEach((button, index) => {
+    const fill = Math.max(0, Math.min(1, rating - index));
+    button.classList.toggle("preview-selected", fill === 1);
+    button.classList.toggle("preview-half", fill > 0 && fill < 1);
+  });
+}
+
+function clearRatingPreview() {
+  for (const button of ratingButtons) {
+    button.classList.remove("preview-selected", "preview-half");
+  }
+}
+
+for (const button of ratingButtons) {
+  button.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch" || button.disabled) return;
+    const rect = button.getBoundingClientRect();
+    const halfStep = event.clientX < rect.left + rect.width / 2 ? 0.5 : 0;
+    setRatingPreview(Number(button.dataset.rating) - halfStep);
+  });
+}
+
+document.querySelectorAll(".rating-stars").forEach((stars) => {
+  stars.addEventListener("pointerleave", clearRatingPreview);
+  stars.addEventListener("pointerup", clearRatingPreview);
+});
+
 void loadCommunityRating();
 
