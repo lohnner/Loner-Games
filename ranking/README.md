@@ -57,8 +57,7 @@ service cloud.firestore {
                             && request.resource.data.rating >= 0.5
                             && request.resource.data.rating <= 5
                             && request.resource.data.rating in [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
-                            && request.resource.data.updatedAt == request.time
-                            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.gameRatings[request.resource.data.gameId] == request.resource.data.rating;
+                            && request.resource.data.updatedAt == request.time;
 
       allow delete: if false;
     }
