@@ -178,6 +178,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530",
     href: "../games/games/grounded.html"
   },
+  {
+    id: "grounded-2",
+    title: "Grounded 2",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2661300/91c758b9591805d15b26d9fa185a8b9ebab0a334/header.jpg?t=1792539149",
+    href: "../games/games/grounded-2.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {

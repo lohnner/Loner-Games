@@ -195,4 +195,11 @@ export const gameCatalog = [
     href: "../games/games/grounded.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530"
   },
+  {
+    id: "grounded-2",
+    title: "Grounded 2",
+    category: "Ação, aventura e sobrevivência",
+    href: "../games/games/grounded-2.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2661300/91c758b9591805d15b26d9fa185a8b9ebab0a334/header.jpg?t=1792539149"
+  },
 ];
