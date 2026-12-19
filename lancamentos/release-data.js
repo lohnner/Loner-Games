@@ -66,7 +66,7 @@ export const releases = [
   },
   {
     id: "god-of-war-laufey",
-    title: "GOD OF WAR LAUFEY",
+    title: "God of War Laufey",
     image: "../games/images/god-of-war-laufey.png",
     imageAlt: "Imagem enviada pelo usuário de God of War Laufey",
     gamePath: "games/games/god-of-war-laufey.html",
