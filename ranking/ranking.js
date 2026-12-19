@@ -148,6 +148,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172620/579c6d544424019a032f4add98e8f923925c1cef/header.jpg?t=1793617680",
     href: "../games/games/sea-of-thieves.html"
   },
+  {
+    id: "god-of-war-laufey",
+    title: "God of War Laufey",
+    image: "../games/images/god-of-war-laufey.png",
+    href: "../games/games/god-of-war-laufey.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {
