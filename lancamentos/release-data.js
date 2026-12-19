@@ -65,6 +65,15 @@ export const releases = [
     platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
+    id: "spyro-a-realm-beyond",
+    title: "Spyro: A Realm Beyond",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4245560/d2cee0772014e74c490a964cb2f22c1012adf9a2/header.jpg?t=1797383033",
+    gamePath: "games/games/spyro-a-realm-beyond.html",
+    releaseDate: "2027-04-02",
+    dateLabel: "2 de abril de 2027",
+    platforms: "PC, PlayStation 5, Xbox Series X|S e Nintendo Switch 2"
+  },
+  {
     id: "god-of-war-laufey",
     title: "God of War Laufey",
     image: "../games/images/god-of-war-laufey.png",

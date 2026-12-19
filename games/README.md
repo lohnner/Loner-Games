@@ -26,6 +26,7 @@
 - `games/gta-v.html` e `games/gta-v.js`: página, nota individual, XP e média de Grand Theft Auto V.
 - `games/sea-of-thieves.html` e `games/sea-of-thieves.js`: ficha, nota individual, XP e média de Sea of Thieves.
 - `games/god-of-war-laufey.html` e `games/god-of-war-laufey.js`: ficha, nota individual, XP e média de God of War Laufey.
+- `games/spyro-a-realm-beyond.html` e `games/spyro-a-realm-beyond.js`: ficha, nota individual, XP e média de Spyro: A Realm Beyond.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 
