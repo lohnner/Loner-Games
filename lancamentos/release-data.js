@@ -3,39 +3,39 @@
 export const releases = [
   {
     id: "until-dawn-2",
-    title: "UNTIL DAWN 2",
+    title: "Until Dawn 2",
     image: "../games/images/until-dawn-2.jpg",
     gamePath: "games/games/until-dawn-2.html",
     releaseDate: "2027-01-28",
     dateLabel: "28 de janeiro de 2027",
-    platforms: "PLAYSTATION 5"
+    platforms: "PlayStation 5"
   },
   {
     id: "stranger-than-heaven",
-    title: "STRANGER THAN HEAVEN",
+    title: "Stranger Than Heaven",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1796997504",
     gamePath: "games/games/stranger-than-heaven.html",
     releaseDate: "2027-01-15",
     dateLabel: "15 de janeiro de 2027",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
     id: "metro-2039",
-    title: "METRO 2039",
+    title: "Metro 2039",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
     gamePath: "games/games/metro-2039.html",
     releaseDate: "2027-02-04",
     dateLabel: "4 de fevereiro de 2027",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
     id: "fable",
-    title: "FABLE",
+    title: "Fable",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
     gamePath: "games/games/fable.html",
     releaseDate: "2027-02-23",
     dateLabel: "23 de fevereiro de 2027",
-    platforms: "PC E XBOX SERIES X|S"
+    platforms: "PC e Xbox Series X|S"
   },
   {
     id: "tomb-raider-legacy-of-atlantis",
@@ -44,16 +44,16 @@ export const releases = [
     gamePath: "games/games/tomb-raider-legacy-of-atlantis.html",
     releaseDate: "2027-02-12",
     dateLabel: "12 de fevereiro de 2027",
-    platforms: "PC, PS5, XBOX SERIES X|S E SWITCH 2"
+    platforms: "PC, PS5, Xbox Series X|S e Switch 2"
   },
   {
     id: "exodus",
-    title: "EXODUS",
+    title: "Exodus",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797018902",
     gamePath: "games/games/exodus.html",
     releaseDate: "2027-04-07",
     dateLabel: "7 de abril de 2027",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
     id: "back-4-blood-2",
@@ -62,7 +62,7 @@ export const releases = [
     gamePath: "games/games/back-4-blood-2.html",
     releaseDate: "2027-05-27",
     dateLabel: "27 de maio de 2027",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
     id: "god-of-war-laufey",
@@ -72,7 +72,7 @@ export const releases = [
     gamePath: "games/games/god-of-war-laufey.html",
     releaseDate: "2027-05-20",
     dateLabel: "20 de maio de 2027",
-    platforms: "PLAYSTATION 5"
+    platforms: "PlayStation 5"
   },
   {
     id: "squadron-42",
@@ -81,16 +81,16 @@ export const releases = [
     gamePath: "games/games/squadron-42.html",
     releaseDate: "2027-06-30",
     dateLabel: "30 de junho de 2027",
-    platforms: "PC · STEAM E RSI PLATFORM"
+    platforms: "PC · Steam e RSI Platform"
   },
   {
     id: "atomic-heart-the-cube",
-    title: "Atomic Heart: The CUBE",
+    title: "Atomic Heart: The Cube",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3230430/79832148243732e804e2dda26509583e2206090c/header.jpg?t=1797438541",
     gamePath: "games/games/atomic-heart-the-cube.html",
     releaseDate: null,
     dateLabel: "Data não anunciada",
-    platforms: "PC E CONSOLES"
+    platforms: "PC e consoles"
   },
   {
     id: "judas",
@@ -99,7 +99,7 @@ export const releases = [
     gamePath: "games/games/judas.html",
     releaseDate: null,
     dateLabel: "Data não anunciada · previsto para 2027",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   },
   {
     id: "crossfire",
@@ -108,7 +108,7 @@ export const releases = [
     gamePath: "games/games/crossfire.html",
     releaseDate: null,
     dateLabel: "2027 · data exata a confirmar",
-    platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
+    platforms: "PC, PlayStation 5 e Xbox Series X|S"
   }
 ];
 

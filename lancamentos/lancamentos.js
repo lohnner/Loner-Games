@@ -1,4 +1,4 @@
-import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=5";
+import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=6";
 
 const container = document.querySelector("#releases-grid");
 if (container) {
@@ -22,7 +22,7 @@ if (container) {
     const details = document.createElement("p");
     details.className = "release-date";
     const platforms = document.createElement("span");
-    platforms.textContent = `LANÇAMENTO · ${release.platforms}`;
+    platforms.textContent = `Lançamento · ${release.platforms}`;
     const date = release.releaseDate ? document.createElement("time") : document.createElement("span");
     if (release.releaseDate) date.dateTime = release.releaseDate;
     date.textContent = release.dateLabel;

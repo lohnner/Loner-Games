@@ -1,4 +1,4 @@
-import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=5";
+import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=6";
 
 const container = document.querySelector("#home-upcoming-grid");
 if (container) {
@@ -23,7 +23,7 @@ if (container) {
     const date = document.createElement("div");
     date.className = "home-release-date";
     const platforms = document.createElement("span");
-    platforms.textContent = `LANÇAMENTO · ${release.platforms}`;
+    platforms.textContent = `Lançamento · ${release.platforms}`;
     const time = document.createElement("time");
     time.dateTime = release.releaseDate;
     time.textContent = release.dateLabel;
