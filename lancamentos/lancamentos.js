@@ -1,4 +1,4 @@
-import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=4";
+import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=5";
 
 const container = document.querySelector("#releases-grid");
 if (container) {
@@ -12,7 +12,7 @@ if (container) {
     art.className = "game-card-art";
     const image = document.createElement("img");
     image.src = new URL(release.image, import.meta.url).href;
-    image.alt = `Arte oficial de ${release.title}`;
+    image.alt = release.imageAlt || `Arte oficial de ${release.title}`;
     image.loading = "lazy";
     art.append(image);
     const copy = document.createElement("div");

@@ -65,6 +65,16 @@ export const releases = [
     platforms: "PC, PLAYSTATION 5 E XBOX SERIES X|S"
   },
   {
+    id: "god-of-war-laufey",
+    title: "GOD OF WAR LAUFEY",
+    image: "../games/images/god-of-war-laufey.png",
+    imageAlt: "Imagem enviada pelo usuário de God of War Laufey",
+    gamePath: "games/games/god-of-war-laufey.html",
+    releaseDate: "2027-05-20",
+    dateLabel: "20 de maio de 2027",
+    platforms: "PLAYSTATION 5"
+  },
+  {
     id: "squadron-42",
     title: "Squadron 42",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045720/bb659b93138f2881c155b84c8896463acc041e9f/header.jpg?t=1797446964",
