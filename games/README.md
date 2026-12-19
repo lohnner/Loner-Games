@@ -31,6 +31,7 @@
 - `games/remnant-ii.html` e `games/remnant-ii.js`: ficha, nota individual, XP e média de Remnant II.
 - `games/grounded.html` e `games/grounded.js`: ficha, nota individual, XP e média de Grounded.
 - `games/grounded-2.html` e `games/grounded-2.js`: ficha, nota individual, XP e média de Grounded 2.
+- `games/forza-horizon-6.html` e `games/forza-horizon-6.js`: ficha, nota individual, XP e média de Forza Horizon 6.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

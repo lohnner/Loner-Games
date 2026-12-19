@@ -184,6 +184,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2661300/91c758b9591805d15b26d9fa185a8b9ebab0a334/header.jpg?t=1792539149",
     href: "../games/games/grounded-2.html"
   },
+  {
+    id: "forza-horizon-6",
+    title: "Forza Horizon 6",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg?t=1797379308",
+    href: "../games/games/forza-horizon-6.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {
