@@ -216,4 +216,11 @@ export const gameCatalog = [
     href: "../games/games/dying-light-2-stay-human.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303"
   },
+  {
+    id: "warhammer-40000-space-marine-2",
+    title: "Warhammer 40,000: Space Marine 2",
+    category: "Ação e tiro em terceira pessoa",
+    href: "../games/games/warhammer-40000-space-marine-2.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677"
+  },
 ];

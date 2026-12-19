@@ -33,6 +33,7 @@
 - `games/grounded-2.html` e `games/grounded-2.js`: ficha, nota individual, XP e média de Grounded 2.
 - `games/forza-horizon-6.html` e `games/forza-horizon-6.js`: ficha, nota individual, XP e média de Forza Horizon 6.
 - `games/dying-light-2-stay-human.html` e `games/dying-light-2-stay-human.js`: ficha, nota individual, XP e média de Dying Light 2 Stay Human.
+- `games/warhammer-40000-space-marine-2.html` e `games/warhammer-40000-space-marine-2.js`: ficha, nota individual, XP e média de Warhammer 40,000: Space Marine 2.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 
