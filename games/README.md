@@ -27,6 +27,7 @@
 - `games/sea-of-thieves.html` e `games/sea-of-thieves.js`: ficha, nota individual, XP e média de Sea of Thieves.
 - `games/god-of-war-laufey.html` e `games/god-of-war-laufey.js`: ficha, nota individual, XP e média de God of War Laufey.
 - `games/spyro-a-realm-beyond.html` e `games/spyro-a-realm-beyond.js`: ficha, nota individual, XP e média de Spyro: A Realm Beyond.
+- `games/call-of-duty-modern-warfare-4.html` e `games/call-of-duty-modern-warfare-4.js`: ficha, nota individual, XP e media de Call of Duty: Modern Warfare 4.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

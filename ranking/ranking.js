@@ -160,6 +160,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4245560/d2cee0772014e74c490a964cb2f22c1012adf9a2/header.jpg?t=1797383033",
     href: "../games/games/spyro-a-realm-beyond.html"
   },
+  {
+    id: "call-of-duty-modern-warfare-4",
+    title: "Call of Duty®: Modern Warfare® 4",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964",
+    href: "../games/games/call-of-duty-modern-warfare-4.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {
