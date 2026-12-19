@@ -188,4 +188,11 @@ export const gameCatalog = [
     href: "../games/games/remnant-ii.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459"
   },
+  {
+    id: "grounded",
+    title: "Grounded",
+    category: "Aventura e sobrevivência",
+    href: "../games/games/grounded.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530"
+  },
 ];

@@ -172,6 +172,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459",
     href: "../games/games/remnant-ii.html"
   },
+  {
+    id: "grounded",
+    title: "Grounded",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530",
+    href: "../games/games/grounded.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {
