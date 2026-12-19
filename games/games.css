@@ -20,6 +20,7 @@
 .game-card-meta span { padding: 4px 7px; border: 1px solid #8b5cf633; border-radius: 99px; background: #8b5cf610; color: #cbb7ff; font-size: 9px; font-weight: 750; }
 .game-card-copy h3 { margin: 0 0 8px; font-size: clamp(18px, 2vw, 22px); line-height: 1.15; letter-spacing: -.035em; }
 .games-grid .game-card-copy h3 { margin-bottom: 0; }
+.games-grid .game-card-copy h3.game-card-title--compact { font-size: 16px; letter-spacing: -.05em; white-space: nowrap; }
 .game-card-copy > p { margin: 0; color: #aaa8bb; font-size: 12px; line-height: 1.6; }
 .games-no-results { margin: 0; padding: 34px 18px; border: 1px dashed #514767; border-radius: 10px; color: #aaa8bb; font-size: 13px; text-align: center; }
 .game-interaction { width: min(100%, 1000px); margin: 24px auto 34px; padding: clamp(16px, 2.6vw, 24px) clamp(16px, 2.6vw, 24px) 8px; border: 1px solid #40365d; background: radial-gradient(ellipse at 90% 0%, #613e9a33, transparent 45%), linear-gradient(120deg, #171524, #11111c); }
@@ -54,6 +55,7 @@
   .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
+  .games-grid .game-card-copy h3.game-card-title--compact { font-size: 16px; white-space: normal; }
   .games-page { width: min(100% - 28px, 1120px); padding-top: 34px; }
   .games-catalog-heading { align-items: stretch; flex-direction: column; gap: 16px; }
   .games-search { width: 100%; }

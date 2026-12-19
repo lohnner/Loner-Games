@@ -24,6 +24,7 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
 1. Modelos: ficha avaliável em `games/games/judas.html` e `games/games/judas.js`; fichas sem avaliação podem usar o HTML como referência sem criar integração de voto. Consulte `games/README.md` e `ranking/README.md`.
 2. Crie `games/games/<slug>.html` e, para jogo avaliável, `games/games/<slug>.js`. Mantenha navegação, breadcrumb, avaliação, descrição, CTA para loja, fontes e ficha técnica conforme o modelo. Registre `lang`, `description` e `site-root` corretos.
 3. Adicione card com imagem, alt e termos úteis em `data-search` a `games/games.html`. Atualize o total inicial de resultados se ele for fixo.
+   - Se o título não couber em uma linha no card, use uma classe compacta específica e reduza apenas a fonte desse título até caber; mantenha os demais cards no tamanho padrão. Em telas estreitas, permita que o título quebre linha para preservar a leitura.
 4. Para jogo avaliável, use o mesmo ID slug no HTML/JS, `perfil/game-catalog.js` e catálogo `ranking/ranking.js`. As regras genéricas de `gameVotes` aceitam slug; novo jogo não requer mudança de regras.
 5. Atualize `games/README.md` com a ficha, integração de avaliação e dependências adicionadas.
 ## Lançamentos e home
