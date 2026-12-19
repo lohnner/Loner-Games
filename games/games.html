@@ -37,7 +37,7 @@
         <div class="games-section-title"><h1 id="catalog-title">Catálogo</h1></div>
         <label class="games-search"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Buscar por jogo, gênero ou estúdio..." autocomplete="off" aria-label="Buscar jogos"><kbd>/</kbd></label>
       </div>
-      <div class="games-results" id="games-results" role="status" aria-live="polite">30 jogos</div>
+      <div class="games-results" id="games-results" role="status" aria-live="polite">31 jogos</div>
       <div class="games-grid" id="games-grid">
         <a class="game-card" href="games/the-last-of-us-part-i.html" data-search="the last of us part i tlou ação aventura sobrevivência naughty dog playstation sony">
           <div class="game-card-art">
@@ -229,7 +229,14 @@
           </div>
           <div class="game-card-copy"><h3>Forza Horizon 6</h3></div>
         </a>
+        <a class="game-card" href="games/dying-light-2-stay-human.html" data-search="dying light 2 stay human techland ação aventura rpg sobrevivência zumbis infectados mundo aberto parkour combate coop cooperativo pc steam playstation xbox">
+          <div class="game-card-art">
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303" alt="Arte oficial de Dying Light 2 Stay Human" loading="lazy">
+          </div>
+          <div class="game-card-copy"><h3>Dying Light 2 Stay Human</h3></div>
+        </a>
       </div>
+      <nav class="games-pagination" id="games-pagination" aria-label="Paginação do catálogo" hidden></nav>
       <p class="games-no-results" id="games-no-results" hidden>Nenhum jogo encontrado. Tente outro nome, gênero ou estúdio.</p>
     </section>
   </main>
@@ -238,6 +245,46 @@
     const gameCards = [...document.querySelectorAll('.game-card')];
     const gamesResults = document.querySelector('#games-results');
     const gamesNoResults = document.querySelector('#games-no-results');
+    const gamesPagination = document.querySelector('#games-pagination');
+    const gamesPerPage = 30;
+    let currentPage = 1;
+    let filteredCards = gameCards;
+    function renderPagination(totalPages) {
+      gamesPagination.replaceChildren();
+      gamesPagination.hidden = totalPages <= 1;
+      if (totalPages <= 1) return;
+      const addButton = (label, page, options = {}) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.dataset.page = String(page);
+        button.setAttribute('aria-label', options.label);
+        button.disabled = Boolean(options.disabled);
+        if (options.current) button.setAttribute('aria-current', 'page');
+        gamesPagination.append(button);
+      };
+      addButton('‹', currentPage - 1, { label: 'Página anterior', disabled: currentPage === 1 });
+      for (let page = 1; page <= totalPages; page += 1) {
+        addButton(String(page), page, { label: `Página ${page}`, current: page === currentPage });
+      }
+      addButton('›', currentPage + 1, { label: 'Próxima página', disabled: currentPage === totalPages });
+    }
+    function renderCatalog() {
+      const totalPages = Math.ceil(filteredCards.length / gamesPerPage);
+      currentPage = Math.min(currentPage, Math.max(1, totalPages));
+      gameCards.forEach(card => { card.hidden = true; });
+      filteredCards.slice((currentPage - 1) * gamesPerPage, currentPage * gamesPerPage).forEach(card => { card.hidden = false; });
+      gamesResults.textContent = `${filteredCards.length} ${filteredCards.length === 1 ? 'jogo' : 'jogos'}`;
+      gamesNoResults.hidden = filteredCards.length !== 0;
+      renderPagination(totalPages);
+    }
+    gamesPagination.addEventListener('click', event => {
+      const button = event.target.closest('button[data-page]');
+      if (!button || button.disabled) return;
+      currentPage = Number(button.dataset.page);
+      renderCatalog();
+      document.querySelector('#catalog-title').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
     document.addEventListener('keydown', event => {
       const typing = event.target instanceof HTMLElement && (event.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName));
       if (event.key === '/' && !typing) { event.preventDefault(); gameSearch.focus(); }
@@ -245,15 +292,11 @@
     });
     gameSearch.addEventListener('input', () => {
       const query = gameSearch.value.trim().toLocaleLowerCase('pt-BR');
-      let visible = 0;
-      for (const card of gameCards) {
-        const matches = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('pt-BR').includes(query);
-        card.hidden = !matches;
-        if (matches) visible++;
-      }
-      gamesResults.textContent = `${visible} ${visible === 1 ? 'jogo' : 'jogos'}`;
-      gamesNoResults.hidden = visible !== 0;
+      filteredCards = gameCards.filter(card => (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('pt-BR').includes(query));
+      currentPage = 1;
+      renderCatalog();
     });
+    renderCatalog();
   </script>
 </body>
 </html>

@@ -190,6 +190,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg?t=1797379308",
     href: "../games/games/forza-horizon-6.html"
   },
+  {
+    id: "dying-light-2-stay-human",
+    title: "Dying Light 2 Stay Human",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303",
+    href: "../games/games/dying-light-2-stay-human.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {

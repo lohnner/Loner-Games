@@ -23,6 +23,12 @@
 .games-grid .game-card-copy h3.game-card-title--compact { font-size: 16px; letter-spacing: -.05em; white-space: nowrap; }
 .game-card-copy > p { margin: 0; color: #aaa8bb; font-size: 12px; line-height: 1.6; }
 .games-no-results { margin: 0; padding: 34px 18px; border: 1px dashed #514767; border-radius: 10px; color: #aaa8bb; font-size: 13px; text-align: center; }
+.games-pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 24px 0 4px; }
+.games-pagination[hidden] { display: none; }
+.games-pagination button { min-width: 38px; height: 38px; padding: 0 12px; border: 1px solid #3b3653; border-radius: 8px; background: #171524; color: #d9d4ee; font: inherit; cursor: pointer; }
+.games-pagination button:hover:not(:disabled) { border-color: #9871f4; background: #8b5cf622; }
+.games-pagination button[aria-current="page"] { border-color: #9871f4; background: #8b5cf633; color: #f4f3ff; font-weight: 800; }
+.games-pagination button:disabled { opacity: .45; cursor: default; }
 .game-interaction { width: min(100%, 1000px); margin: 24px auto 34px; padding: clamp(16px, 2.6vw, 24px) clamp(16px, 2.6vw, 24px) 8px; border: 1px solid #40365d; background: radial-gradient(ellipse at 90% 0%, #613e9a33, transparent 45%), linear-gradient(120deg, #171524, #11111c); }
 .game-interaction-heading { margin-bottom: 14px; }
 .game-interaction-heading .eyebrow { margin: 0 0 8px; }
