@@ -139,7 +139,7 @@ async function saveRating(rating) {
   } catch (error) {
     console.error(error);
     showStatus(error.code === "permission-denied"
-      ? "O Firestore bloqueou a gravação. Atualize as regras para permitir o ID exodus."
+      ? "O Firestore recusou a gravação. Confira se as regras genéricas do Firestore foram publicadas."
       : "Não foi possível salvar a avaliação. Tente novamente.");
   } finally {
     busy = false;

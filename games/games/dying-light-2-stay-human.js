@@ -122,7 +122,7 @@ async function saveRating(rating) {
     void loadCommunityRating();
   } catch (error) {
     console.error(error);
-    showStatus(error.code === "permission-denied" ? "O Firestore bloqueou a gravação. Atualize as regras para permitir o ID dying-light-2-stay-human." : "Não foi possível salvar a avaliação. Tente novamente.");
+    showStatus(error.code === "permission-denied" ? "O Firestore recusou a gravação. Confira se as regras genéricas do Firestore foram publicadas." : "Não foi possível salvar a avaliação. Tente novamente.");
   } finally { busy = false; renderActions(); }
 }
 
