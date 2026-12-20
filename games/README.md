@@ -36,6 +36,7 @@
 - `games/warhammer-40000-space-marine-2.html` e `games/warhammer-40000-space-marine-2.js`: ficha, nota individual, XP e média de Warhammer 40,000: Space Marine 2.
 - `games/gang-of-frogs.html` e `games/gang-of-frogs.js`: ficha, nota individual, XP e média de Gang of Frogs.
 - `games/007-first-light.html` e `games/007-first-light.js`: ficha, nota individual, XP e média de 007 First Light.
+- `games/raft.html` e `games/raft.js`: ficha, nota individual, XP e média de Raft.
 
 Os IDs dos jogos avaliáveis também aparecem nos catálogos do ranking e do perfil. Ao cadastrar outro jogo, atualize esses dois catálogos. A regra genérica `gameVotes` aceita IDs em formato slug (`a-z`, `0-9` e hífens), então não é necessário editar ou publicar regras para cada novo jogo.
 

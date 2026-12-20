@@ -214,6 +214,12 @@ const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg?t=1796919836",
     href: "../games/games/007-first-light.html"
   },
+  {
+    id: "raft",
+    title: "Raft",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/648800/header.jpg?t=1727184011",
+    href: "../games/games/raft.html"
+  },
 ];
 
 function renderGameRanking(voteGroups) {
