@@ -1,5 +1,15 @@
 export const newsItems = [
   {
+    href: "raft-the-deep-expansion.html",
+    date: "2026-12-18",
+    readTime: "3 min de leitura",
+    category: "SOBREVIVÊNCIA E AVENTURA",
+    title: "Raft receberá sua primeira expansão: The Deep",
+    summary: "A Redbeet Interactive revelou uma aventura subaquática com sino de mergulho, ruínas submersas e puzzles; a chegada está prevista para o início de 2027.",
+    image: "imagens/raft-the-deep-expansion.png",
+    imageAlt: "Arte de Raft: The Deep com uma cabine de mergulho e o logotipo da expansão em uma paisagem subaquática"
+  },
+  {
     href: "007-first-light-sequel.html",
     date: "2026-12-18",
     readTime: "3 min de leitura",
@@ -96,7 +106,7 @@ export const featuredNewsHref = "squadron-42-data-lancamento.html";
 export const homeNewsHrefs = [
   "crossfire-xenobot.html",
   "007-first-light-sequel.html",
-  "digimon-world-reloaded.html"
+  "raft-the-deep-expansion.html"
 ];
 
 export function getNewsInDateOrder() {

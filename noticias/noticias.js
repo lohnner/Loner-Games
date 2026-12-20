@@ -1,4 +1,4 @@
-import { featuredNewsHref, getNewsInDateOrder, homeNewsHrefs } from "./noticias-data.js?v=5";
+import { featuredNewsHref, getNewsInDateOrder, homeNewsHrefs } from "./noticias-data.js?v=6";
 
 const newsItems = getNewsInDateOrder();
 
@@ -21,9 +21,15 @@ function makeImage(item, className) {
   return wrapper;
 }
 
+const newsList = document.querySelector("#news-list");
+const newsPagination = document.querySelector("#news-pagination");
+const newsPerPage = 10;
+let currentNewsPage = 1;
+
 function renderNewsList(container) {
   container.replaceChildren();
-  for (const item of newsItems) {
+  const pageItems = newsItems.slice((currentNewsPage - 1) * newsPerPage, currentNewsPage * newsPerPage);
+  for (const item of pageItems) {
     const card = document.createElement("a");
     card.className = "news-card";
     card.href = item.href;
@@ -55,7 +61,39 @@ function renderNewsList(container) {
     card.append(copy);
     container.append(card);
   }
+  renderNewsPagination();
 }
+
+function renderNewsPagination() {
+  if (!newsPagination) return;
+  const totalPages = Math.ceil(newsItems.length / newsPerPage);
+  newsPagination.replaceChildren();
+  newsPagination.hidden = totalPages <= 1;
+  if (totalPages <= 1) return;
+  const addButton = (label, page, options = {}) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.dataset.page = String(page);
+    button.setAttribute("aria-label", options.label);
+    button.disabled = Boolean(options.disabled);
+    if (options.current) button.setAttribute("aria-current", "page");
+    newsPagination.append(button);
+  };
+  addButton("‹", currentNewsPage - 1, { label: "Página anterior", disabled: currentNewsPage === 1 });
+  for (let page = 1; page <= totalPages; page += 1) {
+    addButton(String(page), page, { label: `Página ${page}`, current: page === currentNewsPage });
+  }
+  addButton("›", currentNewsPage + 1, { label: "Próxima página", disabled: currentNewsPage === totalPages });
+}
+
+newsPagination?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (!button || button.disabled) return;
+  currentNewsPage = Number(button.dataset.page);
+  renderNewsList(newsList);
+  document.querySelector(".news-list-heading").scrollIntoView({ block: "start", behavior: "smooth" });
+});
 
 function renderFeaturedNews(container, item) {
   container.replaceChildren();
@@ -121,8 +159,7 @@ function renderHomeNews(container) {
   }
 }
 
-const list = document.querySelector("#news-list");
-if (list) renderNewsList(list);
+if (newsList) renderNewsList(newsList);
 
 const home = document.querySelector("#home-news-grid");
 if (home) renderHomeNews(home);
