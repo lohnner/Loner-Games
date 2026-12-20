@@ -49,6 +49,20 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613"
   },
   {
+    id: "alan-wake",
+    title: "Alan Wake",
+    category: "Ação e suspense psicológico",
+    href: "../games/games/alan-wake.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716"
+  },
+  {
+    id: "arc-raiders",
+    title: "ARC Raiders",
+    category: "Ação e extração multiplayer",
+    href: "../games/games/arc-raiders.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673"
+  },
+  {
     id: "world-war-z",
     title: "World War Z",
     category: "Ação e tiro cooperativo",

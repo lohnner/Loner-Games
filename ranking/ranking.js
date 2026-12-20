@@ -53,6 +53,18 @@ const gameCatalog = [
     href: "../games/games/judas.html"
   },
   {
+    id: "alan-wake",
+    title: "Alan Wake",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716",
+    href: "../games/games/alan-wake.html"
+  },
+  {
+    id: "arc-raiders",
+    title: "ARC Raiders",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673",
+    href: "../games/games/arc-raiders.html"
+  },
+  {
     id: "world-war-z",
     title: "World War Z",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/699130/b35277055fbb7e07c26c5e31e4398684c6461d53/header.jpg?t=1794590968",

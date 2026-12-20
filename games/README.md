@@ -10,6 +10,8 @@
 - `games/tomb-raider-legacy-of-atlantis.html` e `games/tomb-raider-legacy-of-atlantis.js`: página, nota individual, XP e média de Tomb Raider: Legacy of Atlantis.
 - `games/back-4-blood-2.html` e `games/back-4-blood-2.js`: página, nota individual, XP e média de Back 4 Blood 2.
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
+- `games/alan-wake.html` e `games/alan-wake.js`: página, nota individual, XP e média de Alan Wake.
+- `games/arc-raiders.html` e `games/arc-raiders.js`: página, nota individual, XP e média de ARC Raiders.
 - `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
 - `games/world-war-z.html` e `games/world-war-z.js`: página, nota individual, XP e média de World War Z.
 - `games/star-wars-outlaws.html` e `games/star-wars-outlaws.js`: página, nota individual, XP e média de Star Wars Outlaws.
