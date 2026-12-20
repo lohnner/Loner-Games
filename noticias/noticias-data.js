@@ -1,5 +1,15 @@
 export const newsItems = [
   {
+    href: "007-first-light-sequel.html",
+    date: "2026-12-18",
+    readTime: "3 min de leitura",
+    category: "AÇÃO E ESPIONAGEM",
+    title: "Sequência de 007 First Light é oficialmente confirmada",
+    summary: "IO Interactive e Amazon MGM Studios confirmaram o desenvolvimento da sequência; título e previsão de lançamento ainda não foram anunciados.",
+    image: "imagens/007-first-light-sequel.png",
+    imageAlt: "James Bond em 007 First Light diante do logotipo dourado do jogo"
+  },
+  {
     href: "digimon-world-reloaded.html",
     date: "2026-12-18",
     readTime: "3 min de leitura",
@@ -85,7 +95,7 @@ export const newsItems = [
 export const featuredNewsHref = "squadron-42-data-lancamento.html";
 export const homeNewsHrefs = [
   "crossfire-xenobot.html",
-  "the-witcher-4.html",
+  "007-first-light-sequel.html",
   "digimon-world-reloaded.html"
 ];
 
