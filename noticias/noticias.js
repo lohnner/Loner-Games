@@ -147,12 +147,10 @@ function renderHomeNews(container) {
     title.textContent = item.title;
     const dateRow = document.createElement("div");
     dateRow.className = "home-release-date";
-    const category = document.createElement("span");
-    category.textContent = `NOTÍCIAS · ${item.category}`;
     const time = document.createElement("time");
     time.dateTime = item.date;
     time.textContent = formatDate(item.date);
-    dateRow.append(category, time);
+    dateRow.append(time);
     copy.append(title, dateRow);
     card.append(copy);
     container.append(card);
