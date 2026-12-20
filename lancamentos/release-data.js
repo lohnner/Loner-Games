@@ -118,6 +118,15 @@ export const releases = [
     releaseDate: null,
     dateLabel: "2027 · data exata a confirmar",
     platforms: "PC, PlayStation 5 e Xbox Series X|S"
+  },
+  {
+    id: "gang-of-frogs",
+    title: "Gang of Frogs",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3081510/b08c37eb73780171d83fd4f2dbd5d5d1153bc052/header.jpg?t=1797602314",
+    gamePath: "games/games/gang-of-frogs.html",
+    releaseDate: null,
+    dateLabel: "2027 · data exata a confirmar",
+    platforms: "PC"
   }
 ];
 

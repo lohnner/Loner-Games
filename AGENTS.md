@@ -27,11 +27,13 @@ Use este guia para publicar conteúdo na Loner Games. Edite só os arquivos da t
    - Se o título não couber em uma linha no card, use uma classe compacta específica e reduza apenas a fonte desse título até caber; mantenha os demais cards no tamanho padrão. Em telas estreitas, permita que o título quebre linha para preservar a leitura.
 4. Para jogo avaliável, use o mesmo ID slug no HTML/JS, `perfil/game-catalog.js` e catálogo `ranking/ranking.js`. As regras genéricas de `gameVotes` aceitam slug; novo jogo não requer mudança de regras.
 5. Atualize `games/README.md` com a ficha, integração de avaliação e dependências adicionadas.
+6. Se o jogo ainda não foi lançado, inclua-o também em `lancamentos/release-data.js` para aparecer na página Lançamentos. Use `releaseDate: null` e sinalize que a data não foi confirmada quando só houver uma previsão; não invente um dia para o catálogo.
 ## Lançamentos e home
 
 1. Datas, imagens, plataformas e cards vêm de `lancamentos/release-data.js`. Não edite os cards gerados em `index.html` ou `lancamentos/lancamentos.html`.
 2. Use `releaseDate: "AAAA-MM-DD"` apenas para data confirmada; use `null` para data sem dia/mês confirmados. Jogos sem data completa não aparecem entre os próximos da home e ficam no fim da página Lançamentos, em ordem alfabética.
 3. A home mostra automaticamente os três próximos jogos com data futura; ao passar a data, eles saem no dia seguinte. Ao alterar uma data, atualize somente o registro da fonte única e, se necessário, a ficha textual do jogo.
+4. Ao adicionar uma página de jogo ainda não lançado, cadastre o mesmo jogo nesta fonte única para incluí-lo na página Lançamentos. Datas sem dia confirmado usam `releaseDate: null` e ficam no fim da lista.
 
 ## Avaliações e Firebase
 
