@@ -63,6 +63,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673"
   },
   {
+    id: "world-of-warcraft-forever",
+    title: "World of Warcraft: Forever",
+    category: "MMORPG e fantasia",
+    href: "../games/games/world-of-warcraft-forever.html",
+    image: "../games/images/wow-forever.png"
+  },
+  {
     id: "world-war-z",
     title: "World War Z",
     category: "Ação e tiro cooperativo",

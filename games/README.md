@@ -12,6 +12,7 @@
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
 - `games/alan-wake.html` e `games/alan-wake.js`: página, nota individual, XP e média de Alan Wake.
 - `games/arc-raiders.html` e `games/arc-raiders.js`: página, nota individual, XP e média de ARC Raiders.
+- `games/world-of-warcraft-forever.html` e `games/world-of-warcraft-forever.js`: página, nota individual, XP e média de World of Warcraft: Forever.
 - `games/stranger-than-heaven.html` e `games/stranger-than-heaven.js`: página, nota individual, XP e média de STRANGER THAN HEAVEN.
 - `games/world-war-z.html` e `games/world-war-z.js`: página, nota individual, XP e média de World War Z.
 - `games/star-wars-outlaws.html` e `games/star-wars-outlaws.js`: página, nota individual, XP e média de Star Wars Outlaws.

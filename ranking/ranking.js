@@ -65,6 +65,12 @@ const gameCatalog = [
     href: "../games/games/arc-raiders.html"
   },
   {
+    id: "world-of-warcraft-forever",
+    title: "World of Warcraft: Forever",
+    image: "../games/images/wow-forever.png",
+    href: "../games/games/world-of-warcraft-forever.html"
+  },
+  {
     id: "world-war-z",
     title: "World War Z",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/699130/b35277055fbb7e07c26c5e31e4398684c6461d53/header.jpg?t=1794590968",
