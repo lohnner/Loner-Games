@@ -137,7 +137,7 @@ function renderHomeNews(container) {
     const item = newsItems.find((newsItem) => newsItem.href === href);
     if (!item) continue;
     const card = document.createElement("a");
-    card.className = "home-release-card";
+    card.className = "home-release-card home-news-card";
     card.href = `noticias/${item.href}`;
     card.append(makeImage(item, "home-release-art"));
 

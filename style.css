@@ -93,6 +93,7 @@ a { color: inherit; }
 .home-release-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .home-release-copy { min-height: 112px; display: flex; flex-direction: column; padding: 14px 18px; }
 .home-release-copy h3 { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.2; }
+.home-news-card .home-release-copy h3 { text-align: center; }
 .home-release-copy h3.home-release-title--compact { font-size: clamp(18px, 2vw, 22px); letter-spacing: -.035em; white-space: nowrap; }
 .home-release-date { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .home-release-date span { color: #b59aff; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
