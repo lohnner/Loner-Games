@@ -230,4 +230,11 @@ export const gameCatalog = [
     href: "../games/games/gang-of-frogs.html",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3081510/b08c37eb73780171d83fd4f2dbd5d5d1153bc052/header.jpg?t=1797602314"
   },
+  {
+    id: "007-first-light",
+    title: "007 First Light",
+    category: "Ação, aventura e espionagem",
+    href: "../games/games/007-first-light.html",
+    image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg?t=1796919836"
+  },
 ];
