@@ -2,6 +2,8 @@
 
 ## Catálogo
 
+- `games/league-of-legends.html` e `games/league-of-legends.js` usam a capa `images/league-of-legends.png` e o ID `league-of-legends` em `perfil/game-catalog.js` e `ranking/ranking.js` para avaliações, XP e média da comunidade.
+
 - `games.html`: catálogo público dos jogos.
 - `games.css`: estilos do catálogo e dos painéis de avaliação.
 - `games/the-last-of-us-part-i.html` e `games/the-last-of-us-part-i.js`: página, nota individual, XP e média de The Last of Us Part I.

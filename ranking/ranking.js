@@ -47,6 +47,12 @@ const gameCatalog = [
     href: "../games/games/stranger-than-heaven.html"
   },
   {
+    id: "league-of-legends",
+    title: "League of Legends",
+    image: "../games/images/league-of-legends.png",
+    href: "../games/games/league-of-legends.html"
+  },
+  {
     id: "judas",
     title: "Judas",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",

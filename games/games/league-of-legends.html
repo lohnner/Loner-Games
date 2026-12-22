@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça League of Legends, MOBA gratuito da Riot Games para Windows e macOS. Veja como jogar em Summoner’s Rift e avalie o jogo na Loner Games.">
+  <meta name="site-root" content="../../">
+  <title>League of Legends | Loner Games</title>
+  <link rel="stylesheet" href="../../style.css?v=16">
+  <link rel="stylesheet" href="../../noticias/noticia.css?v=2">
+  <link rel="stylesheet" href="../games.css?v=16">
+  <script type="module" src="../../script.js?v=5"></script>
+  <script type="module" src="league-of-legends.js?v=3"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Loner Games, página inicial">LONER <span>GAMES</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link" href="../../index.html">HOME</a>
+      <a class="nav-link active" href="../games.html" aria-current="page">GAMES</a>
+      <a class="nav-link" href="../../noticias/noticias.html">NOTÍCIAS</a>
+      <a class="nav-link" href="../../lancamentos/lancamentos.html">LANÇAMENTOS</a>
+      <a class="nav-link" href="../../ranking/ranking.html">RANKING</a>
+    </nav>
+    <div class="account-area">
+      <button class="google-button" id="entrar-google" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.72 5.99c4.51-4.18 7.06-10.33 7.06-17.64z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.12.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.81l-7.72-5.99c-2.14 1.44-4.89 2.3-8.19 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Entrar com Google</span>
+      </button>
+      <div class="account-user" id="conta-logada" hidden><img class="account-avatar" id="foto-usuario" alt=""><a class="account-nick" id="nick-usuario" href="../../perfil/perfil.html"></a></div>
+      <span class="account-status" id="status-conta" role="status" aria-live="polite"></span>
+    </div>
+  </header>
+  <script src="../../perfil/header-cache.js?v=3"></script>
+
+  <main class="article-shell game-detail-shell">
+    <nav class="breadcrumbs" aria-label="Você está em"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../games.html">Games</a><span aria-hidden="true">/</span><span>League of Legends</span></nav>
+    <article>
+      <section class="game-interaction" aria-labelledby="game-interaction-title">
+        <div class="game-interaction-heading"><h2 id="game-interaction-title">League of Legends</h2></div>
+        <div class="game-action-panel">
+          <div class="game-rating-content">
+            <div class="game-rating-row">
+              <div class="personal-rating">
+                <h3>Sua Avalia&#231;&#227;o</h3>
+                <div class="personal-rating-score"><div class="rating-stars" role="group" aria-label="Avalie de meia a cinco estrelas em intervalos de meia estrela">
+                  <button class="rating-star" type="button" data-rating="1" aria-label="1 estrela" disabled>★</button>
+                  <button class="rating-star" type="button" data-rating="2" aria-label="2 estrelas" disabled>★</button>
+                  <button class="rating-star" type="button" data-rating="3" aria-label="3 estrelas" disabled>★</button>
+                  <button class="rating-star" type="button" data-rating="4" aria-label="4 estrelas" disabled>★</button>
+                  <button class="rating-star" type="button" data-rating="5" aria-label="5 estrelas" disabled>★</button>
+                </div><span id="personal-rating-value" class="personal-rating-value" aria-live="polite">&mdash;</span></div>
+              </div>
+              <div id="community-rating" class="community-rating" role="status" aria-live="polite"><span id="community-rating-label">Avalia&#231;&#227;o da Comunidade</span><span id="community-rating-count" class="community-rating-count">Carregando votos...</span><div class="community-rating-score"><span id="community-rating-stars" class="community-rating-stars" aria-hidden="true"></span><span id="community-rating-value" class="community-rating-value" aria-label="Nota media da comunidade">&mdash;</span></div></div>
+            </div>
+            <p id="game-action-status" class="game-action-status" role="status" aria-live="polite">Entre com Google para avaliar.</p>
+            <a id="finish-profile-link" class="finish-profile-link" href="../../perfil/perfil.html" hidden>Conclua seu perfil para participar</a>
+          </div>
+          <img class="game-mini-cover" src="../images/league-of-legends.png" alt="Tristana, Ekko, Katarina e Morgana em batalha em League of Legends" fetchpriority="high">
+        </div>
+      </section>
+      <div class="article-layout">
+        <div class="article-body">
+          <p class="article-lead"><em>League of Legends</em> é um MOBA gratuito da Riot Games. Em Summoner’s Rift, duas equipes de cinco jogadores disputam o controle do mapa para destruir o Nexus, a estrutura central da base adversária.</p>
+          <h2>Três rotas e uma selva</h2>
+          <p>As tropas saem das bases e avançam pelo topo, pelo meio e pela rota inferior. Enquanto os aliados nas rotas disputam ouro e protegem suas torres, o caçador enfrenta monstros na selva e pode aparecer de surpresa para virar um duelo.</p>
+          <h2>Quando vale a pena reunir a equipe?</h2>
+          <p>Derrubar uma torre abre caminho até a base rival, mas sair da rota na hora certa também pode decidir a partida. Ao derrotar o Barão Na’Shor, por exemplo, os sobreviventes da equipe recebem um efeito que fortalece as tropas próximas e facilita o avanço contra as defesas inimigas.</p>
+          <div class="article-cta game-official-cta">
+            <div><p class="eyebrow">JOGUE GRÁTIS</p><p>Baixe League of Legends para Windows ou macOS pelo site da Riot Games.</p></div>
+            <a href="https://www.leagueoflegends.com/pt-br/download/" target="_blank" rel="noopener noreferrer">Baixar o jogo <span aria-hidden="true">↗</span></a>
+          </div>
+          <footer class="article-sources">
+            <h2>Fontes oficiais</h2>
+            <a href="https://www.leagueoflegends.com/pt-br/how-to-play/" target="_blank" rel="noopener noreferrer">Riot Games — Como jogar <span aria-hidden="true">↗</span></a>
+            <a href="https://www.riotgames.com/en/faq" target="_blank" rel="noopener noreferrer">Riot Games — Perguntas frequentes <span aria-hidden="true">↗</span></a>
+          </footer>
+        </div>
+        <aside class="article-sidebar" aria-label="Informações do jogo">
+          <p class="eyebrow">FICHA DO JOGO</p>
+          <ul>
+            <li><span>Estúdio</span><strong>Riot Games</strong></li>
+            <li><span>Publicadora</span><strong>Riot Games</strong></li>
+            <li><span>Gênero</span><strong>MOBA, estratégia</strong></li>
+            <li><span>Plataformas</span><strong>Windows e macOS</strong></li>
+            <li><span>Lançamento</span><strong>Outubro de 2009</strong></li>
+            <li><span>Modo</span><strong>Multijogador online</strong></li>
+          </ul>
+          <a class="back-home" href="../games.html">← Voltar para Games</a>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

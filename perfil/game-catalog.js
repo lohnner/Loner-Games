@@ -42,6 +42,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1796997504"
   },
   {
+    id: "league-of-legends",
+    title: "League of Legends",
+    category: "MOBA e estratégia",
+    href: "../games/games/league-of-legends.html",
+    image: "../games/images/league-of-legends.png"
+  },
+  {
     id: "judas",
     title: "Judas",
     category: "Ação e ficção científica",
