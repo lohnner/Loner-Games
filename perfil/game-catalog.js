@@ -56,6 +56,34 @@ export const gameCatalog = [
     image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2071280/header.jpg?t=1792157123"
   },
   {
+    id: "borderlands",
+    title: "Borderlands",
+    category: "FPS e RPG de ação",
+    href: "../games/games/borderlands.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/729040/header.jpg?t=1795638510"
+  },
+  {
+    id: "borderlands-2",
+    title: "Borderlands 2",
+    category: "FPS e RPG de ação",
+    href: "../games/games/borderlands-2.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1795638461"
+  },
+  {
+    id: "borderlands-3",
+    title: "Borderlands 3",
+    category: "FPS e RPG de ação",
+    href: "../games/games/borderlands-3.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/397540/header.jpg?t=1795638441"
+  },
+  {
+    id: "borderlands-4",
+    title: "Borderlands 4",
+    category: "FPS e RPG de ação",
+    href: "../games/games/borderlands-4.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/986a88d1b0e1420b00183def2a7034508353afa3/header.jpg?t=1795638417"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     category: "Ação e suspense psicológico",

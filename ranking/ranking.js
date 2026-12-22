@@ -59,6 +59,30 @@ const gameCatalog = [
     href: "../games/games/ravenswatch.html"
   },
   {
+    id: "borderlands",
+    title: "Borderlands",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/729040/header.jpg?t=1795638510",
+    href: "../games/games/borderlands.html"
+  },
+  {
+    id: "borderlands-2",
+    title: "Borderlands 2",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/49520/header.jpg?t=1795638461",
+    href: "../games/games/borderlands-2.html"
+  },
+  {
+    id: "borderlands-3",
+    title: "Borderlands 3",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/397540/header.jpg?t=1795638441",
+    href: "../games/games/borderlands-3.html"
+  },
+  {
+    id: "borderlands-4",
+    title: "Borderlands 4",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/986a88d1b0e1420b00183def2a7034508353afa3/header.jpg?t=1795638417",
+    href: "../games/games/borderlands-4.html"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716",

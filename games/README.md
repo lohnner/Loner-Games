@@ -11,6 +11,10 @@
 - `games/back-4-blood-2.html` e `games/back-4-blood-2.js`: página, nota individual, XP e média de Back 4 Blood 2.
 - `games/judas.html` e `games/judas.js`: página, nota individual, XP e média de Judas.
 - `games/ravenswatch.html` e `games/ravenswatch.js`: página, nota individual, XP e média de Ravenswatch.
+- `games/borderlands.html` e `games/borderlands.js`: página, nota individual, XP e média de Borderlands.
+- `games/borderlands-2.html` e `games/borderlands-2.js`: página, nota individual, XP e média de Borderlands 2.
+- `games/borderlands-3.html` e `games/borderlands-3.js`: página, nota individual, XP e média de Borderlands 3.
+- `games/borderlands-4.html` e `games/borderlands-4.js`: página, nota individual, XP e média de Borderlands 4.
 - `games/alan-wake.html` e `games/alan-wake.js`: página, nota individual, XP e média de Alan Wake.
 - `games/arc-raiders.html` e `games/arc-raiders.js`: página, nota individual, XP e média de ARC Raiders.
 - `games/world-of-warcraft-forever.html` e `games/world-of-warcraft-forever.js`: página, nota individual, XP e média de World of Warcraft: Forever.
