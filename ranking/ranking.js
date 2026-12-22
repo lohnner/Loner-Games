@@ -83,6 +83,12 @@ const gameCatalog = [
     href: "../games/games/borderlands-4.html"
   },
   {
+    id: "mortal-kombat-1",
+    title: "Mortal Kombat 1",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg?t=1778795130",
+    href: "../games/games/mortal-kombat-1.html"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716",

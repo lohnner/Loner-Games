@@ -84,6 +84,13 @@ export const gameCatalog = [
     image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/986a88d1b0e1420b00183def2a7034508353afa3/header.jpg?t=1795638417"
   },
   {
+    id: "mortal-kombat-1",
+    title: "Mortal Kombat 1",
+    category: "Luta",
+    href: "../games/games/mortal-kombat-1.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg?t=1778795130"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     category: "Ação e suspense psicológico",
