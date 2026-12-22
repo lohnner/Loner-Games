@@ -53,6 +53,12 @@ const gameCatalog = [
     href: "../games/games/judas.html"
   },
   {
+    id: "ravenswatch",
+    title: "Ravenswatch",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2071280/header.jpg?t=1792157123",
+    href: "../games/games/ravenswatch.html"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716",

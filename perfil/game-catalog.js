@@ -49,6 +49,13 @@ export const gameCatalog = [
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613"
   },
   {
+    id: "ravenswatch",
+    title: "Ravenswatch",
+    category: "Roguelike de ação",
+    href: "../games/games/ravenswatch.html",
+    image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2071280/header.jpg?t=1792157123"
+  },
+  {
     id: "alan-wake",
     title: "Alan Wake",
     category: "Ação e suspense psicológico",
