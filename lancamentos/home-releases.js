@@ -1,8 +1,8 @@
-import { getUpcomingReleases, scheduleReleaseRefresh } from "./release-data.js?v=7";
+import { getReleaseListing, scheduleReleaseRefresh } from "./release-data.js?v=8";
 
 const container = document.querySelector("#home-upcoming-grid");
 if (container) {
-  const upcoming = getUpcomingReleases().slice(0, 3);
+  const upcoming = getReleaseListing().slice(0, 3);
   container.replaceChildren();
   for (const release of upcoming) {
     const card = document.createElement("a");
@@ -24,10 +24,10 @@ if (container) {
     date.className = "home-release-date";
     const platforms = document.createElement("span");
     platforms.textContent = `Lançamento · ${release.platforms}`;
-    const time = document.createElement("time");
-    time.dateTime = release.releaseDate;
-    time.textContent = release.dateLabel;
-    date.append(platforms, time);
+    const label = document.createElement(release.releaseDate ? "time" : "strong");
+    if (release.releaseDate) label.dateTime = release.releaseDate;
+    label.textContent = release.dateLabel;
+    date.append(platforms, label);
     copy.append(title, date);
     card.append(art, copy);
     container.append(card);

@@ -1,5 +1,5 @@
 // Datas completas são removidas no dia seguinte ao lançamento.
-// Jogos sem data exata não entram na home e aparecem no fim da página Lançamentos.
+// Jogos sem data exata ficam no fim da lista e completam as vagas da home.
 export const releases = [
   {
     id: "beautiful-light",
