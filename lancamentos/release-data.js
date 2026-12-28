@@ -2,6 +2,15 @@
 // Jogos sem data exata não entram na home e aparecem no fim da página Lançamentos.
 export const releases = [
   {
+    id: "beautiful-light",
+    title: "Beautiful Light",
+    image: "../noticias/imagens/beautiful-light.jpg",
+    gamePath: "games/games/beautiful-light.html",
+    releaseDate: null,
+    dateLabel: "Acesso antecipado previsto para o 3º trimestre de 2027 · data a confirmar",
+    platforms: "PC"
+  },
+  {
     id: "until-dawn-2",
     title: "Until Dawn 2",
     image: "../games/images/until-dawn-2.jpg",

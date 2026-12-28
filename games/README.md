@@ -2,6 +2,8 @@
 
 ## Catálogo
 
+- `games/beautiful-light.html` e `games/beautiful-light.js` usam a capa `../noticias/imagens/beautiful-light.jpg` e o ID `beautiful-light` no perfil e no ranking para avaliações, XP e média da comunidade. A previsão de acesso antecipado fica em `../lancamentos/release-data.js`.
+
 - `games/league-of-legends.html` e `games/league-of-legends.js` usam a capa `images/league-of-legends.png` e o ID `league-of-legends` em `perfil/game-catalog.js` e `ranking/ranking.js` para avaliações, XP e média da comunidade.
 
 - `games.html`: catálogo público dos jogos.

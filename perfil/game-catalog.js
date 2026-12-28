@@ -1,5 +1,12 @@
 export const gameCatalog = [
   {
+    id: "beautiful-light",
+    title: "Beautiful Light",
+    category: "FPS de extração e terror",
+    href: "../games/games/beautiful-light.html",
+    image: "../noticias/imagens/beautiful-light.jpg"
+  },
+  {
     id: "the-last-of-us-part-i",
     title: "The Last of Us Part I",
     category: "Ação e aventura",

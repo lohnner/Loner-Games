@@ -11,6 +11,12 @@ const gameStatus = document.querySelector("#games-ranking-status");
 const gameEmpty = document.querySelector("#games-ranking-empty");
 const gameCatalog = [
   {
+    id: "beautiful-light",
+    title: "Beautiful Light",
+    image: "../noticias/imagens/beautiful-light.jpg",
+    href: "../games/games/beautiful-light.html"
+  },
+  {
     id: "the-last-of-us-part-i",
     title: "The Last of Us Part I",
     image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031",

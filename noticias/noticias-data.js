@@ -6,8 +6,8 @@ export const newsItems = [
     category: "TERROR E EXTRAÇÃO",
     title: "Beautiful Light abre teste fechado na Steam",
     summary: "De 26 a 28 de dezembro, jogadores convidados podem explorar Ground Zero em trios, duplas ou sozinhos e até caçar operadores como uma anomalia.",
-    image: "imagens/beautiful-light.jpg",
-    imageAlt: "Três operadores armados na névoa acima do logotipo de Beautiful Light"
+    image: "https://i.ytimg.com/vi/mMlx1rd4xDs/maxresdefault.jpg",
+    imageAlt: "Miniatura do trailer oficial de gameplay da versão alfa de Beautiful Light"
   },
   {
     href: "raft-the-deep-expansion.html",
@@ -112,10 +112,10 @@ export const newsItems = [
 ];
 
 // Seleção editorial manual da home. Atualize somente quando o usuário pedir.
-export const featuredNewsHref = "squadron-42-data-lancamento.html";
+export const featuredNewsHref = "beautiful-light-teste-fechado.html";
 export const homeNewsHrefs = [
   "crossfire-xenobot.html",
-  "beautiful-light-teste-fechado.html",
+  "squadron-42-data-lancamento.html",
   "raft-the-deep-expansion.html"
 ];
 
