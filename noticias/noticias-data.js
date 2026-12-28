@@ -1,5 +1,15 @@
 export const newsItems = [
   {
+    href: "beautiful-light-teste-fechado.html",
+    date: "2026-12-28",
+    readTime: "1 min de leitura",
+    category: "TERROR E EXTRAÇÃO",
+    title: "Beautiful Light abre teste fechado na Steam",
+    summary: "De 26 a 28 de dezembro, jogadores convidados podem explorar Ground Zero em trios, duplas ou sozinhos e até caçar operadores como uma anomalia.",
+    image: "imagens/beautiful-light.jpg",
+    imageAlt: "Três operadores armados na névoa acima do logotipo de Beautiful Light"
+  },
+  {
     href: "raft-the-deep-expansion.html",
     date: "2026-12-18",
     readTime: "3 min de leitura",
@@ -105,7 +115,7 @@ export const newsItems = [
 export const featuredNewsHref = "squadron-42-data-lancamento.html";
 export const homeNewsHrefs = [
   "crossfire-xenobot.html",
-  "007-first-light-sequel.html",
+  "beautiful-light-teste-fechado.html",
   "raft-the-deep-expansion.html"
 ];
 
